@@ -125,6 +125,10 @@ nav a[aria-current]{color:#fff;border-color:var(--acc)}nav a[aria-current] svg{c
 .groot{font-size:44px;font-weight:800;color:var(--gold);letter-spacing:-1.5px;line-height:1.1;margin-top:12px}
 .tweeling{display:grid;grid-template-columns:1fr 1fr;gap:10px}.aan{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:6px;font-weight:600}.aan input{width:22px;height:22px;accent-color:var(--acc)}
 
+/* bases */
+.bases{flex-wrap:wrap}.bases button{flex:0 0 auto;padding:0 14px;max-width:220px;overflow:hidden;text-overflow:ellipsis}.bases small{font-weight:600;opacity:.75}
+.hek{display:block;position:relative}.hek::before{content:"#";position:absolute;left:13px;top:4px;line-height:46px;font-weight:700;color:var(--acc)}.hek .veld{padding-left:29px;text-transform:uppercase}.hek .veld::placeholder{text-transform:none}
+
 /* spelers */
 .kopbalk{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:12px}
 .top>a{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none}
@@ -498,8 +502,13 @@ const THTIJD=[[0.0,0.0],[1.0,0.002777777777777778],[4.0,0.5],[25.0,3.0],[150.0,6
 // SPEL-EIND
 
 // ── Opslag (alleen op dit toestel) ──
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('cocgids:'+k))??d}catch{return d}};
-const set=(k,v)=>{try{localStorage.setItem('cocgids:'+k,JSON.stringify(v))}catch{}};
+// Elke basis heeft eigen voortgang. De eerste basis (id '') gebruikt de oude namen, zodat bestaande voortgang blijft
+const PER=['dorp','dorpNieuw','dorpLog','kortB','kortL','done','th'];let basis='';
+const plek=(k,b=basis)=>'cocgids:'+k+(b&&PER.includes(k)?'@'+b:'');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(plek(k)))??d}catch{return d}};
+const set=(k,v)=>{try{localStorage.setItem(plek(k),JSON.stringify(v))}catch{}};
+let bases=get('bases',[{id:'',tag:'',naam:''}]);basis=get('basis','');if(!bases.some(b=>b.id===basis))basis=bases[0].id;
+const deze=()=>bases.find(b=>b.id===basis);
 let th=get('th',11);if(!TH[th])th=11;
 const done=get('done',{});
 if(!get('v3',0)){for(const k of['17:5','18:0','18:1','18:2','18:5'])delete done[k];set('done',done);set('v3',1)} // deze regels hebben nieuwe tekst
@@ -574,7 +583,7 @@ if(!thr)throw 'Je Town Hall staat er niet in. Kopieer de gegevens opnieuw uit he
 if(thr[0]<2||thr[0]>19)throw 'De app kent Town Hall 2 tot en met 19. Deze gegevens horen bij TH'+thr[0]+'.';
 // lijsten die het spel niet meestuurt, tellen niet mee in plaats van als 0
 const mist=[['squads','s'],['pets','p'],['siege_machines','z']].filter(([k,g])=>!Array.isArray(j[k])&&!rij.some(x=>soort(x[0])===g||g==='z'&&SPEL[x[0]][5]?.[0]===1000059)).map(x=>x[1]);
-return{thr,rij,mist,bob:j.buildings.some(x=>x?.data===1000064)?1:0}};
+return{tag:tagVan(j.tag),thr,rij,mist,bob:j.buildings.some(x=>x?.data===1000064)?1:0}};
 // Zonder export: alles op het hoogste niveau van de vorige Town Hall
 const begin=t=>{const rij=[],v=t-1,weg={};for(const id in SPEL)for(const[b]of SPEL[id][4]||[])weg[b]=(weg[b]||0)+aantal(id,v);
 for(const id in SPEL){const n=aantal(id,v)-(weg[id]||0),m=maxNiv(id,v);if(soort(id)!=='u'&&n>0&&m)rij.push([+id,m,n,0,0])}
@@ -678,15 +687,55 @@ const eerst=s.loopt.find(x=>x.w==='b');
 return `<section class="panel strip"><div class="th"><span>Jouw volgende upgrade</span><span>${vrij>0?`${vrij} ${vrij===1?'builder':'builders'} vrij`:eerst?`Builder vrij over ${over(eerst.k-Date.now())}`:''}</span></div><ul class="list uit">${l.map(x=>kaart(...x)).join('')||`<li><p>Alles wat nu kan, is klaar of loopt al.</p></li>`}</ul></section>`};
 const jouw=()=>{const d=dorp();if(!d||d.thr[0]!==th)return'';bijwerken(d);return volgende(reken(d))};
 
+// ── Bases: elke basis heeft een eigen voortgang en kan aan een speler-ID gekoppeld zijn ──
+let erbijBasis=false,syncFout='';
+const noem=b=>b.naam||'Basis '+(bases.indexOf(b)+1);
+const balkBases=()=>`<div class="panel" style="padding:10px"><div class="seg bases" role="group" aria-label="Kies je basis">${bases.map((b,i)=>`<button data-basis="${i}" aria-pressed="${b.id===basis&&!erbijBasis}">${esc(noem(b))}${b.th?` <small>TH${+b.th}</small>`:''}</button>`).join('')}<button data-erbij="1" aria-pressed="${erbijBasis}">+ Basis</button></div></div>`;
+const wissel=id=>{basis=id;set('basis',id);erbijBasis=false;wijzig=melding=syncFout='';th=get('th',11);if(!TH[th])th=11;
+for(const k in done)delete done[k];Object.assign(done,get('done',{}));haalBij()};
+const idVak=(knop,nieuw)=>`<form class="idvorm" data-nieuw="${nieuw?1:''}"><label class="small" for="bid">Speler-ID</label><span class="hek"><input id="bid" class="veld" name="id" placeholder="Bijvoorbeeld 2PP" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20"></span><button class="knop">${knop}</button><p class="fout" role="alert"></p></form>`;
+const nieuweBasis=()=>`<header class="panel strip pad"><h1>Basis toevoegen</h1><p class="lead">Elke basis krijgt een eigen voortgang, vinkjes en geschiedenis. Met het speler-ID houdt de app je helden, troepen, spreuken, huisdieren en uitrusting vanzelf bij.</p>${idVak('Voeg basis toe',true)}<p class="small">Het ID staat in het spel onder je naam op je profiel.</p><button class="knop stil" data-zonder="1">Zonder ID toevoegen</button></header>`;
+const voegToe=b=>{const l=deze();if(bases.length===1&&!dorp()&&!l.tag)Object.assign(l,b,{id:l.id});else{bases.push(b);basis=b.id}set('bases',bases);wissel(basis)};
+// Koppel een speler-ID aan deze basis, of maak er een nieuwe basis van
+const koppel=async(q,nieuw)=>{const tag=tagVan(q);if(!tag)throw 'Dit ID klopt niet. Een ID heeft alleen de cijfers 0, 2, 8, 9 en de letters P Y L Q G R J C U V.';
+const al=bases.find(b=>b.tag===tag);if(al){wissel(al.id);return}
+const hier=basis;let j;try{j=await actueel(tag)}catch{throw 'Supercell is nu niet bereikbaar. Probeer het straks nog eens.'}
+if(!j||j.weg)throw 'Deze speler is niet gevonden. Controleer het ID.';if(hier!==basis)return;
+const t=+j.townHallLevel,d=dorp();if(!TH[t])throw 'De app kent Town Hall 2 tot en met 19. Deze basis is TH'+t+'.';
+const b={id:tag,tag,naam:String(j.name||''),th:t};
+if(nieuw)voegToe(b);else{if(d&&t!==d.thr[0]&&!confirm(`${b.naam} is TH${t}, maar deze voortgang staat op TH${d.thr[0]}. Toch koppelen?`))return;Object.assign(deze(),b,{id:basis});set('bases',bases)}
+if(!dorp()){th=t;set('th',t)}verwerk(j)};
+// Niveaus van Supercell overnemen. Gebouwen, muren en lopende timers geeft Supercell niet
+const synch=(d,j,melden)=>{const log=[],nu=Date.now(),net=new Set(get('dorpNieuw',[]).filter(x=>nu-x[0]<864e5).map(x=>x[1])),api={};
+for(const l of[j.heroes,j.troops,j.spells,j.heroEquipment])for(const x of Array.isArray(l)?l:[]){const id=x.village==='home'&&CODE[String(x.name).toLowerCase()];if(id&&'hopsu'.includes(soort(id)))api[id]=+x.level||0}
+const t=+j.townHallLevel;if(t>d.thr[0]&&TH[t]){log.push([nu,0,d.thr[0],t]);d.thr=[t,0];th=t;set('th',t)}
+if(!Object.keys(api).length)return;
+d.mist=(d.mist||[]).filter(m=>!Object.keys(api).some(id=>m==='z'?SPEL[id][5]?.[0]===1000059:soort(id)===m));
+for(const id in SPEL){if(!'hopsu'.includes(soort(id))||GUARD.includes(SPEL[id][0]))continue;
+const r=d.rij.filter(x=>x[0]===+id),nieuw=api[id]||0,oud=Math.max(0,...r.map(x=>x[1]));if(nieuw===oud)continue;
+if(nieuw<oud&&(net.has(+id)||r.some(x=>x[3])||!nieuw&&soort(id)==='s'))continue; // net zelf op klaar gezet: Supercell loopt soms wat achter
+d.rij=d.rij.filter(x=>x[0]!==+id);if(nieuw)d.rij.push([+id,nieuw,1,0,0]);if(nieuw>oud)log.push([nu,+id,oud,nieuw])}
+if(melden)noteer(log)};
+const verwerk=j=>{const b=deze(),d=dorp(),eerder=b.vol;b.vol=!!d;Object.assign(b,{naam:String(j.name||b.naam),th:+j.townHallLevel||b.th,sync:Date.now()});set('bases',bases);syncFout='';
+if(d){bijwerken(d);synch(d,j,eerder);sla(d)}};
+let haalt='';
+const rustig=()=>location.hash==='#voortgang'&&!wijzig&&!erbijBasis&&!document.getElementById('plak')?.value&&!/SELECT|INPUT|TEXTAREA/.test(document.activeElement?.tagName);
+const haalBij=async nu=>{const b=deze(),id=basis;if(!b.tag||haalt===b.tag||!nu&&Date.now()-(b.sync||0)<3e5)return;haalt=b.tag;
+try{const j=await actueel(b.tag);if(basis===id&&deze()?.tag===b.tag){if(j&&!j.weg)verwerk(j);else syncFout='Dit speler-ID bestaat niet meer.'}}
+catch{if(basis===id)syncFout='Bijwerken lukt nu niet. Je eigen voortgang blijft gewoon werken.'}
+if(haalt===b.tag)haalt='';if(basis===id&&rustig())show(true)};
+const syncBlok=()=>{const b=deze(),d=dorp();if(!b.tag)return `<section class="panel pad"><h2>Automatisch bijwerken</h2><p class="lead">Vul je speler-ID in. De app haalt dan je helden, troepen, spreuken, huisdieren en uitrusting op uit het spel. Gebouwen en muren houd je zelf bij, want die geeft Supercell niet.</p>${idVak('Koppel mijn basis')}</section>`;
+return `<section class="panel pad"><div class="kop"><h2 class="naam">${esc(noem(b))}</h2><button class="mini" data-bij="1">Werk bij</button></div><p class="small">${syncFout||(!d?'Gekoppeld. Stel hieronder nog één keer je gebouwen in. Je helden en troepen komen daarna vanzelf.':b.sync?`Helden, troepen en uitrusting bijgewerkt op ${wanneer(b.sync)}. Gebouwen en muren houd je zelf bij.`:'Wordt bijgewerkt...')}</p>${d&&b.th&&b.th<d.thr[0]?`<p class="fout">In het spel is deze basis TH${+b.th}, hier TH${d.thr[0]}. Plak je dorp opnieuw bij Gelijkzetten met het spel.</p>`:''}</section>`};
+
 // ── Pagina ──
 const open={};let wijzig='',melding='';
 const regel=(a,b,c='',d='')=>`<div class="vg"><b>${a}</b><span class="goud">${b}</span>${c||d?`<p>${c}</p><small>${d}</small>`:''}</div>`;
 const plakken=()=>`<ol class="stap"><li><span class="num">1</span><p>Ga in Clash of Clans naar Settings, en dan More Settings.</p></li><li><span class="num">2</span><p>Tik bij Data Export op Copy.</p></li><li><span class="num">3</span><p>Kom terug en tik op de knop. Sta plakken toe als je telefoon erom vraagt.</p></li></ol>
 <button class="knop" data-plak="1">Plak mijn dorp</button><textarea id="plak" aria-label="Dorpsgegevens uit het spel" placeholder="Lukt de knop niet? Houd dit vak ingedrukt en plak hier." autocomplete="off" spellcheck="false"></textarea><p class="fout" id="fout" role="alert">${melding}</p>`;
-const instellen=()=>`<header class="panel strip pad"><h1>Jouw voortgang</h1><p class="lead">Stel je dorp één keer in. Daarna tik je op Start als je een upgrade begint, en de app houdt de tijd en je niveaus bij.</p></header>
+const instellen=()=>`${deze().tag?syncBlok():''}<header class="panel strip pad"><h1>Jouw voortgang</h1><p class="lead">Stel je dorp één keer in. Daarna tik je op Start als je een upgrade begint, en de app houdt de tijd en je niveaus bij.</p></header>
 <section class="panel pad"><h2>Snel: neem je dorp over</h2><p class="lead">Dit doe je maar één keer. Alle niveaus en lopende upgrades staan dan meteen goed.</p>${plakken()}</section>
 <section class="panel pad"><h2>Of vul het zelf in</h2><p class="lead">De app zet alles op het hoogste niveau van de vorige Town Hall. Wat bij jou anders is, pas je daarna aan.</p><label class="small" for="kies">Jouw Town Hall</label><select id="kies" class="veld">${levels.filter(l=>l>2).map(l=>`<option ${l===th?'selected':''}>${l}</option>`).join('')}</select><button class="knop stil" data-begin="1">Begin met deze Town Hall</button></section>
-<p class="small sep">Je gegevens blijven op dit toestel. De app stuurt niets door en vraagt nooit om je wachtwoord.</p>`;
+<p class="small sep">Wat je bijhoudt blijft op dit toestel. Van een gekoppeld speler-ID vraagt de app alleen de openbare niveaus op, nooit je wachtwoord.</p>`;
 const onderdeel=(s,x)=>{const g=soort(x.id),lang=BOUW.includes(g),groep=new Map;let bezig=0;
 for(const[l,n,b]of x.rest)if(b)bezig+=n;else groep.set(l,(groep.get(l)||0)+n);
 if(g==='u'&&!groep.size)groep.set(0,1);
@@ -694,11 +743,12 @@ return `<div class="ond"><div class="kop"><b>${SPEL[x.id][0]}</b><span class="di
 const k=x.id+':'+l,b=blok(s,x.id,l),klaar=l>=x.mx,naam=(n>1?n+'x ':'')+(l?'niveau '+l:lang?'nog niet gebouwd':'nog niet vrijgespeeld');
 if(wijzig===k)return `<form class="wz" data-id="${x.id}" data-l="${l}" data-n="${n}">${n>1?`<label>Aantal<input class="veld" name="n" type="number" inputmode="numeric" min="1" max="${n}" value="${n}"></label>`:''}<label>Niveau<input class="veld" name="l" type="number" inputmode="numeric" min="0" max="${x.mx}" value="${l}"></label><button class="mini">Opslaan</button></form>`;
 return `<div class="kop rijtje"><button class="nv" data-wijzig="${k}" aria-label="${SPEL[x.id][0]}, ${naam}, aanpassen">${naam}</button><small>${klaar?'':b||(l||lang?prijs(x.id,l):'')}</small>${klaar?'<span class="goud">Klaar</span>':b?'':g==='w'&&l?`<span><button class="mini" data-muur="${l}:1">+1</button> <button class="mini" data-muur="${l}:10">+10</button></span>`:knop(x.id,l,g==='u'&&l?'+1':!l&&!lang?'Heb ik':'Start')}</div>`}).join('')}</div>`};
-const voortgang=()=>{const d=dorp();if(!d)return instellen();const voor=JSON.stringify(d);bijwerken(d);if(JSON.stringify(d)!==voor)sla(d);
+const voortgang=()=>{if(erbijBasis)return balkBases()+nieuweBasis();const d=dorp();if(!d)return balkBases()+instellen();const voor=JSON.stringify(d);bijwerken(d);if(JSON.stringify(d)!==voor)sla(d);
 const s=reken(d),nu=Date.now(),log=get('dorpLog',[]),nieuw=get('dorpNieuw',[]),hal=THTIJD[s.t],kh=korting('l'),keus=(k,n)=>`<label class="small">${n}<select class="veld" data-kort="${k}">${[0,5,10,15,20,25,30].map(v=>`<option value="${v}" ${get(k,0)===v?'selected':''}>${v}% korting</option>`).join('')}</select></label>`;
-return `<header class="panel strip pad"><div class="title"><h1>Jouw voortgang</h1><span class="chip">TH${s.t}</span></div>
+return `${balkBases()}<header class="panel strip pad"><div class="title"><h1>Jouw voortgang</h1><span class="chip">TH${s.t}</span></div>
 <p class="groot">${s.tot}%</p><p class="small" style="margin-top:0">van alles wat op TH${s.t} kan</p>
 <div class="lv">${[['Builders vrij',`${Math.max(0,s.hut-s.bezig)} van ${s.hut}`],['Laboratory',s.it[1000007]?s.loopt.some(x=>x.w==='o')?'Bezig':'Staat stil':'Nog geen']].concat(s.it[1000068]?[['Pet House',s.loopt.some(x=>x.w==='p')?'Bezig':'Staat stil']]:[]).map(([n,v])=>`<p class="stat"><span>${n}</span><b>${v}</b></p>`).join('')}</div></header>
+${syncBlok()}
 ${volgende(s)}
 <section class="panel"><div class="th"><span>Loopt nu</span><span>Nog</span></div>${s.loopt.length?s.loopt.map(x=>`<div class="loop">${regel(x.n,over(x.k-nu),`${x.l?`Niveau ${x.l} naar ${x.l+1}`:'Wordt gebouwd'}${x.w==='o'?', Laboratory':x.w==='p'?', Pet House':x.w==='x'?', extra hulp':''}`,wanneer(x.k))}<div class="knoppen"><button class="mini" data-klaar="${x.i}">Klaar</button><button class="mini" data-tijd="${x.i}">Tijd aanpassen</button><button class="mini" data-stop="${x.i}">Stoppen</button></div></div>`).join(''):'<p class="note">Er loopt niets. Tik hieronder bij een onderdeel op Start.</p>'}</section>
 <section class="panel"><div class="th"><span>Alle upgrades</span><span>Tik op een niveau om het aan te passen</span></div>${Object.keys(GROEP).filter(g=>s.gr[g]).map(g=>{const q=s.gr[g],c=pct(q.a,q.b);
@@ -710,11 +760,15 @@ ${nieuw.length?`<section class="panel"><div class="th"><span>Laatste upgrades</s
 ${log.length>1?`<section class="panel"><div class="th"><span>Geschiedenis</span></div>${log.slice(-8).reverse().map(([t,h,c])=>regel(datum(t),`TH${h} · ${c}%`)).join('')}</section>`:''}
 <section class="panel"><details data-g="inst" ${open.inst?'open':''}><summary class="txt">Instellingen</summary><div class="body"><div class="tweeling">${keus('kortB','Builders')}${keus('kortL','Laboratory')}</div><p class="small">Heb je een Gold Pass of een andere korting, kies die hier. Hij geldt voor upgrades die je daarna start.</p>
 <label class="aan"><input type="checkbox" data-bob="1" ${d.bob?'checked':''}> Ik heb de zesde builder (B.O.B)</label></div></details>
-<details data-g="gelijk" ${open.gelijk?'open':''}><summary class="txt">Gelijkzetten met het spel</summary><div class="body"><p>Niet verplicht. Handig als je een tijd niets hebt bijgehouden: je geschiedenis blijft bewaard.</p>${plakken()}<button class="knop stil" data-wis="1">Mijn voortgang wissen</button></div></details></section>`};
-const bewaar=txt=>{try{const d=lees(txt),v=dorp();
+<details data-g="gelijk" ${open.gelijk?'open':''}><summary class="txt">Gelijkzetten met het spel</summary><div class="body"><p>Niet verplicht. Handig als je een tijd niets hebt bijgehouden: je geschiedenis blijft bewaard.</p>${plakken()}<button class="knop stil" data-wis="1">Voortgang van deze basis wissen</button>${bases.length>1?'<button class="knop stil" data-weg="1">Deze basis verwijderen</button>':''}</div></details></section>`};
+const bewaar=txt=>{try{const d=lees(txt),tag=d.tag;delete d.tag;
+if(tag&&deze().tag!==tag){const al=bases.find(b=>b.tag===tag);
+if(al)wissel(al.id);else if(deze().tag){if(!confirm(`Dit dorp hoort bij #${tag}, niet bij ${noem(deze())}. Als nieuwe basis toevoegen?`))return;voegToe({id:tag,tag,naam:'',th:d.thr[0]})}
+else{deze().tag=tag;set('bases',bases)}}
+const v=dorp();
 if(v){const a=reken(bijwerken(v)).it,b=reken(bijwerken(d)).it,som=(i,k)=>(i[k]||[]).reduce((s,x)=>s+x[0]*x[1],0);
 noteer(Object.keys(b).filter(k=>!'w'.includes(soort(k))&&(b[k].length===1&&b[k][0][1]===1)&&som(b,k)>som(a,k)).map(k=>[Date.now(),+k,som(a,k),som(b,k)]))}
-melding='';th=d.thr[0];set('th',th);open.gelijk=false;if(!sla(d))throw 'Opslaan lukt niet. Staat je browser in privémodus?';show()}
+melding='';th=d.thr[0];set('th',th);open.gelijk=false;deze().th=d.thr[0];set('bases',bases);if(!sla(d))throw 'Opslaan lukt niet. Staat je browser in privémodus?';show();haalBij(true)}
 catch(e){const f=document.getElementById('fout');if(f)f.textContent=typeof e==='string'?e:'Er ging iets mis bij het lezen. Kopieer de gegevens opnieuw.'}};
 
 // ── Spelers ── openbare gegevens via de gratis ClashKing API (geen sleutel nodig)
@@ -797,13 +851,13 @@ const p=s.p,vast=volg().some(x=>x.tag===tag),mis='<p class="panel pad">De oorlog
 return `${terug}<header class="panel pad"><div class="title"><h1 class="naam">${esc(p.naam)}</h1><span class="chip">#${tag}</span></div>
 <div class="head"><div><p class="stat"><span>Town Hall</span><b>${p.th||'?'}</b></p><p class="small">Clan: ${p.clan?esc(p.clan):'onbekend'}</p>${p.liga?`<p class="small">League: ${esc(p.liga)}</p>`:''}</div>${TH[p.th]?art(p.th):''}</div>
 ${s.live?'':`<p class="fout">${s.sinds?`Verouderd: deze Town Hall komt uit een oorlog van ${datum(s.sinds)}.`:'Deze gegevens kunnen achterlopen op het spel.'}${s.stuk?' De actuele stats zijn nu niet bereikbaar.':''}</p>`}<div class="tweeling"><button class="knop ${vast?'stil':''}" data-volg="${tag}" aria-pressed="${vast}">${vast?'Bewaard':'Bewaar speler'}</button><button class="knop stil" data-opnieuw="${tag}">Ververs</button></div>
-<a class="knop stil" href="https://link.clashofclans.com/en?action=OpenPlayerProfile&tag=${tag}" target="_blank" rel="noopener">${s.live?'Open profiel in het spel':'Bekijk helden en troepen in het spel'}</a></header>
+<a class="knop stil" href="https://link.clashofclans.com/en?action=OpenPlayerProfile&tag=${tag}" target="_blank" rel="noopener">${s.live?'Open profiel in het spel':'Bekijk helden en troepen in het spel'}</a>${s.live&&!bases.some(b=>b.tag===tag)?`<button class="knop stil" data-mijn="${tag}">Dit is mijn basis</button>`:''}</header>
 ${s.live?profiel(s.live):''}${oud?`<p class="panel pad">Let op: de laatste oorlog die bekend is, was op ${datum(laatst)}. De cijfers hieronder zijn dus oud.</p>`:''}${s.w?oorlog(s.w):mis}${s.c?cwl(s.c):''}
 ${TH[p.th]?`<button class="knop stil" data-go="${p.th}">Bekijk de gids voor TH${p.th}</button>`:''}<p class="small">Gegevens: <a href="https://clashk.ing">ClashKing</a>. Niet elke oorlog is bekend.${s.live?" Niveaus en overzicht: Supercell.":""}</p>`};
 
 const pages={
 spelers(){return spelers()},
-dorp(){const d=TH[th];return `${picker()}
+dorp(){const d=TH[th];return `${bases.length>1?balkBases():''}${picker()}
 <header class="panel"><div class="pad"><div class="title"><h1>Town Hall ${th}</h1><span class="chip">${d.r[0]}</span></div><p class="lead">${GIDS[th].z}</p>
 <div class="head"><p class="stat"><span>Upgrades klaar</span><b id="cnt">${count()} / ${d.u.length}</b></p>${art(th)}</div></div>
 <div class="tabs" role="group" aria-label="Onderdeel">${[['aanvallen','Aanvallen'],['upgrades','Upgrades'],['nieuw','Nieuw']].map(([k,n])=>btn('sub',k,n,k===sub)).join('')}</div></header>${subs[sub](d)}`},
@@ -814,7 +868,7 @@ legers(){return `<header class="panel pad"><h1>Alle legers</h1><p class="lead">Z
 
 rushen(){const p=PLAN[th],m=MAX[th]||[],last=th===19;
 const lv=[['Kampplaatsen',m[0]],['Hero Hall',m[1]],['Blacksmith',m[2]],['Pet House',m[3]],['Archer Queen',m[4]]].filter(x=>x[1]);
-return `${picker()}<header class="panel strip pad"><div class="title"><h1>${last?'Bijwerken op TH19':`Rushen op TH${th}`}</h1><span class="chip">${TH[th].r[0]}</span></div><p class="lead">${p.d}</p>
+return `${bases.length>1?balkBases():''}${picker()}<header class="panel strip pad"><div class="title"><h1>${last?'Bijwerken op TH19':`Rushen op TH${th}`}</h1><span class="chip">${TH[th].r[0]}</span></div><p class="lead">${p.d}</p>
 ${lv.length?`<div class="lv">${lv.map(([n,v])=>`<p class="stat"><span>${n}</span><b>${v}</b></p>`).join('')}</div><p class="small">Het hoogste niveau dat je op TH${th} kunt halen.</p>`:''}</header>
 <section class="panel"><div class="th"><span>Stap voor stap</span></div><ol>${p.s.map(([a,b],i)=>`<li><span class="num">${i+1}</span><div><h3>${a}</h3><p>${b}</p></div></li>`).join('')}</ol></section>
 <section class="panel">${[['Builders',p.b],['Buit halen',p.l],['Overslaan',p.x]].map(([a,b])=>`<div class="row wide"><b>${a}</b><p>${b}</p></div>`).join('')}</section>
@@ -850,7 +904,14 @@ if(!keep)scrollTo(0,0)};
 const refocus=(k,v)=>document.querySelector(`[data-${k}="${v}"]`)?.focus({preventScroll:true});
 
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.th){th=+d.th;set('th',th);if(location.hash!=='#rushen')history.replaceState(null,'','#th-'+th);show(true);refocus('th',th)}
+if(d.basis!==undefined){wissel(bases[+d.basis].id);show(true)}
+else if(d.erbij){erbijBasis=true;if(location.hash==='#voortgang')show();else location.hash='voortgang'}
+else if(d.zonder){voegToe({id:'b'+Date.now(),tag:'',naam:''});show()}
+else if(d.bij){b.disabled=true;b.textContent='Bezig...';haalBij(true)}
+else if(d.mijn){b.disabled=true;koppel(d.mijn,true).then(()=>{location.hash='voortgang'},e=>{b.disabled=false;alert(typeof e==='string'?e:'Dit lukt nu niet.')})}
+else if(d.weg){if(!confirm(`${noem(deze())} en de voortgang ervan worden van dit toestel gewist. Dit kan niet ongedaan worden gemaakt. Doorgaan?`))return;
+for(const k of PER)localStorage.removeItem(plek(k));bases=bases.filter(x=>x.id!==basis);set('bases',bases);wissel(bases[0].id);show()}
+else if(d.th){th=+d.th;set('th',th);if(location.hash!=='#rushen')history.replaceState(null,'','#th-'+th);show(true);refocus('th',th)}
 else if(d.sub){sub=d.sub;set('sub',sub);show(true);refocus('sub',sub)}
 else if(d.type){type=d.type;show(true);refocus('type',type)}
 else if(d.go)location.hash='th-'+d.go
@@ -865,15 +926,17 @@ else if(d.tijd)lopend(+d.tijd,'tijd')
 else if(d.stop)lopend(+d.stop,'stop')
 else if(d.wijzig){wijzig=d.wijzig;show(true);app.querySelector('.wz [name=l]')?.select()}
 else if(d.hal){const v=dorp(),s=reken(v);if(s.bezig>=s.hut&&!confirm('Al je builders zijn al bezig. Toch starten?'))return;v.thr[1]=Date.now()+THTIJD[s.t][1]*korting('l')*36e5;sla(v);show(true)}
-else if(d.begin){const t=+document.getElementById('kies').value;th=t;set('th',t);sla(begin(t));show()}
+else if(d.begin){const t=+document.getElementById('kies').value;th=t;set('th',t);deze().th??=t;deze().vol=false;set('bases',bases);sla(begin(t));show();haalBij(true)}
 else if(d.plak){const v=document.getElementById('plak');if(v.value.trim())bewaar(v.value);
 else(navigator.clipboard?.readText?navigator.clipboard.readText():Promise.reject()).then(bewaar,()=>{document.getElementById('fout').textContent='Plakken met de knop mag hier niet. Houd het vak ingedrukt en kies Plakken.';v.focus()})}
 else if(d.wis&&confirm('Je dorp en geschiedenis worden van dit toestel gewist. Doorgaan?')){for(const k of['dorp','dorpNieuw','dorpLog'])localStorage.removeItem('cocgids:'+k);show()}});
-app.addEventListener('submit',e=>{const f=e.target;if(!f.matches('.wz'))return;e.preventDefault();const v=f.elements,n=+f.dataset.n;zet(f.dataset.id,+f.dataset.l,Math.max(1,Math.min(n,+(v.n?.value||1))),Math.floor(+v.l.value))});
+app.addEventListener('submit',e=>{const f=e.target;if(f.matches('.idvorm')){e.preventDefault();const k=f.querySelector('button'),t=k.textContent;k.disabled=true;k.textContent='Zoeken...';
+koppel(f.elements.id.value,!!f.dataset.nieuw).then(()=>{document.activeElement?.blur();show()},x=>{k.disabled=false;k.textContent=t;f.querySelector('.fout').textContent=typeof x==='string'?x:'Er ging iets mis. Probeer het nog eens.'});return}
+if(!f.matches('.wz'))return;e.preventDefault();const v=f.elements,n=+f.dataset.n;zet(f.dataset.id,+f.dataset.l,Math.max(1,Math.min(n,+(v.n?.value||1))),Math.floor(+v.l.value))});
 app.addEventListener('change',e=>{const d=e.target.dataset;if(d.kort){set(d.kort,+e.target.value);show(true)}else if(d.bob){const v=dorp();v.bob=e.target.checked?1:0;sla(v);show(true)}});
 app.addEventListener('paste',e=>{if(e.target.id==='plak')setTimeout(()=>bewaar(e.target.value))});
 app.addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g)open[g]=e.target.open},true);
-const tik=()=>{if(!document.hidden&&location.hash==='#voortgang'&&dorp()&&!wijzig&&!document.getElementById('plak')?.value&&!/SELECT|INPUT|TEXTAREA/.test(document.activeElement?.tagName))show(true)};
+const tik=()=>{if(document.hidden)return;if(dorp()&&rustig())show(true);haalBij()};
 document.addEventListener('visibilitychange',tik);setInterval(tik,6e4);
 app.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
 if(e.target.checked)done[k]=1;else delete done[k];set('done',done);
@@ -890,8 +953,8 @@ balk.addEventListener('keydown',e=>{if(e.key==='Escape')vast.hidden=true});
 vast.addEventListener('click',e=>{if(e.target.closest('a'))vast.hidden=true});
 document.addEventListener('pointerdown',e=>{if(!balk.contains(e.target))vast.hidden=true});
 document.addEventListener('focusin',e=>{if(!balk.contains(e.target))vast.hidden=true});
-addEventListener('hashchange',()=>show());
-show();
+addEventListener('hashchange',()=>{if(location.hash!=='#voortgang')erbijBasis=false;show()});
+show();haalBij();
 if('serviceWorker' in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
