@@ -1,0 +1,16 @@
+{
+  "name": "Clash gids",
+  "short_name": "Clash gids",
+  "description": "Onofficiële Nederlandstalige gids voor Clash of Clans",
+  "lang": "nl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#58c1f0",
+  "theme_color": "#3f7412",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
