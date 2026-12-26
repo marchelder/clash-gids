@@ -129,6 +129,7 @@ nav a[aria-current]{color:#fff;border-color:var(--acc)}nav a[aria-current] svg{c
 .vo .num{line-height:1.3}.vo p{margin-top:3px}.vo .kop{align-items:start}
 .inli{margin:12px -16px -13px}.uit li>.small{color:var(--dim);margin-top:8px}
 
+#taal{flex:none;width:44px;height:44px;padding:0;color:var(--acc)}
 /* bases */
 .bases{flex-wrap:wrap}.bases button{flex:0 0 auto;padding:0 14px;max-width:220px;overflow:hidden;text-overflow:ellipsis}.bases small{font-weight:600;opacity:.75}
 .hek{display:block;position:relative}.hek::before{content:"#";position:absolute;left:13px;top:4px;line-height:46px;font-weight:700;color:var(--acc)}.hek .veld{padding-left:29px;text-transform:uppercase}.hek .veld::placeholder{text-transform:none}
@@ -155,7 +156,7 @@ a.knop{display:grid;place-items:center;text-decoration:none;text-align:center}.n
 </head>
 <body>
 <header class="kopbalk"><div class="wrap top"><a href="#dorp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 14 9 4h14l7 10z" fill="#a6b0f2"/><path d="M5 16h22v12H5z" fill="#fff"/><path d="M12 28v-5a4 4 0 0 1 8 0v5z" fill="#0d0f10"/></svg>Clash gids</a>
-<form class="zoek" id="zoek" role="search"><input class="veld" id="spq" type="search" placeholder="Speler-ID" aria-label="Speler-ID, het hekje staat er al" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="search"><button aria-label="Zoek speler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></button><div id="spvast" class="panel" hidden></div></form></div></header>
+<form class="zoek" id="zoek" role="search"><input class="veld" id="spq" type="search" placeholder="Speler-ID" aria-label="Speler-ID, het hekje staat er al" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="search"><button aria-label="Zoek speler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></button><div id="spvast" class="panel" hidden></div></form><button id="taal" class="mini" type="button" lang="en" aria-label="Switch to English">EN</button></div></header>
 <main id="app" class="wrap"></main>
 <footer class="wrap">
 <p>Dit materiaal is onofficieel en wordt niet onderschreven door Supercell. Meer informatie: <a href="https://www.supercell.com/fan-content-policy">Fan Content Policy van Supercell</a>. Plaatjes: Supercell Fankit.</p>
@@ -170,7 +171,19 @@ a.knop{display:grid;place-items:center;text-decoration:none;text-align:center}.n
 <a href="#tips" data-t="tips"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.700V17h8v-2.300A7 7 0 0 0 12 2zM8 19h8v1.500a2 2 0 0 1-2 1.500h-4a2 2 0 0 1-2-1.500z"/></svg>Tips</a>
 </div></nav>
 <script>
+// Taal: nl of en. Zonder eigen keuze volgt de app de taal van het toestel; wie de app al gebruikte houdt Nederlands
+const TAAL=(()=>{try{const t=localStorage.getItem('cocgids:taal');if(t)return t==='en'?'en':'nl';
+const eerder=Object.keys(localStorage).some(k=>k.startsWith('cocgids:'))||/^nl/i.test(navigator.language||'nl');localStorage.setItem('cocgids:taal',eerder?'nl':'en');return eerder?'nl':'en'}catch{return'nl'}})();
+if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=14"><\/script>')}
+</script>
+<script>
 {
+// ── Vertaling ── De Nederlandse tekst is de sleutel, het Engels staat in en.js (EN). T('tekst') voor losse tekst, T`tekst ${x}` voor tekst met gaten.
+// Ontbreekt een vertaling, dan blijft het Nederlands staan. De gegevens hieronder blijven Nederlands: vertaal ze pas bij het tonen, want doelen, vinkt en vinktB lezen ze
+const EN=TAAL==='en'&&window.EN||null;
+const T=(s,...x)=>{if(typeof s==='string')return EN?.[s]??s;if(EN){const t=EN[s.reduce((a,b,i)=>a+`{${i-1}}`+b)];if(t!=null)return t.replace(/\{(\d)\}/g,(_,i)=>x[i])}
+return s.reduce((a,b,i)=>a+x[i-1]+b)};
+const LAND=EN?'en-GB':'nl-NL';
 // ── Gegevens ── a: legers [naam, type, eenheden, uitvoering], u: upgradelijst, r: rushadvies
 const L='Lucht',G='Grond',M='Gemengd';
 const TH={
@@ -663,41 +676,41 @@ const art=t=>`<img id="art" src="img/th${t}.png" alt="Town Hall ${t}">`;
 const ICON=[['P.E.K.K.A Titan','pekka-titan-squad'],['Balloon Squad','balloon-squad'],['Queen Charge Hybrid','archer-queen'],['Electro Dragon','electro-dragon'],['Dragon Rider','dragon-rider'],['Air Slice','dragon-rider'],['Super Dragon','super-dragon'],['Super Witch','super-witch'],['Super Yeti','super-yeti'],['Super Bowler','super-bowler'],['Root Rider','root-rider'],['Thrower','thrower'],['LaLo','lava-hound'],['LavaLoon','lava-hound'],['Witch','witch'],['Yeti','yeti'],['GoHo','hog-rider'],['Hog','hog-rider'],['Giant','giant'],['Brede grond','giant'],['Balloon','balloon'],['Drag','dragon'],['Hydra','dragon']];
 const pic=n=>`<img class="pic" src="img/${ICON.find(([k])=>n.includes(k))[1]}.png" alt="" loading="lazy">`;
 
-const techniek=n=>{const t=tech(n);return `<h4>Zo voer je het uit</h4><ol class="stap">${t.s.map((x,i)=>`<li><span class="num">${i+1}</span><p>${x}</p></li>`).join('')}</ol><h4>Goed tegen</h4><p>${t.g}</p><h4>Veelgemaakte fout</h4><p>${t.v}</p>`};
+const techniek=n=>{const t=tech(n);return `<h4>${T`Zo voer je het uit`}</h4><ol class="stap">${t.s.map((x,i)=>`<li><span class="num">${i+1}</span><p>${T(x)}</p></li>`).join('')}</ol><h4>${T`Goed tegen`}</h4><p>${T(t.g)}</p><h4>${T`Veelgemaakte fout`}</h4><p>${T(t.v)}</p>`};
 const held=()=>{const l=HELD.map((h,i)=>[h,(MX[th]||{h:th>3?[1]:[]}).h[i]]).filter(x=>x[1]);
-return l.length?l.map(([[n,rol,uit,dier],max])=>`<details><summary class="txt met"><span><h3>${n}</h3><small>Tot niveau ${max}</small></span></summary><div class="body"><p>${rol}</p>${vanaf(uit)?`<h4>Uitrusting</h4><p>${vanaf(uit)}</p>`:''}${vanaf(dier)?`<h4>Huisdier</h4><p>${vanaf(dier)}</p>`:''}</div></details>`).join(''):'<p class="note">Je eerste held komt op TH4: de Barbarian King.</p>'};
-const legerTekst=([n,t,u,how,win])=>`<p>${how}</p>${techniek(n)}${win?`<p>Gemeten over ${win[1]} aanvallen.</p>`:''}<h4>Troepen</h4><ul class="units">${u.split(', ').map(x=>`<li>${x.replace(/^\d+( à \d+)?/,'<b>$&</b>')}</li>`).join('')}</ul>`;
-const army=([n,t,u,how,win],open)=>`<details ${open?'open':''}><summary>${pic(n)}<span><h3>${n}</h3><small>${t}, ${(tech(n).m).toLowerCase()}</small></span>${win?`<span class="win ${win[0]>=70?'hi':''}">${win[0]}%</span>`:'<i></i>'}</summary>
+return l.length?l.map(([[n,rol,uit,dier],max])=>`<details><summary class="txt met"><span><h3>${n}</h3><small>${T`Tot niveau ${max}`}</small></span></summary><div class="body"><p>${T(rol)}</p>${vanaf(uit)?`<h4>${T`Uitrusting`}</h4><p>${T(vanaf(uit))}</p>`:''}${vanaf(dier)?`<h4>${T`Huisdier`}</h4><p>${T(vanaf(dier))}</p>`:''}</div></details>`).join(''):`<p class="note">${T`Je eerste held komt op TH4: de Barbarian King.`}</p>`};
+const legerTekst=([n,t,u,how,win])=>`<p>${T(how)}</p>${techniek(n)}${win?`<p>${T`Gemeten over ${win[1]} aanvallen.`}</p>`:''}<h4>${T`Troepen`}</h4><ul class="units">${T(u).split(', ').map(x=>`<li>${x.replace(/^\d+( à \d+|-\d+)?/,'<b>$&</b>')}</li>`).join('')}</ul>`;
+const army=([n,t,u,how,win],open)=>`<details ${open?'open':''}><summary>${pic(n)}<span><h3>${T(n)}</h3><small>${T(t)}, ${T(tech(n).m).toLowerCase()}</small></span>${win?`<span class="win ${win[0]>=70?'hi':''}">${win[0]}%</span>`:'<i></i>'}</summary>
 <div class="body">${legerTekst([n,t,u,how,win])}</div></details>`;
-const winNote='<p class="note">Percentage: aanvallen met drie sterren in Legend League, volgens ClashChamps (december 2026).</p>';
+const winNote=`<p class="note">${T`Percentage: aanvallen met drie sterren in Legend League, volgens ClashChamps (december 2026).`}</p>`;
 const btn=(attr,v,label,on,aria)=>`<button data-${attr}="${v}" aria-pressed="${on}"${aria?` aria-label="${aria}"`:''}>${label}</button>`;
 const count=()=>TH[th].u.filter((_,i)=>done[th+':'+i]).length;
 
-const rij=(k,l)=>l&&l.length?`<section class="panel"><div class="th"><span>${k}</span></div><ul class="list uit">${l.map(([a,b])=>`<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ul></section>`:'';
+const rij=(k,l)=>l&&l.length?`<section class="panel"><div class="th"><span>${k}</span></div><ul class="list uit">${l.map(([a,b])=>`<li><h3>${T(a)}</h3><p>${T(b)}</p></li>`).join('')}</ul></section>`:'';
 const cijfers=()=>{const m=MX[th];if(!m)return'';const tab=(h,l)=>`<h3>${h}</h3><dl>${l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
-return `<section class="panel"><details><summary class="txt">Hoogste niveaus op TH${th}</summary><div class="body cijfers">${tab('Helden',HELD.map((h,i)=>[h[0],m.h[i]]).filter(x=>x[1]))}${tab('Leger',LEGERGEB.map((n,i)=>[n,m.b[i]]).filter(x=>x[1]))}${tab('Verdediging',VERD.map((n,i)=>[n,m.d[i]]).filter(x=>x[1]).map(([n,[c,l]])=>[(c>1?c+'x ':'')+n,l]).concat([[m.w[0]+' muren',th===19?'19, waarvan 150 naar 20':m.w[1]]]))}</div></details></section>`};
+return `<section class="panel"><details><summary class="txt">${T`Hoogste niveaus op TH${th}`}</summary><div class="body cijfers">${tab(T('Helden'),HELD.map((h,i)=>[h[0],m.h[i]]).filter(x=>x[1]))}${tab(T('Leger'),LEGERGEB.map((n,i)=>[n,m.b[i]]).filter(x=>x[1]))}${tab(T('Verdediging'),VERD.map((n,i)=>[n,m.d[i]]).filter(x=>x[1]).map(([n,[c,l]])=>[(c>1?c+'x ':'')+n,l]).concat([[m.w[0]+T(' muren'),th===19?T('19, waarvan 150 naar 20'):m.w[1]]]))}</div></details></section>`};
 const subs={
-aanvallen:(d,g=GIDS[th])=>`<section class="panel pad"><h2>Waar je op let</h2><p class="lead">${g.w}</p></section>
-<section class="panel strip"><div class="th"><span>Legers voor TH${th}</span><span>${th===19?'Drie sterren':''}</span></div>${d.a.map((x,i)=>army(x,!i)).join('')}${th===19?winNote:''}</section>
-<section class="panel"><div class="th"><span>Je helden op TH${th}</span></div>${held()}</section>`,
-upgrades:(d,g=GIDS[th])=>`${jouw()}<section class="panel strip"><div class="th"><span>Eerst upgraden</span></div><div class="bar"><i id="fill" style="width:${count()/d.u.length*100}%"></i></div><ul class="check">${d.u.map((x,i)=>{const k=th+':'+i,[w,p]=g.u[i];return `<li><label><input type="checkbox" id="c${i}" data-k="${k}" ${done[k]?'checked':''}><span>${x}</span><p>${w}${p?`<b>${p}</b>`:''}</p></label></li>`}).join('')}</ul><p class="note">Dit is de rustige volgorde, voor een sterk dorp. Wil je zo snel mogelijk omhoog? Kijk dan bij <a href="#rushen">Rushen</a>. Kosten en tijden zijn zonder korting.</p></section>
-${rij('Eerst in het Laboratory',labStand(g.l))}
-${g.d?`<section class="panel"><div class="th"><span>Volgorde voor je verdediging</span></div><ol>${g.d.map((x,i)=>`<li><span class="num">${i+1}</span><p>${x}</p></li>`).join('')}</ol></section>`:''}
-${rij('Veelgemaakte fouten',g.f)}
-${g.g?`<section class="panel strip pad"><h2>Wanneer naar TH${th+1}?</h2><p class="lead">${g.g}</p></section>`:''}${cijfers()}`,
-nieuw:(d,g=GIDS[th])=>`${rij('Nieuw op TH'+th,g.n)}${cijfers()}`};
+aanvallen:(d,g=GIDS[th])=>`<section class="panel pad"><h2>${T`Waar je op let`}</h2><p class="lead">${T(g.w)}</p></section>
+<section class="panel strip"><div class="th"><span>${T`Legers voor TH${th}`}</span><span>${th===19?T('Drie sterren'):''}</span></div>${d.a.map((x,i)=>army(x,!i)).join('')}${th===19?winNote:''}</section>
+<section class="panel"><div class="th"><span>${T`Je helden op TH${th}`}</span></div>${held()}</section>`,
+upgrades:(d,g=GIDS[th])=>`${jouw()}<section class="panel strip"><div class="th"><span>${T`Eerst upgraden`}</span></div><div class="bar"><i id="fill" style="width:${count()/d.u.length*100}%"></i></div><ul class="check">${d.u.map((x,i)=>{const k=th+':'+i,[w,p]=g.u[i];return `<li><label><input type="checkbox" id="c${i}" data-k="${k}" ${done[k]?'checked':''}><span>${T(x)}</span><p>${T(w)}${p?`<b>${T(p)}</b>`:''}</p></label></li>`}).join('')}</ul><p class="note">${T`Dit is de rustige volgorde, voor een sterk dorp. Wil je zo snel mogelijk omhoog? Kijk dan bij <a href="#rushen">Rushen</a>. Kosten en tijden zijn zonder korting.`}</p></section>
+${rij(T('Eerst in het Laboratory'),labStand(g.l))}
+${g.d?`<section class="panel"><div class="th"><span>${T`Volgorde voor je verdediging`}</span></div><ol>${g.d.map((x,i)=>`<li><span class="num">${i+1}</span><p>${T(x)}</p></li>`).join('')}</ol></section>`:''}
+${rij(T('Veelgemaakte fouten'),g.f)}
+${g.g?`<section class="panel strip pad"><h2>${T`Wanneer naar TH${th+1}?`}</h2><p class="lead">${T(g.g)}</p></section>`:''}${cijfers()}`,
+nieuw:(d,g=GIDS[th])=>`${rij(T('Nieuw op TH')+th,g.n)}${cijfers()}`};
 let sub=get('sub','aanvallen');if(!subs[sub])sub='aanvallen';
 let type='Alles';
 const intro=(h,p,extra='')=>`<header class="panel pad"><h1>${h}</h1><p class="lead">${p}</p>${extra}</header>`;
 
-const picker=()=>`<div class="seg" id="pick" role="group" aria-label="Kies je Town Hall">${levels.map(l=>btn('th',l,l,l===th,'Town Hall '+l)).join('')}</div>`;
-const ready=()=>{const k=PLAN[th].k,n=k.filter((_,i)=>done['r'+th+':'+i]).length;return n===k.length?(th===19?'Alles klaar':'Je kunt door'):`${n} / ${k.length}`};
+const picker=()=>`<div class="seg" id="pick" role="group" aria-label="${T`Kies je Town Hall`}">${levels.map(l=>btn('th',l,l,l===th,'Town Hall '+l)).join('')}</div>`;
+const ready=()=>{const k=PLAN[th].k,n=k.filter((_,i)=>done['r'+th+':'+i]).length;return n===k.length?(th===19?T('Alles klaar'):T('Je kunt door')):`${n} / ${k.length}`};
 
 // ── Tracker: één keer instellen, daarna per upgrade starten. Alles staat op dit toestel ──
 // dorp = {thr:[Town Hall, klaar op], rij:[[code, niveau, aantal, klaar op (0 = staat stil), extra bouwer]], bob, mist}
-const GROEP={h:'Helden en Guardians',l:'Legergebouwen',o:'Laboratory',s:'Squads',p:'Huisdieren',v:'Verdediging',t:'Vallen',r:'Mijnen en opslag',w:'Muren',u:'Uitrusting'};
-const GROEPB={h:'Helden',o:'Star Laboratory',r:'Mijnen, opslag en Clock Tower'};
-const BOUW='lvrwt',STOF={g:'goud',e:'elixir',d:'Dark Elixir'},ARTIL='1000031';
+const GROEP={h:T('Helden en Guardians'),l:T('Legergebouwen'),o:'Laboratory',s:'Squads',p:T('Huisdieren'),v:T('Verdediging'),t:T('Vallen'),r:T('Mijnen en opslag'),w:T('Muren'),u:T('Uitrusting')};
+const GROEPB={h:T('Helden'),o:'Star Laboratory',r:T('Mijnen, opslag en Clock Tower')};
+const BOUW='lvrwt',STOF={g:T('goud'),e:'elixir',d:'Dark Elixir'},ARTIL='1000031';
 const NIV={},CODE={},CODEB={},ALLES={...SPEL,...SPELB},HOEV={...AANTAL,...AANTALB};
 for(const[l,c]of[[SPEL,CODE],[SPELB,CODEB]])for(const k in l){NIV[k]=l[k][3].split(';').map(x=>x.split(',').map(Number));c[l[k][0].toLowerCase()]=k}
 // De twee dorpen. Een dorp uit de Builder Base heeft b:1. sl: voorvoegsel in de opslag, api: naam bij Supercell
@@ -710,18 +723,19 @@ const soort=id=>ALLES[id][1],maxNiv=(id,t)=>NIV[id].filter(x=>x[0]<=t).length;
 const aantal=(id,t)=>+id===+ARTIL&&t>16?0:BOUW.includes(soort(id))?(HOEV[id]||[]).reduce((s,[l,n])=>s+(l<=t?n:0),0):maxNiv(id,t)?1:0;
 const korting=(g,w=DW)=>1-get(w.sl+(BOUW.includes(g)||g==='h'?'kortB':'kortL'),0)/100;
 const stap=(id,van)=>{const x=!van&&ALLES[id][7]?[0,...ALLES[id][7]]:NIV[id][BOUW.includes(soort(id))?van:van-1],k=korting(soort(id),wid(id));return x?[x[1]*k,x[2]*k]:[0,0]};
-const nl=(n,d=1)=>n.toLocaleString('nl-NL',{maximumFractionDigits:d});
-const geld=k=>k>=1000?nl(k/1000)+' mln':nl(k*1000,0);
-const duur=u=>u<=0?'direct':u<1?`${Math.max(1,Math.round(u*60))} min`:u<24?`${nl(u,0)} uur`:`${nl(u/24)} ${u===24?'dag':'dagen'}`;
-const over=ms=>{const m=Math.max(1,Math.ceil(ms/6e4)),d=Math.floor(m/1440),u=Math.floor(m%1440/60);return d?`${d}d ${u}u`:u?`${u}u ${m%60}m`:`${m}m`};
-const wanneer=t=>new Date(t).toLocaleString('nl-NL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-const datum=t=>new Date(t).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'});
+const nl=(n,d=1)=>n.toLocaleString(LAND,{maximumFractionDigits:d});
+const geld=k=>k>=1000?nl(k/1000)+T(' mln'):nl(k*1000,0);
+const duur=u=>u<=0?T('direct'):u<1?`${T`${Math.max(1,Math.round(u*60))} min`}`:u<24?`${T`${nl(u,0)} uur`}`:`${nl(u/24)} ${u===24?T('dag'):T('dagen')}`;
+const UUR=EN?'h':'u';
+const over=ms=>{const m=Math.max(1,Math.ceil(ms/6e4)),d=Math.floor(m/1440),u=Math.floor(m%1440/60);return d?`${d}d ${u}${UUR}`:u?`${u}${UUR} ${m%60}m`:`${m}m`};
+const wanneer=t=>new Date(t).toLocaleString(LAND,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const datum=t=>new Date(t).toLocaleDateString(LAND,{day:'numeric',month:'short',year:'numeric'});
 const pct=(a,b)=>b?a>=b?100:Math.floor(a/b*100):100;
 const prijs=(id,l)=>{const[c,u]=stap(id,l),st=STOF[ALLES[id][2]];return c?`${geld(c)}${st?' '+st:''} · ${duur(u)}`:''};
 
 // Tekst uit het spel (Data Export) naar een dorp
-const lees=txt=>{let j;try{j=JSON.parse(txt.trim())}catch{throw 'Dit is niet de volledige tekst uit het spel. Tik in het spel opnieuw op Copy en plak alles.'}
-if(!j||!Array.isArray(j.buildings))throw 'Hier staan geen dorpsgegevens in. Gebruik de knop Copy bij Data Export.';
+const lees=txt=>{let j;try{j=JSON.parse(txt.trim())}catch{throw T('Dit is niet de volledige tekst uit het spel. Tik in het spel opnieuw op Copy en plak alles.')}
+if(!j||!Array.isArray(j.buildings))throw T('Hier staan geen dorpsgegevens in. Gebruik de knop Copy bij Data Export.');
 const bb={b:1,thr:null,rij:[],mist:[],bob:0},nu=Date.now(),t=j.timestamp>1e9&&j.timestamp*1000<nu+864e5?j.timestamp*1000:nu,rij=[];let thr=null;
 for(const k of['buildings','traps','heroes','guardians','units','squads','siege_machines','spells','pets','equipment'])for(const x of Array.isArray(j[k])?j[k]:[]){
 const id=Number(x?.data),l=Number(x?.lvl),n=Number(x?.cnt??1),s=Number(x?.timer??0);
@@ -735,8 +749,8 @@ if(id===1000034&&l>0&&l<=10)bb.thr=[l,kl];else if(id===1000047&&l>0)bb.bob=1;els
 if(bb.thr?.[0]>1&&!bb.rij.some(x=>soort(x[0])==='o'))bb.mist.push('o');if(bb.thr?.[0]>4&&!bb.rij.some(x=>soort(x[0])==='h'))bb.mist.push('h');
 const gear=[[1000008,'y1'],[1000009,'y3'],[1000013,'y5']].filter(([id])=>j.buildings.some(x=>x?.data===id&&x.gear_up)).map(x=>x[1]);
 if(j.buildings.some(x=>x?.data===1000064))gear.push('y1','y3','y5','y9');
-if(!thr)throw 'Je Town Hall staat er niet in. Kopieer de gegevens opnieuw uit het spel.';
-if(thr[0]<2||thr[0]>19)throw 'De app kent Town Hall 2 tot en met 19. Deze gegevens horen bij TH'+thr[0]+'.';
+if(!thr)throw T('Je Town Hall staat er niet in. Kopieer de gegevens opnieuw uit het spel.');
+if(thr[0]<2||thr[0]>19)throw T('De app kent Town Hall 2 tot en met 19. Deze gegevens horen bij TH')+thr[0]+'.';
 // lijsten die het spel niet meestuurt, tellen niet mee in plaats van als 0
 const mist=[['squads','s'],['pets','p'],['siege_machines','z']].filter(([k,g])=>!Array.isArray(j[k])&&!rij.some(x=>soort(x[0])===g||g==='z'&&SPEL[x[0]][5]?.[0]===1000059)).map(x=>x[1]);
 return{gear,bb:bb.thr?.[0]>1&&bb.rij.length?bb:null,tag:tagVan(j.tag),thr,rij,mist,bob:j.buildings.some(x=>x?.data===1000064)?1:0}};
@@ -783,16 +797,16 @@ tot:Math.floor(tel.reduce((s,g)=>s+Math.min(1,gr[g].a/gr[g].b),0)/tel.length*100
 
 const niveau=(s,id)=>Math.max(0,...(s.it[id]||[]).map(x=>x[0]));
 const VEREIST={h:[1000071,'Hero Hall'],o:[1000007,'Laboratory'],s:[1000007,'Laboratory'],p:[1000068,'Pet House'],u:[1000070,'Blacksmith']};
-const blok=(s,id,l)=>{const w=ALLES[id][5];if(w&&!l)return niveau(s,w[0])<w[1]?`eerst ${ALLES[w[0]][0]} ${w[1]}`:'';
+const blok=(s,id,l)=>{const w=ALLES[id][5];if(w&&!l)return niveau(s,w[0])<w[1]?`${T`eerst ${ALLES[w[0]][0]} ${w[1]}`}`:'';
 if(!l&&ALLES[id][4]){const tel={};for(const[b,m]of ALLES[id][4])(tel[b]??=[0,m])[0]++;
-for(const b in tel)if((s.it[b]||[]).reduce((a,x)=>a+(x[0]===tel[b][1]&&!x[2]?x[1]:0),0)<tel[b][0])return `eerst ${tel[b][0]}x ${ALLES[b][0]} op ${tel[b][1]}`}
-const v=s.w.b?soort(id)==='o'&&[s.w.labId,s.w.lab]:VEREIST[soort(id)],e=NIV[id][l]?.[3];return v&&e&&niveau(s,v[0])<e?`eerst ${v[1]} ${e}`:''};
+for(const b in tel)if((s.it[b]||[]).reduce((a,x)=>a+(x[0]===tel[b][1]&&!x[2]?x[1]:0),0)<tel[b][0])return `${T`eerst ${tel[b][0]}x ${ALLES[b][0]} op ${tel[b][1]}`}`}
+const v=s.w.b?soort(id)==='o'&&[s.w.labId,s.w.lab]:VEREIST[soort(id)],e=NIV[id][l]?.[3];return v&&e&&niveau(s,v[0])<e?`${T`eerst ${v[1]} ${e}`}`:''};
 
 const start=(id,l,n=1)=>{const w=wid(id),d=bijwerken(dorp(w)),s=reken(d),g=soort(id);
 if(blok(s,id,l)||l>=maxNiv(id,s.t))return show(true);
 const vrij=!l&&!bouwt(id),u=vrij?0:stap(id,l)[1]; // vrijspelen gaat direct
-if(u>0){const vol=g==='p'?s.loopt.some(x=>x.w==='p')&&'Je Pet House is al bezig.':'os'.includes(g)?s.loopt.some(x=>x.w==='o')&&`Je ${w.lab} is al bezig.`:s.bezig>=s.hut&&'Al je builders zijn al bezig.';
-if(vol&&!confirm(vol+' Toch starten?'))return}
+if(u>0){const vol=g==='p'?s.loopt.some(x=>x.w==='p')&&T('Je Pet House is al bezig.'):'os'.includes(g)?s.loopt.some(x=>x.w==='o')&&`${T`Je ${w.lab} is al bezig.`}`:s.bezig>=s.hut&&T('Al je builders zijn al bezig.');
+if(vol&&!confirm(vol+T(' Toch starten?')))return}
 if(l)n=Math.min(n,d.rij.find(y=>y[0]===+id&&y[1]===l&&!y[3])?.[2]||0);
 if(!n||l&&!eraf(d,id,l,n))return show(true);
 if(!l)for(const[b,m]of ALLES[id][4]||[])eraf(d,b,m,1);
@@ -800,9 +814,9 @@ if(u>0)d.rij.push([+id,l,1,Date.now()+u*36e5,0]);else{const na=l?l+1:eerste(id);
 sla(d);show(true)};
 const lopend=(i,wat)=>{const d=dorp(hier()),x=i<0?null:d.rij[i],k=x?x[3]:d.thr[1];if(!k)return show(true);let nieuw;
 if(wat==='klaar')nieuw=1;
-else if(wat==='tijd'){const a=prompt('Hoe lang duurt het nog? Bijvoorbeeld 2d 5u of 40m',over(k-Date.now()));if(!a)return;
-const m=[['d',1440],['u|h',60],['m',1]].reduce((s,[e,f])=>s+(+(a.match(new RegExp('(\\d+)\\s*('+e+')','i'))?.[1]||0))*f,0);if(!m)return alert('Schrijf de tijd zo: 2d 5u 30m');nieuw=Date.now()+m*6e4}
-else{if(!confirm('Deze upgrade stoppen? Het niveau blijft zoals het was.'))return;
+else if(wat==='tijd'){const a=prompt(T('Hoe lang duurt het nog? Bijvoorbeeld 2d 5u of 40m'),over(k-Date.now()));if(!a)return;
+const m=[['d',1440],['u|h',60],['m',1]].reduce((s,[e,f])=>s+(+(a.match(new RegExp('(\\d+)\\s*('+e+')','i'))?.[1]||0))*f,0);if(!m)return alert(T('Schrijf de tijd zo: 2d 5u 30m'));nieuw=Date.now()+m*6e4}
+else{if(!confirm(T('Deze upgrade stoppen? Het niveau blijft zoals het was.')))return;
 if(!x)d.thr[1]=0;else{d.rij.splice(i,1);if(x[1])erbij(d,x[0],x[1],x[2]);else for(const[b,m]of ALLES[x[0]][4]||[])erbij(d,b,m,1)}}
 if(nieuw){const v=nieuw===1?Date.now():nieuw;if(x)x[3]=v;else d.thr[1]=v}
 sla(d);show(true)};
@@ -812,7 +826,7 @@ if(van&&!eraf(d,id,van,n))return;if(naar)erbij(d,id,naar,n);sla(d);wijzig='';sho
 // ── Koppeling met de gids: "Dragon 5 en Lightning 7" wordt [[code,5],[code,7]] ──
 const doelen=t=>t.split(' en ').map(x=>{const m=x.match(/^(.+?) (\d+)$/),a=m?.[1].toLowerCase(),id=m&&(CODE[a]||CODE[a+' spell']);return id?[id,+m[2]]:null}).filter(Boolean);
 const labStand=l=>{const d=dorp();if(!l||!d||d.thr[0]!==th)return l;const s=reken(d);
-return l.map(([t,w])=>{const x=doelen(t);return x.length?[`${t} <span class="pct">${x.every(([id,n])=>niveau(s,id)>=n)?'Klaar':'jij: '+x.map(([id])=>niveau(s,id)).join(' en ')}</span>`,w]:[t,w]})};
+return l.map(([t,w])=>{const x=doelen(t);return x.length?[`${T(t)} <span class="pct">${x.every(([id,n])=>niveau(s,id)>=n)?T('Klaar'):T('jij: ')+x.map(([id])=>niveau(s,id)).join(T(' en '))}</span>`,w]:[t,w]})};
 const vinkt=(x,d,s)=>{x=x.replace(/^!/,'').replace(/ voor TH\d+$/,'');const id=a=>{a=a.toLowerCase().trim();return CODE[a]||CODE[a.replace(/s$/,'')]};
 const rest=i=>Object.values(s.gr).flatMap(q=>q.i).find(y=>y.id===i),max=i=>{const y=rest(i);return y&&y.a>=y.b};let m;
 if(x==='Alle nieuwe gebouwen staan er'||x==='Alle nieuwe gebouwen neerzetten')return[...'lvrwt'].every(g=>(s.gr[g]?.i||[]).every(y=>SPEL[y.id][4]||!y.rest.some(z=>!z[0]&&!z[2])));
@@ -839,23 +853,23 @@ if(m=x.match(/^(.+) (bouwen|plaatsen|kopen|gekocht)$/))return id(m[1])&&niveau(s
 const vinkB=(d,s)=>{let n=0;const v=(k,ok)=>{if(!done[k]&&ok){done[k]=1;n++}};
 BB[s.t].u.forEach((x,i)=>v('b'+s.t+':'+i,vinktB(x[0],s)));BBP[s.t].k.forEach((x,i)=>v('x'+s.t+':'+i,vinktB(x.replace(/^!/,''),s)));
 v('z1',besteT(s)>=18);v('z2',besteV(s)>=9);v('z3',helden(s)>=45);if(n)set('done',done)};
-const labStandB=l=>{const d=dorp(BW);if(!l||!d||d.thr[0]!==bh)return l;const s=reken(d);return l.map(([t,w])=>{const id=CODEB[t.toLowerCase()];return id?[`${t} <span class="pct">jij: ${niveau(s,id)}</span>`,w]:[t,w]})};
+const labStandB=l=>{const d=dorp(BW);if(!l||!d||d.thr[0]!==bh)return l;const s=reken(d);return l.map(([t,w])=>{const id=CODEB[t.toLowerCase()];return id?[`${t} <span class="pct">${T`jij: ${niveau(s,id)}`}</span>`,w]:[t,w]})};
 // Verdediging die meetelt voor de zesde builder gaat voor: Double Cannon 4, Archer Tower 6, Multi Mortar 9
 const DOEL={1000041:4,1000048:6,1000045:9};
 const straksB=s=>{const l=[],zes=!done.y9;for(const g of['h','l','v','r'])for(const x of s.gr[g]?.i||[]){
 const vrij=x.rest.filter(y=>!y[2]&&y[0]<x.mx&&!blok(s,x.id,y[0])),doel=zes&&DOEL[x.id]&&niveau(s,x.id)&&niveau(s,x.id)<DOEL[x.id];let r=vrij[0];if(!r)continue;
-let w=!r[0]?[0,'Nieuw op deze Builder Hall. Neerzetten gaat voor upgraden.']:x.id==1000046||x.id==1000040?[1,'Hiermee worden je troepen sterker of speel je een nieuwe troep vrij.']:g==='h'?[2,helden(s)<45?`Je helden staan samen op ${helden(s)}. Voor de zesde builder heb je 45 nodig.`:'Je held doet gratis mee in elk gevecht.']:x.id==1000082?[4,'Je troepen beginnen gezonder aan Stage 2.']:x.id==1000039?[5,'De Clock Tower werkt langer, dus alles gaat elke dag iets sneller.']:g==='l'?[4,'Maakt je leger sterker.']:g==='v'?[6,'Pas nadat je leger en helden bezig zijn.']:[7,'Voor buit die je over hebt.'];
-if(r[0]&&doel&&!x.rest.some(y=>y[2])){r=vrij[vrij.length-1];w=[3,`Je hebt ${ALLES[x.id][0]} ${DOEL[x.id]} nodig voor je zesde builder.`]}
+let w=!r[0]?[0,T('Nieuw op deze Builder Hall. Neerzetten gaat voor upgraden.')]:x.id==1000046||x.id==1000040?[1,T('Hiermee worden je troepen sterker of speel je een nieuwe troep vrij.')]:g==='h'?[2,helden(s)<45?`${T`Je helden staan samen op ${helden(s)}. Voor de zesde builder heb je 45 nodig.`}`:T('Je held doet gratis mee in elk gevecht.')]:x.id==1000082?[4,T('Je troepen beginnen gezonder aan Stage 2.')]:x.id==1000039?[5,T('De Clock Tower werkt langer, dus alles gaat elke dag iets sneller.')]:g==='l'?[4,T('Maakt je leger sterker.')]:g==='v'?[6,T('Pas nadat je leger en helden bezig zijn.')]:[7,T('Voor buit die je over hebt.')];
+if(r[0]&&doel&&!x.rest.some(y=>y[2])){r=vrij[vrij.length-1];w=[3,`${T`Je hebt ${ALLES[x.id][0]} ${DOEL[x.id]} nodig voor je zesde builder.`}`]}
 l.push([w[0],r[0]/x.mx,x.id,r[0],w[1]])}
 return l.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,3)};
 // Eén troep tegelijk: tot BH8 de keuze uit de gids, daarna de troep die het verst is
 const labKeusB=s=>{const kan=(s.gr.o?.i||[]).map(x=>[x.id,niveau(s,x.id),x.mx]).filter(([id,l,m])=>l&&l<m&&!blok(s,id,l)).sort((a,b)=>b[1]-a[1]);
-if(s.t<8)for(const[t,w]of BB[s.t].l){const x=kan.find(y=>y[0]===CODEB[t.toLowerCase()]);if(x)return[x[0],x[1],w]}
-return kan[0]?[kan[0][0],kan[0][1],(s.gr.o.i.some(x=>niveau(s,x.id)>kan[0][1]&&niveau(s,x.id)<x.mx))?'Je sterkste troep wacht op een hoger Star Laboratory of is al bezig. Deze kan nu wel.':besteT(s)<18?'Deze troep is het verst. Blijf bij één troep, want voor de zesde builder heb je er één op niveau 18 nodig.':'Deze troep is het verst. Maak eerst één leger helemaal af.']:null};
+if(s.t<8)for(const[t,w]of BB[s.t].l){const x=kan.find(y=>y[0]===CODEB[t.toLowerCase()]);if(x)return[x[0],x[1],T(w)]}
+return kan[0]?[kan[0][0],kan[0][1],(s.gr.o.i.some(x=>niveau(s,x.id)>kan[0][1]&&niveau(s,x.id)<x.mx))?T('Je sterkste troep wacht op een hoger Star Laboratory of is al bezig. Deze kan nu wel.'):besteT(s)<18?T('Deze troep is het verst. Blijf bij één troep, want voor de zesde builder heb je er één op niveau 18 nodig.'):T('Deze troep is het verst. Maak eerst één leger helemaal af.')]:null};
 
 // Volgorde voor vrije builders, gelijk aan de tips: nieuw, lab en Hero Hall, helden, kampen en Clan Castle, rest leger, verdediging
 const RANG={1000007:1,1000071:1,1000000:3,1000014:3};
-const WAAROM=[ 'Nieuw op deze Town Hall. Een nieuw gebouw helpt vanaf de eerste dag.','Hiermee worden je troepen of helden sterker. Dit gaat voor op de rest.','','Meer troepen in elke aanval.','Maakt je leger sterker.','Pas nadat je leger en helden bezig zijn.','Goedkoop en snel, goed voor tussendoor.','Voor buit die je over hebt.'];
+const WAAROM=[ T('Nieuw op deze Town Hall. Een nieuw gebouw helpt vanaf de eerste dag.'),T('Hiermee worden je troepen of helden sterker. Dit gaat voor op de rest.'),'',T('Meer troepen in elke aanval.'),T('Maakt je leger sterker.'),T('Pas nadat je leger en helden bezig zijn.'),T('Goedkoop en snel, goed voor tussendoor.'),T('Voor buit die je over hebt.')];
 // Hooguit de helft van de builders op helden, anders is je Dark Elixir steeds op. De rest van de helden sluit achteraan
 const rijBuilders=s=>{const l=[];let held=Math.max(1,Math.floor(s.hut/2))-s.loopt.filter(x=>x.w==='b'&&x.id&&soort(x.id)==='h').length;for(const g of['h','l','v','t','r'])for(const x of s.gr[g]?.i||[]){
 const r=x.rest.find(y=>!y[2]&&y[0]<x.mx);if(!r||blok(s,x.id,r[0])||g==='h'&&!r[0]&&!NIV[x.id][0][3])continue;
@@ -880,44 +894,44 @@ const besteLeger=b=>TH[b.t].a.map(a=>{let som=0,w=0,straf={Makkelijk:0,Gemiddeld
 for(const x of e){const l=b.n(x.id),g=x.hoofd?3:isBel(x.id)?.5:1,k=achter(x.id,l,b.t);som+=g*k;w+=g;if(l<x.eis){mis.push(x);if(x.hoofd)straf+=3}else if(k)laag.push({...x,k})}
 return{a,e,mis,laag:laag.sort((x,y)=>(y.hoofd?1:0)-(x.hoofd?1:0)||y.k-x.k),score:(w?som/w:0)+straf}}).sort((x,y)=>x.score-y.score)[0];
 // Volgorde voor het lab: [code, niveau, doel, uitleg, rang]. Rang 0 en 1: het best passende leger. 2: andere tips uit de gids. 3: leger voorbij het doel uit de gids
-const labRij=(b,best=besteLeger(b))=>{const gids={},l=[];(GIDS[b.t].l||[]).forEach(([t,w])=>{for(const[id,n]of doelen(t))gids[id]??=[Math.min(n,maxNiv(id,b.t)),w]});
-for(const{id,hoofd}of best.e){if(!'os'.includes(soort(id)))continue;const n=b.n(id),mx=maxNiv(id,b.t),g=gids[id]?.[0]||mx,w=`Hoort bij het best passende leger: ${best.a[0]}.`;if(n&&n<mx)l.push(n<g?[id,n,g,w,hoofd?0:1]:[id,n,mx,w,3])}
+const labRij=(b,best=besteLeger(b))=>{const gids={},l=[];(GIDS[b.t].l||[]).forEach(([t,w])=>{for(const[id,n]of doelen(t))gids[id]??=[Math.min(n,maxNiv(id,b.t)),T(w)]});
+for(const{id,hoofd}of best.e){if(!'os'.includes(soort(id)))continue;const n=b.n(id),mx=maxNiv(id,b.t),g=gids[id]?.[0]||mx,w=`${T`Hoort bij het best passende leger: ${T(best.a[0])}.`}`;if(n&&n<mx)l.push(n<g?[id,n,g,w,hoofd?0:1]:[id,n,mx,w,3])}
 for(const id in gids){const n=b.n(id);if(n&&n<gids[id][0]&&!best.e.some(x=>x.id===id))l.push([id,n,...gids[id],2])}
 return l.sort((x,y)=>x[4]-y[4])};
-const opsom=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' en '+l[l.length-1];
+const opsom=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+T(' en ')+l[l.length-1];
 const VOOR=[-.3,.5,0,.4,0,-.2]; // Queen en Warden gaan bij gelijke achterstand voor, King en Duke als laatste
 const advies=(b,sleutel)=>{const t=b.t;if(!TH[t])return'';const best=besteLeger(b);if(!best.e.length||HELD.every(x=>b.n(CODE[x[0].toLowerCase()])==null))return'';const uit=[],nm=x=>SPEL[x.id][0]+(x.eis>1&&b.n(x.id)?` ${x.eis}`:''),punt=(k,h,p,x='')=>uit.push(`<li><small class="soort">${k}</small><h3>${h}</h3><p>${p}</p>${x}</li>`);
 const hfd=best.e.filter(x=>x.hoofd),mist=best.mis,kern=mist.some(x=>x.hoofd);
-punt('Best passend leger',best.a[0],(kern?`${TH[t].a.length>1?'Dit leger is het dichtst bij':`Dit is het aanbevolen leger voor TH${t}`}, maar het kan nog niet helemaal. `:TH[t].a.length>1?`Van de ${TH[t].a.length} legers voor TH${t} past dit het best bij de niveaus van nu. `:`Dit is het aanbevolen leger voor TH${t}. `)+(hfd.length?`De kern: ${opsom(hfd.map(x=>`${SPEL[x.id][0]} ${b.n(x.id)||'ontbreekt'}${b.n(x.id)?` (max ${maxNiv(x.id,t)}${x.eis>1?`, Super vanaf ${x.eis}`:''})`:''}`))}.`:''),
-`${mist.length?`<p class="small">Nog nodig: ${opsom(mist.map(nm))}.</p>`:''}<details class="inli" data-g="advies" ${open.advies?'open':''}><summary class="txt">Zo speel je dit leger</summary><div class="body">${legerTekst(best.a)}</div></details>`);
+punt(T('Best passend leger'),T(best.a[0]),(kern?`${T`${TH[t].a.length>1?T('Dit leger is het dichtst bij'):`${T`Dit is het aanbevolen leger voor TH${t}`}`}, maar het kan nog niet helemaal.`} `:TH[t].a.length>1?`${T`Van de ${TH[t].a.length} legers voor TH${t} past dit het best bij de niveaus van nu.`} `:`${T`Dit is het aanbevolen leger voor TH${t}.`} `)+(hfd.length?`${T`De kern: ${opsom(hfd.map(x=>`${SPEL[x.id][0]} ${b.n(x.id)||T('ontbreekt')}${b.n(x.id)?` (max ${maxNiv(x.id,t)}${x.eis>1?`${T`, Super vanaf ${x.eis}`}`:''})`:''}`))}.`}`:''),
+`${mist.length?`<p class="small">${T`Nog nodig: ${opsom(mist.map(nm))}.`}</p>`:''}<details class="inli" data-g="advies" ${open.advies?'open':''}><summary class="txt">${T`Zo speel je dit leger`}</summary><div class="body">${legerTekst(best.a)}</div></details>`);
 const lab=labRij(b,best),goed=lab.filter(x=>x[4]!==2||isSp(x[0])),kies=(goed.length?goed:lab).slice(0,3),dicht=x=>b.wacht?.(x[0],x[1])||'',nu=kies.find(x=>!dicht(x)),later=kies.filter(dicht);
-if(kies.length)punt('Eerst in het lab',opsom(kies.map(x=>SPEL[x[0]][0])),`${nu?`Begin met ${SPEL[nu[0]][0]}. `:'Upgrade eerst het Laboratory. '}${later.length?`${opsom(later.map(x=>SPEL[x[0]][0]))} ${later.length>1?'wachten':'wacht'} nog op een hoger Laboratory. `:''}${kies[0][4]===2?kies[0][3]:'Een leger waarvan de troepen en spreuken op niveau zijn, levert meer op dan van alles een beetje.'}`,`<dl>${kies.map(([id,n,d])=>`<div><dt>${SPEL[id][0]}</dt><dd>${n} → ${d}</dd></div>`).join('')}</dl>`);
+if(kies.length)punt(T('Eerst in het lab'),opsom(kies.map(x=>SPEL[x[0]][0])),`${nu?`${T`Begin met ${SPEL[nu[0]][0]}.`} `:T('Upgrade eerst het Laboratory. ')}${later.length?`${T`${opsom(later.map(x=>SPEL[x[0]][0]))} ${later.length>1?T('wachten'):T('wacht')} nog op een hoger Laboratory.`} `:''}${kies[0][4]===2?kies[0][3]:T('Een leger waarvan de troepen en spreuken op niveau zijn, levert meer op dan van alles een beetje.')}`,`<dl>${kies.map(([id,n,d])=>`<div><dt>${SPEL[id][0]}</dt><dd>${n} → ${d}</dd></div>`).join('')}</dl>`);
 const hl=HELD.map((x,i)=>{const id=CODE[x[0].toLowerCase()],l=b.n(id),mx=maxNiv(id,t);return{x,i,id,l,mx,k:l==null||!mx?0:achter(id,l,t)}}),ach=hl.filter(x=>x.k).sort((x,y)=>y.k+VOOR[y.i]-x.k-VOOR[x.i]);
 if(ach[0]){const{x,id,l,mx}=ach[0],lijst=(tekst,wat)=>{if(!tekst)return'';const k=Object.keys(SPEL).filter(c=>soort(c)===wat&&tekst.includes(SPEL[c][0])&&maxNiv(c,t)&&(SPEL[c][0]!=='Fireball'||best.a[2].includes('Fireball')));if(!k.length||k.some(c=>b.n(c)==null))return'';const heb=k.filter(c=>b.n(c));
-return heb.length?opsom(heb.map(c=>`${SPEL[c][0]} ${b.n(c)} (max ${maxNiv(c,t)})`)):`nog vrijspelen, ${SPEL[k[0]][0]} past goed`},ur=lijst(vanaf(x[2],t),'u'),dr=lijst(vanaf(x[3],t),'p');
-punt('Held om nu te upgraden',`${x[0]} <span class="goud">${l?`${l} van ${mx}`:'vrijspelen'}</span>`,`${x[1]} ${l?hoort(id,l)<t?`Niveau ${l} hoort bij TH${hoort(id,l)}.`:'Nog een paar niveaus en deze held is klaar.':'Deze held is hier al te krijgen.'}${ach[1]?` Daarna: ${ach[1].x[0]} (${ach[1].l||0} van ${ach[1].mx}).`:''}`,
-l&&(ur||dr)?`<p class="small">${[ur&&'Uitrusting die past: '+ur+'.',dr&&'Huisdier dat past: '+dr+'.'].filter(Boolean).join('<br>')}</p>`:'')}
+return heb.length?opsom(heb.map(c=>`${SPEL[c][0]} ${b.n(c)} (max ${maxNiv(c,t)})`)):`${T`nog vrijspelen, ${SPEL[k[0]][0]} past goed`}`},ur=lijst(vanaf(x[2],t),'u'),dr=lijst(vanaf(x[3],t),'p');
+punt(T('Held om nu te upgraden'),`${x[0]} <span class="goud">${l?`${T`${l} van ${mx}`}`:T('vrijspelen')}</span>`,`${T(x[1])} ${l?hoort(id,l)<t?`${T`Niveau ${l} hoort bij TH${hoort(id,l)}.`}`:T('Nog een paar niveaus en deze held is klaar.'):T('Deze held is hier al te krijgen.')}${ach[1]?` ${T`Daarna: ${ach[1].x[0]} (${ach[1].l||0} van ${ach[1].mx}).`}`:''}`,
+l&&(ur||dr)?`<p class="small">${[ur&&T('Uitrusting die past: ')+ur+'.',dr&&T('Huisdier dat past: ')+dr+'.'].filter(Boolean).join('<br>')}</p>`:'')}
 // Te snel omhoog: nog onder het maximum van de vorige Town Hall
 if(t>7){const oud=(id,l)=>l!=null&&l<maxNiv(id,t-1),hv=hl.filter(x=>x.l!=null&&maxNiv(x.id,t-1)),ho=hv.filter(x=>oud(x.id,x.l)),lv=best.e.filter(x=>'os'.includes(soort(x.id))&&maxNiv(x.id,t-1)),lo=lv.filter(x=>oud(x.id,b.n(x.id))),gm=l=>l.length?l.reduce((s,x)=>s+achter(x.id,b.n(x.id),t),0)/l.length:0;
 const hs=ho.length*2>=hv.length&&gm(hv)>1.5,ls=lo.length*2>=lv.length&&gm(lv)>1.5;
-if(hs||ls)punt('Te snel omhoog gegaan',hs&&ls?'Helden en lab lopen achter':hs?'De helden lopen achter':'Het lab loopt achter',`${hs?`${ho.length<hv.length?`${ho.length} van de ${hv.length} helden ${ho.length===1?'zit':'zitten'}`:ho.length===1?`De ${ho[0].x[0]} zit`:`Alle ${ho.length} helden zitten`} nog onder het maximum van TH${t-1}. `:''}${ls?`Uit het leger ${best.a[0]} ${lo.length>1?'zitten':'zit'} ${opsom([...lo.slice(0,3).map(x=>SPEL[x.id][0]),...(lo.length>3?[`${lo.length-3} andere`]:[])])} nog onder dat van TH${t-1}. `.replace('dat van',hs?'dat van':'het maximum van'):''}${t<19?`Trek dit eerst bij en ga dan pas naar TH${t+1}.`:'Trek dit eerst bij, vóór verdediging en muren.'} Tegenstanders op TH${t} zijn anders vaak te sterk.${t<19?' Rush je bewust? Houd dan in elk geval de Queen en het lab bezig.':''}`)}
-if(!best.mis.length&&!kies.length&&!ach.length)punt('Helden en lab','Alles wat telt staat op het hoogste niveau',t<19?`Helden, lab en leger zijn klaar voor TH${t+1}.`:'Hoger kan nu niet.');
-return `<section class="panel strip"><div class="th"><span>Advies op maat</span><span>TH${t}</span></div><ul class="list uit">${uit.slice(0,4).join('')}</ul><p class="note">Berekend uit de niveaus van ${opsom(['helden','troepen','spreuken',...(t>7?['uitrusting']:[]),...(t>13?['huisdieren']:[])])}. De volgorde is een eigen inschatting. ${sleutel?'Gebouwen tellen hier niet mee.':'Gebouwen van spelers zijn niet openbaar, dus daarover staat hier niets.'}</p></section>`};
+if(hs||ls)punt(T('Te snel omhoog gegaan'),hs&&ls?T('Helden en lab lopen achter'):hs?T('De helden lopen achter'):T('Het lab loopt achter'),`${T`${hs?`${T`${ho.length<hv.length?`${T`${ho.length} van de ${hv.length} helden ${ho.length===1?T('zit'):T('zitten')}`}`:ho.length===1?`${T`De ${ho[0].x[0]} zit`}`:`${T`Alle ${ho.length} helden zitten`}`} nog onder het maximum van TH${t-1}.`} `:''}${ls?`${T`Uit het leger ${T(best.a[0])} ${lo.length>1?T('zitten'):T('zit')} ${opsom([...lo.slice(0,3).map(x=>SPEL[x.id][0]),...(lo.length>3?[`${T`${lo.length-3} andere`}`]:[])])} nog onder dat van TH${t-1}.`} `.replace('dat van',hs?'dat van':'het maximum van'):''}${t<19?`${T`Trek dit eerst bij en ga dan pas naar TH${t+1}.`}`:T('Trek dit eerst bij, vóór verdediging en muren.')} Tegenstanders op TH${t} zijn anders vaak te sterk.${t<19?T(' Rush je bewust? Houd dan in elk geval de Queen en het lab bezig.'):''}`}`)}
+if(!best.mis.length&&!kies.length&&!ach.length)punt(T('Helden en lab'),T('Alles wat telt staat op het hoogste niveau'),t<19?`${T`Helden, lab en leger zijn klaar voor TH${t+1}.`}`:T('Hoger kan nu niet.'));
+return `<section class="panel strip"><div class="th"><span>${T`Advies op maat`}</span><span>TH${t}</span></div><ul class="list uit">${uit.slice(0,4).join('')}</ul><p class="note">${T`Berekend uit de niveaus van ${opsom([T('helden'),T('troepen'),T('spreuken'),...(t>7?[T('uitrusting')]:[]),...(t>13?[T('huisdieren')]:[])])}. De volgorde is een eigen inschatting. ${sleutel?T('Gebouwen tellen hier niet mee.'):T('Gebouwen van spelers zijn niet openbaar, dus daarover staat hier niets.')}`}</p></section>`};
 const labKeus=s=>{for(const[id,l,,w]of labRij(vanDorp(s)))if(!s.it[id].some(x=>x[2])&&!blok(s,id,l))return[id,l,w];
 const x=(s.gr.o?.i||[]).filter(y=>y.rest[0][0]&&!y.rest[0][2]&&y.rest[0][0]<y.mx&&!blok(s,y.id,y.rest[0][0])).sort((a,b)=>a.a/a.b-b.a/b.b)[0];
-return x?[x.id,x.rest[0][0],'Deze loopt in je lab het verst achter. Gebruik je hem niet, kies dan een troep uit je eigen leger.']:null};
+return x?[x.id,x.rest[0][0],T('Deze loopt in je lab het verst achter. Gebruik je hem niet, kies dan een troep uit je eigen leger.')]:null};
 const dierKeus=s=>{const x=(s.gr.p?.i||[]).filter(y=>y.rest[0][0]&&!y.rest[0][2]&&y.rest[0][0]<y.mx&&!blok(s,y.id,y.rest[0][0])).sort((a,b)=>a.a/a.b-b.a/b.b)[0];
-return x?[x.id,x.rest[0][0],'Neem eerst de huisdieren die je helden dragen.']:null};
+return x?[x.id,x.rest[0][0],T('Neem eerst de huisdieren die je helden dragen.')]:null};
 const knop=(id,l,t='Start')=>`<button class="mini" data-start="${id}:${l}" aria-label="${t} ${ALLES[id][0]}">${t}</button>`;
-const kaart=(k,[id,l,w])=>`<li><small class="soort">${k}</small><div class="kop"><h3>${ALLES[id][0]} <span class="goud">${l?`${l} → ${l+1}`:'nieuw'}</span></h3>${knop(id,l,!l&&!bouwt(id)?'Heb ik':'Start')}</div><p>${w}</p><p class="small">${l||bouwt(id)?prijs(id,l):''}</p></li>`;
-const waarom=([r,,id])=>r===2||!r&&soort(id)==='h'?HELD.find(y=>y[0]===SPEL[id][0])?.[1]||'':WAAROM[r];
-const vrijTekst=s=>{const vrij=s.hut-s.bezig,eerst=s.loopt.find(x=>x.w==='b');return vrij>0?`${vrij} ${vrij===1?'builder':'builders'} vrij`:eerst?`Builder vrij over ${over(eerst.k-Date.now())}`:''};
+const kaart=(k,[id,l,w])=>`<li><small class="soort">${k}</small><div class="kop"><h3>${ALLES[id][0]} <span class="goud">${l?`${l} → ${l+1}`:T('nieuw')}</span></h3>${knop(id,l,!l&&!bouwt(id)?T('Heb ik'):'Start')}</div><p>${w}</p><p class="small">${l||bouwt(id)?prijs(id,l):''}</p></li>`;
+const waarom=([r,,id])=>r===2||!r&&soort(id)==='h'?T(HELD.find(y=>y[0]===SPEL[id][0])?.[1]||''):WAAROM[r];
+const vrijTekst=s=>{const vrij=s.hut-s.bezig,eerst=s.loopt.find(x=>x.w==='b');return vrij>0?`${T`${vrij} ${vrij===1?'builder':'builders'} vrij`}`:eerst?`${T`Builder vrij over ${over(eerst.k-Date.now())}`}`:''};
 // zonder: laat de builders weg, voor de pagina Voortgang. Daar staat de hele volgorde
 const volgende=(s,zonder)=>{const l=zonder?[]:s.w.b?straksB(s).map(([,,id,n,w])=>['Builder',[id,n,w]]):straks(s).map(x=>['Builder',[x[2],x[3],waarom(x)]]);
-if(!s.loopt.some(x=>x.w==='o')){const x=(s.w.b?labKeusB:labKeus)(s);if(x)l.unshift([s.w.lab+' staat stil',x])}
-if(s.it[1000068]&&!s.loopt.some(x=>x.w==='p')){const x=dierKeus(s);if(x)l.push(['Pet House staat stil',x])}
+if(!s.loopt.some(x=>x.w==='o')){const x=(s.w.b?labKeusB:labKeus)(s);if(x)l.unshift([s.w.lab+T(' staat stil'),x])}
+if(s.it[1000068]&&!s.loopt.some(x=>x.w==='p')){const x=dierKeus(s);if(x)l.push([T('Pet House staat stil'),x])}
 if(zonder&&!l.length)return'';
-return `<section class="panel strip"><div class="th"><span>${zonder?s.it[1000068]?'Laboratory en Pet House':s.w.lab:'Jouw volgende upgrade'}</span><span>${zonder?'':vrijTekst(s)}</span></div><ul class="list uit">${l.map(x=>kaart(...x)).join('')||`<li><p>Alles wat nu kan, is klaar of loopt al.</p></li>`}</ul></section>`};
+return `<section class="panel strip"><div class="th"><span>${zonder?s.it[1000068]?T('Laboratory en Pet House'):s.w.lab:T('Jouw volgende upgrade')}</span><span>${zonder?'':vrijTekst(s)}</span></div><ul class="list uit">${l.map(x=>kaart(...x)).join('')||`<li><p>${T`Alles wat nu kan, is klaar of loopt al.`}</p></li>`}</ul></section>`};
 // ── Upgradevolgorde ── speelt een kopie van het dorp door: steeds als er een builder vrij is, komt de upgrade die dan bovenaan staat erbij.
 // Geeft regels [code, van, naar, aantal, uitleg, kosten, uren]. Gelijke of aansluitende stappen na elkaar worden één regel
 const volgorde=(dorp0,max)=>{const d=JSON.parse(JSON.stringify(dorp0)),uit=[];let s=reken(d),t=Date.now();
@@ -933,46 +947,46 @@ return uit};
 let meer=10;
 const volgordeBlok=(d,s)=>{const w=s.w,l=volgorde(d,meer),gehad=new Set;let vorig='';
 const kan=(id,n)=>!gehad.has(id)&&gehad.add(id)&&s.it[id]?.some(x=>x[0]===n&&!x[2])&&!blok(s,id,n)||!n&&!gehad.has(id+':0')&&gehad.add(id+':0')&&!blok(s,id,0);
-return `<section class="panel strip"><div class="th"><span>Upgradevolgorde voor je builders</span><span>${vrijTekst(s)}</span></div>${l.length?`<ol class="vo">${l.slice(0,meer).map(([id,a,b,n,uitleg,c,u],i)=>{const st=STOF[ALLES[id][2]],zelfde=uitleg===vorig;vorig=uitleg;
-return `<li><span class="num">${i+1}</span><div><div class="kop"><h3>${n>1?n+'x ':''}${ALLES[id][0]} <span class="goud">${a?`${a} → ${b}`:b>eerste(id)?`nieuw, tot ${b}`:'nieuw'}</span></h3>${kan(id,a)?knop(id,a):''}</div>${zelfde||!uitleg?'':`<p>${uitleg}</p>`}<p class="small">${c?`${geld(c)} ${st||''}`:'Gratis'}${n>1&&u>0?' samen':''} · ${duur(u)}${n>1&&u>0?' per stuk':a&&b-a>1?' samen':''}</p></div></li>`}).join('')}</ol>`:'<p class="note">Alles wat je builders nu kunnen doen, is klaar of loopt al.</p>'}
-${l.length>meer?'<div class="pad" style="padding-top:0"><button class="knop stil" data-meer="1">Toon meer</button></div>':''}
-<p class="note">Komt er een builder vrij? Pak dan de bovenste upgrade die nog niet loopt. ${w.b?'':'Hooguit de helft van je builders werkt aan helden, zodat je Dark Elixir niet steeds op is. '}Is er te weinig buit voor die upgrade, neem dan de eerstvolgende die je wel kunt betalen. Muren staan hieronder apart.</p></section>`};
+return `<section class="panel strip"><div class="th"><span>${T`Upgradevolgorde voor je builders`}</span><span>${vrijTekst(s)}</span></div>${l.length?`<ol class="vo">${l.slice(0,meer).map(([id,a,b,n,uitleg,c,u],i)=>{const st=STOF[ALLES[id][2]],zelfde=uitleg===vorig;vorig=uitleg;
+return `<li><span class="num">${i+1}</span><div><div class="kop"><h3>${n>1?n+'x ':''}${ALLES[id][0]} <span class="goud">${a?`${a} → ${b}`:b>eerste(id)?`${T`nieuw, tot ${b}`}`:T('nieuw')}</span></h3>${kan(id,a)?knop(id,a):''}</div>${zelfde||!uitleg?'':`<p>${uitleg}</p>`}<p class="small">${c?`${geld(c)} ${st||''}`:T('Gratis')}${n>1&&u>0?T(' samen'):''} · ${duur(u)}${n>1&&u>0?T(' per stuk'):a&&b-a>1?T(' samen'):''}</p></div></li>`}).join('')}</ol>`:`<p class="note">${T`Alles wat je builders nu kunnen doen, is klaar of loopt al.`}</p>`}
+${l.length>meer?`<div class="pad" style="padding-top:0"><button class="knop stil" data-meer="1">${T`Toon meer`}</button></div>`:''}
+<p class="note">${T`Komt er een builder vrij? Pak dan de bovenste upgrade die nog niet loopt. ${w.b?'':T('Hooguit de helft van je builders werkt aan helden, zodat je Dark Elixir niet steeds op is. ')}Is er te weinig buit voor die upgrade, neem dan de eerstvolgende die je wel kunt betalen. Muren staan hieronder apart.`}</p></section>`};
 // ── Muren tussendoor ── welke muur eerst, met welke buit en hoeveel je moet laten staan voor de volgende upgrade
 // Elixir mag vanaf muurniveau 5 (Builder Base: 7). Een Wall Ring is tot 1 mln waard, in de Builder Base tot 500.000
 const muurBlok=(d,s)=>{const x=s.gr.w?.i[0];if(!x)return'';const w=s.w,id=x.id,top=!w.b&&s.t===19?150:1e9,laatst=x.mx-1; // TH19: maar 150 muren naar 20
 const op=x.rest.filter(y=>y[0]===x.mx).reduce((a,y)=>a+y[1],0),ruim=l=>l===laatst&&top<1e9?Math.max(0,top-op):1e9;
 const doen=x.rest.map(([l,n])=>[l,Math.min(n,ruim(l))]).filter(([l,n])=>l<x.mx&&n>0);
-const kop=t=>`<section class="panel strip"><div class="th"><span>Muren tussendoor</span><span>${t}</span></div>`;
-if(!doen.length)return kop('Klaar')+`<p class="note">Je muren zijn zo hoog als kan op ${w.k}${s.t}. Alle buit is dus voor je builders en je lab.</p></section>`;
+const kop=t=>`<section class="panel strip"><div class="th"><span>${T`Muren tussendoor`}</span><span>${t}</span></div>`;
+if(!doen.length)return kop(T('Klaar'))+`<p class="note">${T`Je muren zijn zo hoog als kan op ${w.k}${s.t}. Alle buit is dus voor je builders en je lab.`}</p></section>`;
 let kost=0,over19=top-op;for(const[l,n]of x.rest)for(let i=l;i<x.mx;i++){const k=i===laatst&&top<1e9?Math.max(0,Math.min(n,over19)):n;if(i===laatst)over19-=k;kost+=stap(id,i)[0]*k}
 const[l,n]=doen[0],c=stap(id,l)[0],ring=Math.ceil(NIV[id][l][1]/(w.b?500:1000)),el=l+1>=(w.b?7:5),lijst=volgorde(d,10),som=f=>lijst.reduce((a,y)=>a+(ALLES[y[0]][2]===f?y[5]:0),0),g=som('g'),e=som('e'),st=el&&e<g?'e':'g',ander=st==='g'?'e':'g',per=y=>stap(y[0],y[1])[0],eerst=lijst.filter(y=>ALLES[y[0]][2]===st&&per(y)>0).sort((a,b)=>per(b)-per(a))[0];
 const punt=(h,p,k='')=>`<li><div class="kop"><h3>${h}</h3>${k}</div><p>${p}</p></li>`,stuk=k=>`<button class="mini" data-muur="${id}:${l}:${k}">+${k}</button>`,knopen=`<span style="white-space:nowrap">${stuk(1)}${n>1?' '+stuk(Math.min(10,n)):''}</span>`;
-return kop(kost?`Nog ${kost>=1e6?nl(kost/1e6)+' mld':geld(kost)} buit`:'Nieuw')+`<ul class="list uit">
-${l?punt(`${n}x niveau <span class="goud">${l} → ${l+1}</span>`,`Begin met je laagste muren. ${doen.length>1||l+1<x.mx?'Die zijn het goedkoopst en maken je basis het snelst gelijkmatig sterk. ':''}Kosten: ${geld(c)} per muur.`,knopen):punt(`${n} nieuwe muren <span class="goud">plaatsen</span>`,'Zet deze eerst neer. Dat kost niets en je basis is dan weer helemaal dicht.',knopen)}
-${l?punt(`Betaal met ${STOF[st]}`,`${!el?`Muren tot en met niveau ${w.b?6:4} kun je alleen met goud betalen.`:g===e?'Je builders hebben goud en elixir even hard nodig. Neem wat je het meest over hebt.':`Je volgende upgrades kosten vooral ${STOF[ander]}. ${STOF[st][0].toUpperCase()+STOF[st].slice(1)} heb je dus eerder over.`}${eerst?` Laat wel ${geld(per(eerst))} ${STOF[st]} staan voor je ${ALLES[eerst[0]][0]}.`:''}`):''}
-${punt('Doe het vlak voor je volgende upgrade','Een muur is meteen klaar, maar je hebt er wel een vrije builder voor nodig. Komt er een builder vrij? Zet eerst je overgebleven buit in muren en start daarna de volgende upgrade uit de lijst.')}
-${l?punt('Wall Rings',NIV[id][l][1]<(w.b?400:1000)?`Bewaar ze. Deze muur kost ook 1 ring, terwijl een ring tot ${w.b?'500.000':'1 mln'} waard is. Gebruik ze pas op duurdere muren.`:`Voor deze muur heb je ${ring} ${ring===1?'ring':'ringen'} nodig. Met ringen heb je geen vrije builder nodig, dus gebruik ze als al je builders bezig zijn.`):''}
-${punt('Welke muren eerst?',w.b?'Eerst rond je sterkste verdediging. De buitenste muren komen als laatste.':'Eerst rond je Town Hall en je sterkste verdediging, daarna rond je opslag. De buitenste ring komt als laatste.')}</ul>
-<p class="note">Muren gaan nooit voor op je builders en je lab. Tik op + als je muren hebt verbeterd, dan blijft het advies kloppen.</p></section>`};
+return kop(kost?`${T`Nog ${kost>=1e6?nl(kost/1e6)+T(' mld'):geld(kost)} buit`}`:T('Nieuw'))+`<ul class="list uit">
+${l?punt(`${T`${n}x niveau`} <span class="goud">${l} → ${l+1}</span>`,`${T`Begin met je laagste muren. ${doen.length>1||l+1<x.mx?T('Die zijn het goedkoopst en maken je basis het snelst gelijkmatig sterk. '):''}Kosten: ${geld(c)} per muur.`}`,knopen):punt(`${T`${n} nieuwe muren`} <span class="goud">${T`plaatsen`}</span>`,T('Zet deze eerst neer. Dat kost niets en je basis is dan weer helemaal dicht.'),knopen)}
+${l?punt(`${T`Betaal met ${STOF[st]}`}`,`${!el?`${T`Muren tot en met niveau ${w.b?6:4} kun je alleen met goud betalen.`}`:g===e?T('Je builders hebben goud en elixir even hard nodig. Neem wat je het meest over hebt.'):`${T`Je volgende upgrades kosten vooral ${STOF[ander]}. ${STOF[st][0].toUpperCase()+STOF[st].slice(1)} heb je dus eerder over.`}`}${eerst?` ${T`Laat wel ${geld(per(eerst))} ${STOF[st]} staan voor je ${ALLES[eerst[0]][0]}.`}`:''}`):''}
+${punt(T('Doe het vlak voor je volgende upgrade'),T('Een muur is meteen klaar, maar je hebt er wel een vrije builder voor nodig. Komt er een builder vrij? Zet eerst je overgebleven buit in muren en start daarna de volgende upgrade uit de lijst.'))}
+${l?punt('Wall Rings',NIV[id][l][1]<(w.b?400:1000)?`${T`Bewaar ze. Deze muur kost ook 1 ring, terwijl een ring tot ${w.b?T('500.000'):T('1 mln')} waard is. Gebruik ze pas op duurdere muren.`}`:`${T`Voor deze muur heb je ${ring} ${ring===1?T('ring'):T('ringen')} nodig. Met ringen heb je geen vrije builder nodig, dus gebruik ze als al je builders bezig zijn.`}`):''}
+${punt(T('Welke muren eerst?'),w.b?T('Eerst rond je sterkste verdediging. De buitenste muren komen als laatste.'):T('Eerst rond je Town Hall en je sterkste verdediging, daarna rond je opslag. De buitenste ring komt als laatste.'))}</ul>
+<p class="note">${T`Muren gaan nooit voor op je builders en je lab. Tik op + als je muren hebt verbeterd, dan blijft het advies kloppen.`}</p></section>`};
 const jouw=(w=DW)=>{const d=dorp(w);if(!d||d.thr[0]!==(w.b?bh:th))return'';bijwerken(d);return volgende(reken(d))};
 
 // ── Bases: elke basis heeft een eigen voortgang en kan aan een speler-ID gekoppeld zijn ──
 let erbijBasis=false,syncFout='';
-const noem=b=>b.naam||'Basis '+(bases.indexOf(b)+1);
-const balkBases=()=>`<div class="panel" style="padding:10px"><div class="seg bases" role="group" aria-label="Kies je basis">${bases.map((b,i)=>`<button data-basis="${i}" aria-pressed="${b.id===basis&&!erbijBasis}">${esc(noem(b))}${b.th?` <small>TH${+b.th}</small>`:''}</button>`).join('')}<button data-erbij="1" aria-pressed="${erbijBasis}">+ Basis</button></div></div>`;
+const noem=b=>b.naam||T('Basis ')+(bases.indexOf(b)+1);
+const balkBases=()=>`<div class="panel" style="padding:10px"><div class="seg bases" role="group" aria-label="${T`Kies je basis`}">${bases.map((b,i)=>`<button data-basis="${i}" aria-pressed="${b.id===basis&&!erbijBasis}">${esc(noem(b))}${b.th?` <small>TH${+b.th}</small>`:''}</button>`).join('')}<button data-erbij="1" aria-pressed="${erbijBasis}">${T`+ Basis`}</button></div></div>`;
 const wissel=id=>{basis=id;set('basis',id);erbijBasis=false;wijzig=melding=syncFout='';th=get('th',11);if(!TH[th])th=11;bh=get('bh',2);if(!BB[bh])bh=2;
 for(const k in done)delete done[k];Object.assign(done,get('done',{}));haalBij()};
-const idVak=(knop,nieuw)=>`<form class="idvorm" data-nieuw="${nieuw?1:''}"><label class="small" for="bid">Speler-ID</label><span class="hek"><input id="bid" class="veld" name="id" placeholder="Bijvoorbeeld 2PP" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20"></span><button class="knop">${knop}</button><p class="fout" role="alert"></p></form>`;
-const nieuweBasis=()=>`<header class="panel strip pad"><h1>Basis toevoegen</h1><p class="lead">Elke basis krijgt een eigen voortgang, vinkjes en geschiedenis. Met het speler-ID houdt de app je helden, troepen, spreuken, huisdieren en uitrusting vanzelf bij.</p>${idVak('Voeg basis toe',true)}<p class="small">Het ID staat in het spel onder je naam op je profiel.</p><button class="knop stil" data-zonder="1">Zonder ID toevoegen</button></header>`;
+const idVak=(knop,nieuw)=>`<form class="idvorm" data-nieuw="${nieuw?1:''}"><label class="small" for="bid">${T`Speler-ID`}</label><span class="hek"><input id="bid" class="veld" name="id" placeholder="${T`Bijvoorbeeld 2PP`}" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20"></span><button class="knop">${knop}</button><p class="fout" role="alert"></p></form>`;
+const nieuweBasis=()=>`<header class="panel strip pad"><h1>${T`Basis toevoegen`}</h1><p class="lead">${T`Elke basis krijgt een eigen voortgang, vinkjes en geschiedenis. Met het speler-ID houdt de app je helden, troepen, spreuken, huisdieren en uitrusting vanzelf bij.`}</p>${idVak(T('Voeg basis toe'),true)}<p class="small">${T`Het ID staat in het spel onder je naam op je profiel.`}</p><button class="knop stil" data-zonder="1">${T`Zonder ID toevoegen`}</button></header>`;
 const voegToe=b=>{const l=deze();if(bases.length===1&&!dorp()&&!l.tag)Object.assign(l,b,{id:l.id});else{bases.push(b);basis=b.id}set('bases',bases);wissel(basis)};
 // Koppel een speler-ID aan deze basis, of maak er een nieuwe basis van
-const koppel=async(q,nieuw)=>{const tag=tagVan(q);if(!tag)throw 'Dit ID klopt niet. Een ID heeft alleen de cijfers 0, 2, 8, 9 en de letters P Y L Q G R J C U V.';
+const koppel=async(q,nieuw)=>{const tag=tagVan(q);if(!tag)throw T('Dit ID klopt niet. Een ID heeft alleen de cijfers 0, 2, 8, 9 en de letters P Y L Q G R J C U V.');
 const al=bases.find(b=>b.tag===tag);if(al){wissel(al.id);return}
-const was=basis;let j;try{j=await actueel(tag)}catch{throw 'Supercell is nu niet bereikbaar. Probeer het straks nog eens.'}
-if(!j||j.weg)throw 'Deze speler is niet gevonden. Controleer het ID.';if(was!==basis)return;
-const t=+j.townHallLevel,d=dorp();if(!TH[t])throw 'De app kent Town Hall 2 tot en met 19. Deze basis is TH'+t+'.';
+const was=basis;let j;try{j=await actueel(tag)}catch{throw T('Supercell is nu niet bereikbaar. Probeer het straks nog eens.')}
+if(!j||j.weg)throw T('Deze speler is niet gevonden. Controleer het ID.');if(was!==basis)return;
+const t=+j.townHallLevel,d=dorp();if(!TH[t])throw T('De app kent Town Hall 2 tot en met 19. Deze basis is TH')+t+'.';
 const b={id:tag,tag,naam:String(j.name||''),th:t};
-if(nieuw)voegToe(b);else{if(d&&t!==d.thr[0]&&!confirm(`${b.naam} is TH${t}, maar deze voortgang staat op TH${d.thr[0]}. Toch koppelen?`))return;Object.assign(deze(),b,{id:basis});set('bases',bases)}
+if(nieuw)voegToe(b);else{if(d&&t!==d.thr[0]&&!confirm(`${T`${b.naam} is TH${t}, maar deze voortgang staat op TH${d.thr[0]}. Toch koppelen?`}`))return;Object.assign(deze(),b,{id:basis});set('bases',bases)}
 if(!dorp()){th=t;set('th',t)}if(!dorp(BW)&&BB[+j.builderHallLevel]){bh=+j.builderHallLevel;set('bh',bh)}verwerk(j)};
 // Niveaus van Supercell overnemen. Gebouwen, muren en lopende timers geeft Supercell niet
 const synch=(d,j,melden)=>{const w=wv(d),log=[],nu=Date.now(),net=new Set(get(w.sl+'dorpNieuw',[]).filter(x=>nu-x[0]<864e5).map(x=>x[1])),api={};
@@ -990,93 +1004,93 @@ if(d){bijwerken(d);synch(d,j,eerder);sla(d)}if(v){bijwerken(v);synch(v,j,eerderB
 let haalt='';
 const rustig=()=>opTracker()&&!wijzig&&!erbijBasis&&!document.getElementById('plak')?.value&&!/SELECT|INPUT|TEXTAREA/.test(document.activeElement?.tagName);
 const haalBij=async nu=>{const b=deze(),id=basis;if(!b.tag||haalt===b.tag||!nu&&Date.now()-(b.sync||0)<3e5)return;haalt=b.tag;
-try{const j=await actueel(b.tag);if(basis===id&&deze()?.tag===b.tag){if(j&&!j.weg)verwerk(j);else syncFout='Dit speler-ID bestaat niet meer.'}}
-catch{if(basis===id)syncFout='Bijwerken lukt nu niet. Je eigen voortgang blijft gewoon werken.'}
+try{const j=await actueel(b.tag);if(basis===id&&deze()?.tag===b.tag){if(j&&!j.weg)verwerk(j);else syncFout=T('Dit speler-ID bestaat niet meer.')}}
+catch{if(basis===id)syncFout=T('Bijwerken lukt nu niet. Je eigen voortgang blijft gewoon werken.')}
 if(haalt===b.tag)haalt='';if(basis===id&&rustig())show(true)};
-const syncBlok=(w=DW)=>{const b=deze(),d=dorp(w),ht=w.b?b.bh:b.th;if(!b.tag)return `<section class="panel pad"><h2>Automatisch bijwerken</h2><p class="lead">Vul je speler-ID in. De app haalt dan je helden, troepen, spreuken, huisdieren en uitrusting op uit het spel. Gebouwen en muren houd je zelf bij, want die geeft Supercell niet.</p>${idVak('Koppel mijn basis')}</section>`;
-return `<section class="panel pad"><div class="kop"><h2 class="naam">${esc(noem(b))}</h2><button class="mini" data-bij="1">Werk bij</button></div><p class="small">${syncFout||(!d?'Gekoppeld. Stel hieronder nog één keer je gebouwen in. Je helden en troepen komen daarna vanzelf.':b.sync?`${w.b?'Helden en troepen':'Helden, troepen en uitrusting'} bijgewerkt op ${wanneer(b.sync)}. Gebouwen en muren houd je zelf bij.`:'Wordt bijgewerkt...')}</p>${d&&ht&&ht<d.thr[0]?`<p class="fout">In het spel is deze basis ${w.k}${+ht}, hier ${w.k}${d.thr[0]}. Plak je dorp opnieuw bij Gelijkzetten met het spel.</p>`:''}</section>`};
+const syncBlok=(w=DW)=>{const b=deze(),d=dorp(w),ht=w.b?b.bh:b.th;if(!b.tag)return `<section class="panel pad"><h2>${T`Automatisch bijwerken`}</h2><p class="lead">${T`Vul je speler-ID in. De app haalt dan je helden, troepen, spreuken, huisdieren en uitrusting op uit het spel. Gebouwen en muren houd je zelf bij, want die geeft Supercell niet.`}</p>${idVak(T('Koppel mijn basis'))}</section>`;
+return `<section class="panel pad"><div class="kop"><h2 class="naam">${esc(noem(b))}</h2><button class="mini" data-bij="1">${T`Werk bij`}</button></div><p class="small">${syncFout||(!d?T('Gekoppeld. Stel hieronder nog één keer je gebouwen in. Je helden en troepen komen daarna vanzelf.'):b.sync?`${T`${w.b?T('Helden en troepen'):T('Helden, troepen en uitrusting')} bijgewerkt op ${wanneer(b.sync)}. Gebouwen en muren houd je zelf bij.`}`:T('Wordt bijgewerkt...'))}</p>${d&&ht&&ht<d.thr[0]?`<p class="fout">${T`In het spel is deze basis ${w.k}${+ht}, hier ${w.k}${d.thr[0]}. Plak je dorp opnieuw bij Gelijkzetten met het spel.`}</p>`:''}</section>`};
 
 // ── Pagina ──
 const open={};let wijzig='',melding='';
 const regel=(a,b,c='',d='')=>`<div class="vg"><b>${a}</b><span class="goud">${b}</span>${c||d?`<p>${c}</p><small>${d}</small>`:''}</div>`;
-const plakken=()=>`<ol class="stap"><li><span class="num">1</span><p>Ga in Clash of Clans naar Settings, en dan More Settings.</p></li><li><span class="num">2</span><p>Tik bij Data Export op Copy.</p></li><li><span class="num">3</span><p>Kom terug en tik op de knop. Sta plakken toe als je telefoon erom vraagt.</p></li></ol>
-<button class="knop" data-plak="1">Plak mijn dorp</button><textarea id="plak" aria-label="Dorpsgegevens uit het spel" placeholder="Lukt de knop niet? Houd dit vak ingedrukt en plak hier." autocomplete="off" spellcheck="false"></textarea><p class="fout" id="fout" role="alert">${melding}</p>`;
-const instellen=(w=DW)=>`${deze().tag?syncBlok(w):''}<header class="panel strip pad"><h1>${w.b?'Jouw Builder Base':'Jouw voortgang'}</h1><p class="lead">Stel je dorp één keer in. Daarna tik je op Start als je een upgrade begint, en de app houdt de tijd en je niveaus bij.</p></header>
-<section class="panel pad"><h2>Snel: neem je dorp over</h2><p class="lead">${w.b?'Het spel kopieert je gewone dorp en je Builder Base samen. De app zet ze allebei goed.':'Dit doe je maar één keer. Alle niveaus en lopende upgrades staan dan meteen goed, ook die van je Builder Base.'}</p>${plakken()}</section>
-<section class="panel pad"><h2>Of vul het zelf in</h2><p class="lead">De app zet alles op het hoogste niveau van de vorige ${w.n}. Wat bij jou anders is, pas je daarna aan.</p><label class="small" for="kies">Jouw ${w.n}</label><select id="kies" class="veld">${(w.b?Object.keys(BB).map(Number):levels.filter(l=>l>2)).map(l=>`<option ${l===(w.b?bh:th)?'selected':''}>${l}</option>`).join('')}</select><button class="knop stil" data-begin="1">Begin met deze ${w.n}</button></section>
-<p class="small sep">Wat je bijhoudt blijft op dit toestel. Van een gekoppeld speler-ID vraagt de app alleen de openbare niveaus op, nooit je wachtwoord.</p>`;
+const plakken=()=>`<ol class="stap"><li><span class="num">1</span><p>${T`Ga in Clash of Clans naar Settings, en dan More Settings.`}</p></li><li><span class="num">2</span><p>${T`Tik bij Data Export op Copy.`}</p></li><li><span class="num">3</span><p>${T`Kom terug en tik op de knop. Sta plakken toe als je telefoon erom vraagt.`}</p></li></ol>
+<button class="knop" data-plak="1">${T`Plak mijn dorp`}</button><textarea id="plak" aria-label="${T`Dorpsgegevens uit het spel`}" placeholder="${T`Lukt de knop niet? Houd dit vak ingedrukt en plak hier.`}" autocomplete="off" spellcheck="false"></textarea><p class="fout" id="fout" role="alert">${melding}</p>`;
+const instellen=(w=DW)=>`${deze().tag?syncBlok(w):''}<header class="panel strip pad"><h1>${w.b?T('Jouw Builder Base'):T('Jouw voortgang')}</h1><p class="lead">${T`Stel je dorp één keer in. Daarna tik je op Start als je een upgrade begint, en de app houdt de tijd en je niveaus bij.`}</p></header>
+<section class="panel pad"><h2>${T`Snel: neem je dorp over`}</h2><p class="lead">${w.b?T('Het spel kopieert je gewone dorp en je Builder Base samen. De app zet ze allebei goed.'):T('Dit doe je maar één keer. Alle niveaus en lopende upgrades staan dan meteen goed, ook die van je Builder Base.')}</p>${plakken()}</section>
+<section class="panel pad"><h2>${T`Of vul het zelf in`}</h2><p class="lead">${T`De app zet alles op het hoogste niveau van de vorige ${w.n}. Wat bij jou anders is, pas je daarna aan.`}</p><label class="small" for="kies">${T`Jouw ${w.n}`}</label><select id="kies" class="veld">${(w.b?Object.keys(BB).map(Number):levels.filter(l=>l>2)).map(l=>`<option ${l===(w.b?bh:th)?'selected':''}>${l}</option>`).join('')}</select><button class="knop stil" data-begin="1">${T`Begin met deze ${w.n}`}</button></section>
+<p class="small sep">${T`Wat je bijhoudt blijft op dit toestel. Van een gekoppeld speler-ID vraagt de app alleen de openbare niveaus op, nooit je wachtwoord.`}</p>`;
 const trackKeuze=w=>wereld(w.pag,[['voortgang','Town Hall'],['bhvoortgang','Builder Base']]);
-const zesStand=s=>done.y9?'':`<section class="panel strip"><div class="th"><span>Voor je zesde builder</span><span>${telV('z',ZES)} / 4 taken</span></div>${[['Gear Ups',GEAR.filter(k=>done[k]).length,3,'Vink je af bij Builder Base, Upgrades.'],['Beste troep',s.gr.o?besteT(s):'?',18,'Eén troep op 18 is genoeg.'],['Beste verdediging',besteV(s),9,'De Multi Mortar is de slimste keuze.'],['Helden samen',s.gr.h||s.t<5?helden(s):'?',45,'Battle Machine en Battle Copter bij elkaar opgeteld.']].map(([a,b,c,d])=>regel(a,b>=c?'Klaar':`${b} / ${c}`,d,' ')).join('')}<p class="note">Pas vanaf BH9 rond je alles af. Tijdens een Gear Up werkt je Master Builder in je gewone dorp. De app telt hem hier dan toch als vrij.</p></section>`;
+const zesStand=s=>done.y9?'':`<section class="panel strip"><div class="th"><span>${T`Voor je zesde builder`}</span><span>${T`${telV('z',ZES)} / 4 taken`}</span></div>${[['Gear Ups',GEAR.filter(k=>done[k]).length,3,T('Vink je af bij Builder Base, Upgrades.')],[T('Beste troep'),s.gr.o?besteT(s):'?',18,T('Eén troep op 18 is genoeg.')],[T('Beste verdediging'),besteV(s),9,T('De Multi Mortar is de slimste keuze.')],[T('Helden samen'),s.gr.h||s.t<5?helden(s):'?',45,T('Battle Machine en Battle Copter bij elkaar opgeteld.')]].map(([a,b,c,d])=>regel(a,b>=c?T('Klaar'):`${b} / ${c}`,d,' ')).join('')}<p class="note">${T`Pas vanaf BH9 rond je alles af. Tijdens een Gear Up werkt je Master Builder in je gewone dorp. De app telt hem hier dan toch als vrij.`}</p></section>`;
 const onderdeel=(s,x)=>{const g=soort(x.id),lang=bouwt(x.id),groep=new Map;let bezig=0;
 for(const[l,n,b]of x.rest)if(b)bezig+=n;else groep.set(l,(groep.get(l)||0)+n);
 if(g==='u'&&!groep.size)groep.set(0,1);
-return `<div class="ond"><div class="kop"><b>${ALLES[x.id][0]}</b><span class="dim">max ${x.mx}</span></div>${bezig?`<p class="dim">${bezig} bezig</p>`:''}${[...groep].map(([l,n])=>{
-const k=x.id+':'+l,b=blok(s,x.id,l),klaar=l>=x.mx,naam=(n>1?n+'x ':'')+(l?'niveau '+l:lang?'nog niet gebouwd':'nog niet vrijgespeeld');
-if(wijzig===k)return `<form class="wz" data-id="${x.id}" data-l="${l}" data-n="${n}">${n>1?`<label>Aantal<input class="veld" name="n" type="number" inputmode="numeric" min="1" max="${n}" value="${n}"></label>`:''}<label>Niveau<input class="veld" name="l" type="number" inputmode="numeric" min="0" max="${x.mx}" value="${l}"></label><button class="mini">Opslaan</button></form>`;
-return `<div class="kop rijtje"><button class="nv" data-wijzig="${k}" aria-label="${ALLES[x.id][0]}, ${naam}, aanpassen">${naam}</button><small>${klaar?'':b||(l||lang?prijs(x.id,l):'')}</small>${klaar?'<span class="goud">Klaar</span>':b?'':g==='w'&&l?`<span><button class="mini" data-muur="${x.id}:${l}:1">+1</button> <button class="mini" data-muur="${x.id}:${l}:10">+10</button></span>`:knop(x.id,l,g==='u'&&l?'+1':!l&&!lang?'Heb ik':'Start')}</div>`}).join('')}</div>`};
+return `<div class="ond"><div class="kop"><b>${ALLES[x.id][0]}</b><span class="dim">max ${x.mx}</span></div>${bezig?`<p class="dim">${T`${bezig} bezig`}</p>`:''}${[...groep].map(([l,n])=>{
+const k=x.id+':'+l,b=blok(s,x.id,l),klaar=l>=x.mx,naam=(n>1?n+'x ':'')+(l?T('niveau ')+l:lang?T('nog niet gebouwd'):T('nog niet vrijgespeeld'));
+if(wijzig===k)return `<form class="wz" data-id="${x.id}" data-l="${l}" data-n="${n}">${n>1?`<label>${T`Aantal`}<input class="veld" name="n" type="number" inputmode="numeric" min="1" max="${n}" value="${n}"></label>`:''}<label>${T`Niveau`}<input class="veld" name="l" type="number" inputmode="numeric" min="0" max="${x.mx}" value="${l}"></label><button class="mini">${T`Opslaan`}</button></form>`;
+return `<div class="kop rijtje"><button class="nv" data-wijzig="${k}" aria-label="${T`${ALLES[x.id][0]}, ${naam}, aanpassen`}">${naam}</button><small>${klaar?'':b||(l||lang?prijs(x.id,l):'')}</small>${klaar?`<span class="goud">${T`Klaar`}</span>`:b?'':g==='w'&&l?`<span><button class="mini" data-muur="${x.id}:${l}:1">+1</button> <button class="mini" data-muur="${x.id}:${l}:10">+10</button></span>`:knop(x.id,l,g==='u'&&l?'+1':!l&&!lang?T('Heb ik'):'Start')}</div>`}).join('')}</div>`};
 const voortgang=(w=DW)=>{if(erbijBasis)return balkBases()+nieuweBasis();const d=dorp(w);if(!d)return balkBases()+trackKeuze(w)+instellen(w);const voor=JSON.stringify(d);bijwerken(d);if(JSON.stringify(d)!==voor)sla(d);
-const s=reken(d),nu=Date.now(),log=get(w.sl+'dorpLog',[]),nieuw=get(w.sl+'dorpNieuw',[]),hal=w.hal[s.t],kh=korting('l',w),keus=(k,n)=>`<label class="small">${n}<select class="veld" data-kort="${w.sl+k}">${[0,5,10,15,20,25,30].map(v=>`<option value="${v}" ${get(w.sl+k,0)===v?'selected':''}>${v}% korting</option>`).join('')}</select></label>`;
-return `${balkBases()}${trackKeuze(w)}<header class="panel strip pad"><div class="title"><h1>${w.b?'Jouw Builder Base':'Jouw voortgang'}</h1><span class="chip">${w.k}${s.t}</span></div>
-<p class="groot">${s.tot}%</p><p class="small" style="margin-top:0">van alles wat op ${w.k}${s.t} kan</p>
-<div class="lv">${[['Builders vrij',`${Math.max(0,s.hut-s.bezig)} van ${s.hut}`],[w.lab,s.it[w.labId]?s.loopt.some(x=>x.w==='o')?'Bezig':'Staat stil':'Nog geen']].concat(s.it[1000068]?[['Pet House',s.loopt.some(x=>x.w==='p')?'Bezig':'Staat stil']]:[]).map(([n,v])=>`<p class="stat"><span>${n}</span><b>${v}</b></p>`).join('')}</div></header>
+const s=reken(d),nu=Date.now(),log=get(w.sl+'dorpLog',[]),nieuw=get(w.sl+'dorpNieuw',[]),hal=w.hal[s.t],kh=korting('l',w),keus=(k,n)=>`<label class="small">${n}<select class="veld" data-kort="${w.sl+k}">${[0,5,10,15,20,25,30].map(v=>`<option value="${v}" ${get(w.sl+k,0)===v?'selected':''}>${T`${v}% korting`}</option>`).join('')}</select></label>`;
+return `${balkBases()}${trackKeuze(w)}<header class="panel strip pad"><div class="title"><h1>${w.b?T('Jouw Builder Base'):T('Jouw voortgang')}</h1><span class="chip">${w.k}${s.t}</span></div>
+<p class="groot">${s.tot}%</p><p class="small" style="margin-top:0">${T`van alles wat op ${w.k}${s.t} kan`}</p>
+<div class="lv">${[[T('Builders vrij'),`${T`${Math.max(0,s.hut-s.bezig)} van ${s.hut}`}`],[w.lab,s.it[w.labId]?s.loopt.some(x=>x.w==='o')?T('Bezig'):T('Staat stil'):T('Nog geen')]].concat(s.it[1000068]?[['Pet House',s.loopt.some(x=>x.w==='p')?T('Bezig'):T('Staat stil')]]:[]).map(([n,v])=>`<p class="stat"><span>${n}</span><b>${v}</b></p>`).join('')}</div></header>
 ${syncBlok(w)}
-${w.b&&d.mist?.length?`<section class="panel strip pad"><h2>Nog niet compleet</h2><p class="lead">In de tekst van het spel stonden je ${d.mist.map(g=>g==='h'?'helden':'troepen').join(' en ')} niet. ${deze().tag?'Tik hierboven op Werk bij, dan haalt de app ze op.':'Koppel hierboven je speler-ID, dan haalt de app ze op.'}</p><button class="knop stil" data-zelf="1">Ik vul ze zelf in</button></section>`:''}${volgordeBlok(d,s)}${muurBlok(d,s)}${volgende(s,1)}${w.b?zesStand(s):deze().tag?advies(vanDorp(s),1):''}
-<section class="panel"><div class="th"><span>Loopt nu</span><span>Nog</span></div>${s.loopt.length?s.loopt.map(x=>`<div class="loop">${regel(x.n,over(x.k-nu),`${x.l?`Niveau ${x.l} naar ${x.l+1}`:'Wordt gebouwd'}${x.w==='o'?', '+w.lab:x.w==='p'?', Pet House':x.w==='x'?', extra hulp':''}`,wanneer(x.k))}<div class="knoppen"><button class="mini" data-klaar="${x.i}">Klaar</button><button class="mini" data-tijd="${x.i}">Tijd aanpassen</button><button class="mini" data-stop="${x.i}">Stoppen</button></div></div>`).join(''):'<p class="note">Er loopt niets. Tik hieronder bij een onderdeel op Start.</p>'}</section>
-<section class="panel"><div class="th"><span>Alle upgrades</span><span>Tik op een niveau om het aan te passen</span></div>${Object.keys(GROEP).filter(g=>s.gr[g]).map(g=>{const q=s.gr[g],c=pct(q.a,q.b);
+${w.b&&d.mist?.length?`<section class="panel strip pad"><h2>${T`Nog niet compleet`}</h2><p class="lead">${T`In de tekst van het spel stonden je ${d.mist.map(g=>g==='h'?T('helden'):T('troepen')).join(T(' en '))} niet. ${deze().tag?T('Tik hierboven op Werk bij, dan haalt de app ze op.'):T('Koppel hierboven je speler-ID, dan haalt de app ze op.')}`}</p><button class="knop stil" data-zelf="1">${T`Ik vul ze zelf in`}</button></section>`:''}${volgordeBlok(d,s)}${muurBlok(d,s)}${volgende(s,1)}${w.b?zesStand(s):deze().tag?advies(vanDorp(s),1):''}
+<section class="panel"><div class="th"><span>${T`Loopt nu`}</span><span>${T`Nog`}</span></div>${s.loopt.length?s.loopt.map(x=>`<div class="loop">${regel(x.n,over(x.k-nu),`${x.l?`${T`Niveau ${x.l} naar ${x.l+1}`}`:T('Wordt gebouwd')}${x.w==='o'?', '+w.lab:x.w==='p'?', Pet House':x.w==='x'?T(', extra hulp'):''}`,wanneer(x.k))}<div class="knoppen"><button class="mini" data-klaar="${x.i}">${T`Klaar`}</button><button class="mini" data-tijd="${x.i}">${T`Tijd aanpassen`}</button><button class="mini" data-stop="${x.i}">${T`Stoppen`}</button></div></div>`).join(''):`<p class="note">${T`Er loopt niets. Tik hieronder bij een onderdeel op Start.`}</p>`}</section>
+<section class="panel"><div class="th"><span>${T`Alle upgrades`}</span><span>${T`Tik op een niveau om het aan te passen`}</span></div>${Object.keys(GROEP).filter(g=>s.gr[g]).map(g=>{const q=s.gr[g],c=pct(q.a,q.b);
 return `<details data-g="${g}" ${open[g]?'open':''}><summary class="txt"><span>${w.b&&GROEPB[g]||GROEP[g]}<span class="pct">${q.b?c+'%':''}</span><span class="meet"><i style="width:${q.b?c:0}%"></i></span></span></summary>${q.i.slice().sort((x,y)=>(x.b?x.a/x.b:2)-(y.b?y.a/y.b:2)).map(x=>onderdeel(s,x)).join('')}</details>`}).join('')}
-<p class="note">Het totaal is het gemiddelde van deze onderdelen, ${w.b?'zonder vallen: daarvan zijn geen betrouwbare cijfers gevonden':'zonder uitrusting'}.</p></section>
-${s.t<w.top?`<section class="panel pad"><div class="kop"><h2>${w.n} ${s.t+1}</h2>${d.thr[1]?'<span class="goud">Loopt</span>':'<button class="mini" data-hal="1">Start</button>'}</div><p class="lead">${geld(hal[0]*kh)} goud · ${duur(hal[1]*kh)}. Kijk eerst bij <a href="#${w.rush}">Rushen</a> of je er klaar voor bent.</p></section>`:''}
-<section class="panel pad"><h2>Hoe lang nog?</h2><p class="lead">Voor alles op ${w.k}${s.t} heb je nog ongeveer <b>${nl(s.uren/24/Math.max(1,s.hut),0)} dagen</b> bouwtijd nodig met ${s.hut} ${s.hut===1?'builder':'builders'} en <b>${nl(s.lab/24,0)} dagen</b> in het lab. Wat nu loopt telt niet mee.</p></section>
-${nieuw.length?`<section class="panel"><div class="th"><span>Laatste upgrades</span></div>${nieuw.slice(0,10).map(([t,id,a,b,n])=>regel((n>1?n+'x ':'')+(id?ALLES[id]?.[0]:w.n),a?`${a} → ${b}`:'Nieuw',datum(t))).join('')}</section>`:''}
-${log.length>1?`<section class="panel"><div class="th"><span>Geschiedenis</span></div>${log.slice(-8).reverse().map(([t,h,c])=>regel(datum(t),`${w.k}${h} · ${c}%`)).join('')}</section>`:''}
-<section class="panel"><details data-g="inst" ${open.inst?'open':''}><summary class="txt">Instellingen</summary><div class="body"><div class="tweeling">${keus('kortB','Builders')}${keus('kortL',w.lab)}</div><p class="small">${w.b?'Zie je in het spel lagere prijzen of kortere tijden':'Heb je een Gold Pass of een andere korting'}, kies die hier. Hij geldt voor upgrades die je daarna start.</p>
-<label class="aan"><input type="checkbox" data-bob="1" ${d.bob?'checked':''}> ${w.b?'B.O.T.O werkt mee in mijn Builder Base':'Ik heb de zesde builder (B.O.B)'}</label></div></details>
-<details data-g="gelijk" ${open.gelijk?'open':''}><summary class="txt">Gelijkzetten met het spel</summary><div class="body"><p>Niet verplicht. Handig als je een tijd niets hebt bijgehouden: je geschiedenis blijft bewaard.</p>${plakken()}<button class="knop stil" data-wis="1">${w.b?'Voortgang van deze Builder Base':'Voortgang van deze basis'} wissen</button>${bases.length>1?'<button class="knop stil" data-weg="1">Deze basis verwijderen</button>':''}</div></details></section>`};
+<p class="note">${T`Het totaal is het gemiddelde van deze onderdelen, ${w.b?T('zonder vallen: daarvan zijn geen betrouwbare cijfers gevonden'):T('zonder uitrusting')}.`}</p></section>
+${s.t<w.top?`<section class="panel pad"><div class="kop"><h2>${w.n} ${s.t+1}</h2>${d.thr[1]?`<span class="goud">${T`Loopt`}</span>`:'<button class="mini" data-hal="1">Start</button>'}</div><p class="lead">${T`${geld(hal[0]*kh)} goud · ${duur(hal[1]*kh)}. Kijk eerst bij <a href="#${w.rush}">Rushen</a> of je er klaar voor bent.`}</p></section>`:''}
+<section class="panel pad"><h2>${T`Hoe lang nog?`}</h2><p class="lead">${T`Voor alles op ${w.k}${s.t} heb je nog ongeveer <b>${nl(s.uren/24/Math.max(1,s.hut),0)} dagen</b> bouwtijd nodig met ${s.hut} ${s.hut===1?'builder':'builders'} en <b>${nl(s.lab/24,0)} dagen</b> in het lab. Wat nu loopt telt niet mee.`}</p></section>
+${nieuw.length?`<section class="panel"><div class="th"><span>${T`Laatste upgrades`}</span></div>${nieuw.slice(0,10).map(([t,id,a,b,n])=>regel((n>1?n+'x ':'')+(id?ALLES[id]?.[0]:w.n),a?`${a} → ${b}`:T('Nieuw'),datum(t))).join('')}</section>`:''}
+${log.length>1?`<section class="panel"><div class="th"><span>${T`Geschiedenis`}</span></div>${log.slice(-8).reverse().map(([t,h,c])=>regel(datum(t),`${w.k}${h} · ${c}%`)).join('')}</section>`:''}
+<section class="panel"><details data-g="inst" ${open.inst?'open':''}><summary class="txt">${T`Instellingen`}</summary><div class="body"><div class="tweeling">${keus('kortB','Builders')}${keus('kortL',w.lab)}</div><p class="small">${T`${w.b?T('Zie je in het spel lagere prijzen of kortere tijden'):T('Heb je een Gold Pass of een andere korting')}, kies die hier. Hij geldt voor upgrades die je daarna start.`}</p>
+<label class="aan"><input type="checkbox" data-bob="1" ${d.bob?'checked':''}> ${w.b?T('B.O.T.O werkt mee in mijn Builder Base'):T('Ik heb de zesde builder (B.O.B)')}</label></div></details>
+<details data-g="gelijk" ${open.gelijk?'open':''}><summary class="txt">${T`Gelijkzetten met het spel`}</summary><div class="body"><p>${T`Niet verplicht. Handig als je een tijd niets hebt bijgehouden: je geschiedenis blijft bewaard.`}</p>${plakken()}<button class="knop stil" data-wis="1">${T`${w.b?T('Voortgang van deze Builder Base'):T('Voortgang van deze basis')} wissen`}</button>${bases.length>1?`<button class="knop stil" data-weg="1">${T`Deze basis verwijderen`}</button>`:''}</div></details></section>`};
 const bewaar=txt=>{try{const d=lees(txt),{tag,bb,gear}=d;delete d.tag;delete d.bb;delete d.gear;const w=hier();
-if(w.b&&!bb)throw 'In deze tekst staat geen Builder Base. Vul hem hieronder zelf in.';
+if(w.b&&!bb)throw T('In deze tekst staat geen Builder Base. Vul hem hieronder zelf in.');
 if(tag&&deze().tag!==tag){const al=bases.find(b=>b.tag===tag);
-if(al)wissel(al.id);else if(deze().tag){if(!confirm(`Dit dorp hoort bij #${tag}, niet bij ${noem(deze())}. Als nieuwe basis toevoegen?`))return;voegToe({id:tag,tag,naam:'',th:d.thr[0]})}
+if(al)wissel(al.id);else if(deze().tag){if(!confirm(`${T`Dit dorp hoort bij #${tag}, niet bij ${noem(deze())}. Als nieuwe basis toevoegen?`}`))return;voegToe({id:tag,tag,naam:'',th:d.thr[0]})}
 else{deze().tag=tag;set('bases',bases)}}
 for(const n of[d,bb]){const w=wv(n),v=n&&dorp(w);if(v){const a=reken(bijwerken(v)).it,b=reken(bijwerken(n)).it,som=(i,k)=>(i[k]||[]).reduce((s,x)=>s+x[0]*x[1],0);
 noteer(Object.keys(b).filter(k=>!'w'.includes(soort(k))&&(b[k].length===1&&b[k][0][1]===1)&&som(b,k)>som(a,k)).map(k=>[Date.now(),+k,som(a,k),som(b,k)]),w)}}
 melding='';th=d.thr[0];set('th',th);open.gelijk=false;deze().th=d.thr[0];set('bases',bases);if(bb){const o=dorp(BW);for(const g of o?[...bb.mist]:[])if(!o.mist?.includes(g)){bb.rij.push(...o.rij.filter(x=>soort(x[0])===g));bb.mist=bb.mist.filter(x=>x!==g)}
 kiesHal(bb.thr[0],BW);sla(bb)}
-if(gear.length){for(const k of gear)done[k]=1;gelijk('y1');set('done',done)}if(!sla(d))throw 'Opslaan lukt niet. Staat je browser in privémodus?';show();haalBij(true)}
-catch(e){const f=document.getElementById('fout');if(f)f.textContent=typeof e==='string'?e:'Er ging iets mis bij het lezen. Kopieer de gegevens opnieuw.'}};
+if(gear.length){for(const k of gear)done[k]=1;gelijk('y1');set('done',done)}if(!sla(d))throw T('Opslaan lukt niet. Staat je browser in privémodus?');show();haalBij(true)}
+catch(e){const f=document.getElementById('fout');if(f)f.textContent=typeof e==='string'?e:T('Er ging iets mis bij het lezen. Kopieer de gegevens opnieuw.')}};
 
 // ── Spelers ── openbare gegevens via de gratis ClashKing API (geen sleutel nodig)
 // Namen zijn door andere spelers bedacht: altijd door esc() halen.
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const API='https://api.clashk.ing/v2/player/',TAG=/^[0289PYLQGRJCUV]{3,14}$/;
 const tagVan=t=>{const x=String(t??'').trim().toUpperCase().replace(/^#/,'').replace(/O/g,'0');return TAG.test(x)?x:''};
-const haal=async pad=>{let r;try{r=await fetch(API+pad,{signal:AbortSignal.timeout(20000)})}catch{throw navigator.onLine?'De spelersdienst reageert niet. Probeer het straks nog eens.':'Je hebt nu geen internet. Spelers opzoeken werkt alleen online.'}
-if(r.status===429)throw 'Te veel zoekopdrachten achter elkaar. Wacht een minuut en probeer het opnieuw.';
-if(!r.ok)throw 'De spelersdienst heeft een storing. Probeer het straks nog eens.';
-try{const i=(await r.json()).items;return Array.isArray(i)?i:[]}catch{throw 'De spelersdienst gaf een onleesbaar antwoord. Probeer het straks nog eens.'}};
+const haal=async pad=>{let r;try{r=await fetch(API+pad,{signal:AbortSignal.timeout(20000)})}catch{throw navigator.onLine?T('De spelersdienst reageert niet. Probeer het straks nog eens.'):T('Je hebt nu geen internet. Spelers opzoeken werkt alleen online.')}
+if(r.status===429)throw T('Te veel zoekopdrachten achter elkaar. Wacht een minuut en probeer het opnieuw.');
+if(!r.ok)throw T('De spelersdienst heeft een storing. Probeer het straks nog eens.');
+try{const i=(await r.json()).items;return Array.isArray(i)?i:[]}catch{throw T('De spelersdienst gaf een onleesbaar antwoord. Probeer het straks nog eens.')}};
 // Adres van het tussenstation (tussenstation.js), zonder / aan het eind. Leeg = alleen ClashKing.
 const STATION='https://clash-gids.clashgids.workers.dev';
 const actueel=async tag=>{if(!STATION)return null;const r=await fetch(STATION+'/speler/'+tag,{signal:AbortSignal.timeout(20000)});
 if(r.status===404)return{weg:true};if(!r.ok)throw 0;const j=await r.json();if(tagVan(j.tag)!==tag)throw 0;return j};
 // Extra gegevens van Supercell: lukt dit niet, dan valt alleen dat blok weg
 const extra=async pad=>{const r=await fetch(STATION+pad,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw 0;return r.json()};
-const zoekSp=(q,n=25)=>haal(`search?limit=${n}&query=${encodeURIComponent(q)}`).then(l=>l.filter(x=>tagVan(x.tag)).map(x=>({tag:tagVan(x.tag),naam:x.name||'Zonder naam',th:+x.townHallLevel||0,clan:x.clan?.name||'',liga:x.leagueTier?.name||''})));
+const zoekSp=(q,n=25)=>haal(`search?limit=${n}&query=${encodeURIComponent(q)}`).then(l=>l.filter(x=>tagVan(x.tag)).map(x=>({tag:tagVan(x.tag),naam:x.name||T('Zonder naam'),th:+x.townHallLevel||0,clan:x.clan?.name||'',liga:x.leagueTier?.name||''})));
 let spQ='',spL=null,spFout='',spBezig=false;const spMap={},volg=()=>get('volg',[]);
 const thPic=t=>TH[t]?`<img src="img/th${t}.png" alt="" loading="lazy">`:'<span></span>';
-const spRij=x=>`<a class="sp" href="#speler-${esc(x.tag)}">${thPic(x.th)}<span><b>${esc(x.naam)}</b><small>${x.clan?esc(x.clan):'Clan onbekend'} · #${esc(x.tag)}</small></span><b class="goud">TH${+x.th||'?'}</b></a>`;
-const spLijst=()=>spBezig?'<p class="panel pad" role="status">Zoeken...</p>':spFout?`<p class="panel pad fout" role="alert" style="margin:0">${spFout}</p>`:!spL?'':spL.length?`<section class="panel"><div class="th"><span>Gevonden</span><span>${spL.length===25?'Eerste 25':spL.length}</span></div>${spL.map(spRij).join('')}</section>`:'<p class="panel pad">Geen speler gevonden. Een speler-ID heeft alleen de cijfers 0, 2, 8, 9 en de letters P Y L Q G R J C U V. Het staat in het spel onder de naam op het profiel.</p>';
+const spRij=x=>`<a class="sp" href="#speler-${esc(x.tag)}">${thPic(x.th)}<span><b>${esc(x.naam)}</b><small>${x.clan?esc(x.clan):T('Clan onbekend')} · #${esc(x.tag)}</small></span><b class="goud">TH${+x.th||'?'}</b></a>`;
+const spLijst=()=>spBezig?`<p class="panel pad" role="status">${T`Zoeken...`}</p>`:spFout?`<p class="panel pad fout" role="alert" style="margin:0">${spFout}</p>`:!spL?'':spL.length?`<section class="panel"><div class="th"><span>${T`Gevonden`}</span><span>${spL.length===25?T('Eerste 25'):spL.length}</span></div>${spL.map(spRij).join('')}</section>`:`<p class="panel pad">${T`Geen speler gevonden. Een speler-ID heeft alleen de cijfers 0, 2, 8, 9 en de letters P Y L Q G R J C U V. Het staat in het spel onder de naam op het profiel.`}</p>`;
 const spNaar=h=>{if(location.hash===h)show();else location.hash=h};
 const zoek=async(q,naam)=>{q=q.replace(/^[\s#]+/,'').trim();spQ=q;spFout='';spL=null;spBezig=false;const tag=tagVan(q);
 if(tag&&!naam){const s=spMap[tag];if(s&&!s.laad&&!s.live)delete spMap[tag];return spNaar('#speler-'+tag)}
-if(q.length===1)spFout='Vul minstens twee tekens in.';
+if(q.length===1)spFout=T('Vul minstens twee tekens in.');
 if(!q||spFout)return spNaar('#spelers');
 spBezig=true;spNaar('#spelers');let l=null,f='';
-try{l=await zoekSp(q)}catch(e){f=typeof e==='string'?e:'Er ging iets mis bij het zoeken.'}
+try{l=await zoekSp(q)}catch(e){f=typeof e==='string'?e:T('Er ging iets mis bij het zoeken.')}
 if(spQ!==q)return;spBezig=false;spL=l;spFout=f;teken()};
 const teken=()=>{const r=document.getElementById('spres');if(r)r.innerHTML=spLijst()};
 const tijd=t=>{const m=String(t).match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)/);return m?Date.UTC(m[1],m[2]-1,m[3],m[4],m[5]):0};
 const som=(l,k)=>l.reduce((s,x)=>s+(+x[k]||0),0),gem=(l,k)=>l.length?nl(som(l,k)/l.length):'-',drie=l=>l.length?Math.round(l.filter(x=>+x.stars===3).length/l.length*100)+'%':'-';
-const ster=n=>{n=Math.max(0,Math.min(3,+n||0));return `<span class="goud" aria-label="${n} ${n===1?'ster':'sterren'}">${'★'.repeat(n)}<span class="dim">${'☆'.repeat(3-n)}</span></span>`};
-const SOORT={cwl:'CWL',random:'Gewone oorlog',friendly:'Vriendschappelijk'};
+const ster=n=>{n=Math.max(0,Math.min(3,+n||0));return `<span class="goud" aria-label="${n} ${n===1?T('ster'):T('sterren')}">${'★'.repeat(n)}<span class="dim">${'☆'.repeat(3-n)}</span></span>`};
+const SOORT={cwl:'CWL',random:T('Gewone oorlog'),friendly:T('Vriendschappelijk')};
 const laadSp=async tag=>{const s=spMap[tag]={laad:true};
 const nu=actueel(tag);
 const[a,b,c,e,g,o,q]=await Promise.allSettled([zoekSp('#'+tag),haal(`%23${tag}/war/attacks?limit=200`),haal(`%23${tag}/cwl/history?limit=6`),nu,extra(`/speler/${tag}/gevechten`),nu.then(j=>{const c=tagVan(j?.clan?.tag);return c?extra(`/clan/${c}/oorlog`):null}),extra(`/speler/${tag}/leagues`)]);
@@ -1088,19 +1102,19 @@ else if(j){s.live=j;s.p={tag,naam:j.name,th:+j.townHallLevel||0,clan:j.clan?.nam
 if(!s.p&&!j&&s.w?.length){const x=s.w.reduce((a,b)=>tijd(b.warEndTime)>tijd(a.warEndTime)?b:a),v=x.side==='attack';s.sinds=tijd(x.warEndTime);s.p={tag,naam:v?x.attackerName:x.defenderName,th:+(v?x.attackerTownhall:x.defenderTownhall)||0,clan:'',liga:''}}
 if(s.p){s.fout='';const l=volg(),i=l.findIndex(x=>x.tag===tag);if(i>=0){l[i]=s.p;set('volg',l)}}
 if(location.hash==='#speler-'+tag)show(true)};
-const cijf=(l,b)=>[['Drie sterren',drie(l)],['Sterren gem.',gem(l,'stars')],['Schade gem.',l.length?nl(som(l,'destructionPercentage')/l.length,0)+'%':'-'],[b,l.length]].map(([n,x])=>`<p class="stat"><span>${n}</span><b>${x}</b></p>`).join('');
-const oorlog=w=>{const v=w.filter(x=>x.side==='attack'),d=w.filter(x=>x.side==='defense');if(!w.length)return '<p class="panel pad">Van deze speler zijn geen oorlogen bekend. Dat kan betekenen dat de speler niet meevecht, of dat het oorlogslogboek van de clan op privé staat.</p>';
+const cijf=(l,b)=>[[T('Drie sterren'),drie(l)],[T('Sterren gem.'),gem(l,'stars')],[T('Schade gem.'),l.length?nl(som(l,'destructionPercentage')/l.length,0)+'%':'-'],[b,l.length]].map(([n,x])=>`<p class="stat"><span>${n}</span><b>${x}</b></p>`).join('');
+const oorlog=w=>{const v=w.filter(x=>x.side==='attack'),d=w.filter(x=>x.side==='defense');if(!w.length)return `<p class="panel pad">${T`Van deze speler zijn geen oorlogen bekend. Dat kan betekenen dat de speler niet meevecht, of dat het oorlogslogboek van de clan op privé staat.`}</p>`;
 const oud=Math.min(...w.map(x=>tijd(x.warEndTime)).filter(Boolean)),blok=(l,b)=>`<div class="lv">${cijf(l,b)}</div>`;
-const tegen=[['Hogere Town Hall',x=>x>0],['Zelfde Town Hall',x=>x===0],['Lagere Town Hall',x=>x<0]].map(([n,f])=>[n,v.filter(x=>f(x.defenderTownhall-x.attackerTownhall))]).filter(x=>x[1].length);
-return `<section class="panel strip pad"><h2>Aanvallen in oorlog</h2>${v.length?blok(v,'Aanvallen'):'<p class="lead">Geen aanvallen bekend.</p>'}${tegen.length?`<dl style="margin-top:14px">${tegen.map(([n,l])=>`<div><dt>${n} (${l.length}x)</dt><dd>${drie(l)} drie sterren</dd></div>`).join('')}</dl>`:''}${isFinite(oud)?`<p class="small">Oorlogen en CWL vanaf ${datum(oud)}, voor zover bekend.</p>`:''}</section>
-${d.length?`<section class="panel pad"><h2>Verdediging in oorlog</h2><p class="small">Wat tegenstanders op deze basis haalden. Lager is beter voor de speler.</p>${blok(d,'Keer aangevallen')}</section>`:''}
-${v.length?`<section class="panel"><div class="th"><span>Laatste aanvallen</span><span>Schade</span></div>${v.slice().sort((a,b)=>tijd(b.warEndTime)-tijd(a.warEndTime)||b.attackOrder-a.attackOrder).slice(0,10).map(x=>`<div class="vg"><b class="naam">${esc(x.defenderName)} <span class="dim">TH${+x.defenderTownhall||'?'}</span></b>${ster(x.stars)}<p>${SOORT[x.warType]||'Oorlog'}, ${datum(tijd(x.warEndTime))}</p><small>${nl(+x.destructionPercentage||0,0)}%</small></div>`).join('')}</section>`:''}`};
-const cwl=c=>{c=c.filter(x=>x.attacks?.length);return c.length?`<section class="panel"><div class="th"><span>Clan War Leagues</span><span>Sterren</span></div>${c.map(x=>{const[j,m]=String(x.season).split('-');return `<div class="vg"><b>${esc(new Date(j,m-1,1).toLocaleDateString('nl-NL',{month:'long',year:'numeric'}))}</b><span class="goud">${som(x.attacks,'stars')} / ${x.attacks.length*3}</span><p>${esc([x.clan?.name,x.clan?.warLeague?.name].filter(Boolean).join(', '))}</p><small>${x.attacks.length} ${x.attacks.length===1?'aanval':'aanvallen'}</small></div>`}).join('')}</section>`:''};
+const tegen=[[T('Hogere Town Hall'),x=>x>0],[T('Zelfde Town Hall'),x=>x===0],[T('Lagere Town Hall'),x=>x<0]].map(([n,f])=>[n,v.filter(x=>f(x.defenderTownhall-x.attackerTownhall))]).filter(x=>x[1].length);
+return `<section class="panel strip pad"><h2>${T`Aanvallen in oorlog`}</h2>${v.length?blok(v,T('Aanvallen')):`<p class="lead">${T`Geen aanvallen bekend.`}</p>`}${tegen.length?`<dl style="margin-top:14px">${tegen.map(([n,l])=>`<div><dt>${n} (${l.length}x)</dt><dd>${T`${drie(l)} drie sterren`}</dd></div>`).join('')}</dl>`:''}${isFinite(oud)?`<p class="small">${T`Oorlogen en CWL vanaf ${datum(oud)}, voor zover bekend.`}</p>`:''}</section>
+${d.length?`<section class="panel pad"><h2>${T`Verdediging in oorlog`}</h2><p class="small">${T`Wat tegenstanders op deze basis haalden. Lager is beter voor de speler.`}</p>${blok(d,T('Keer aangevallen'))}</section>`:''}
+${v.length?`<section class="panel"><div class="th"><span>${T`Laatste aanvallen`}</span><span>${T`Schade`}</span></div>${v.slice().sort((a,b)=>tijd(b.warEndTime)-tijd(a.warEndTime)||b.attackOrder-a.attackOrder).slice(0,10).map(x=>`<div class="vg"><b class="naam">${esc(x.defenderName)} <span class="dim">TH${+x.defenderTownhall||'?'}</span></b>${ster(x.stars)}<p>${SOORT[x.warType]||T('Oorlog')}, ${datum(tijd(x.warEndTime))}</p><small>${nl(+x.destructionPercentage||0,0)}%</small></div>`).join('')}</section>`:''}`};
+const cwl=c=>{c=c.filter(x=>x.attacks?.length);return c.length?`<section class="panel"><div class="th"><span>Clan War Leagues</span><span>${T`Sterren`}</span></div>${c.map(x=>{const[j,m]=String(x.season).split('-');return `<div class="vg"><b>${esc(new Date(j,m-1,1).toLocaleDateString(LAND,{month:'long',year:'numeric'}))}</b><span class="goud">${som(x.attacks,'stars')} / ${x.attacks.length*3}</span><p>${esc([x.clan?.name,x.clan?.warLeague?.name].filter(Boolean).join(', '))}</p><small>${x.attacks.length} ${x.attacks.length===1?T('aanval'):T('aanvallen')}</small></div>`}).join('')}</section>`:''};
 // Stats en lijst van recente gevechten, en de huidige clanoorlog, rechtstreeks van Supercell
-const GEV=[['ranked','Ranked'],['legend','Legend League'],['homeVillage','Gewone aanvallen']];
+const GEV=[['ranked','Ranked'],['legend','Legend League'],['homeVillage',T('Gewone aanvallen')]];
 const gevechten=g=>{const v=(g||[]).filter(x=>x.attack===true).sort((a,b)=>tijd(b.battleTimestamp)-tijd(a.battleTimestamp)),eerst=Math.min(...(g||[]).map(x=>tijd(x.battleTimestamp)).filter(Boolean)),l=GEV.map(([k,n])=>[n,(g||[]).filter(x=>x.attack===true&&x.battleType===k)]).filter(x=>x[1].length);
-return l.length?`<section class="panel strip pad"><h2>Recente aanvallen</h2>${l.map(([n,v])=>`<h3 style="margin-top:18px">${n}</h3><div class="lv" style="margin-top:8px">${cijf(v,'Aanvallen')}</div>`).join('')}<p class="small">${isFinite(eerst)?`Gevechten vanaf ${datum(eerst)}`:'Recente gevechten'}, voor zover Supercell ze doorgeeft. Clanoorlogen staan apart.</p></section>
-<section class="panel"><details><summary class="txt">Laatste ${Math.min(10,v.length)===1?'aanval':`${Math.min(10,v.length)} aanvallen`}</summary>${v.slice(0,10).map(x=>{const t=tagVan(x.opponentPlayerTag),n=`${esc(x.opponentName||'Onbekend')} <span class="dim">TH${+x.opponentTownHallLevel||'?'}</span>`,d=tijd(x.battleTimestamp);return `<div class="vg"><b class="naam">${t?`<a href="#speler-${t}">${n}</a>`:n}</b>${ster(x.stars)}<p>${{ranked:'Ranked',legend:'Legend League',homeVillage:'Gewone aanval'}[x.battleType]||'Aanval'}${d?`, ${datum(d)}`:''}</p><small>${nl(+x.destructionPercentage||0,0)}%</small></div>`}).join('')}</details></section>`:''};
+return l.length?`<section class="panel strip pad"><h2>${T`Recente aanvallen`}</h2>${l.map(([n,v])=>`<h3 style="margin-top:18px">${n}</h3><div class="lv" style="margin-top:8px">${cijf(v,T('Aanvallen'))}</div>`).join('')}<p class="small">${T`${isFinite(eerst)?`${T`Gevechten vanaf ${datum(eerst)}`}`:T('Recente gevechten')}, voor zover Supercell ze doorgeeft. Clanoorlogen staan apart.`}</p></section>
+<section class="panel"><details><summary class="txt">${T`Laatste ${Math.min(10,v.length)===1?T('aanval'):`${T`${Math.min(10,v.length)} aanvallen`}`}`}</summary>${v.slice(0,10).map(x=>{const t=tagVan(x.opponentPlayerTag),n=`${esc(x.opponentName||T('Onbekend'))} <span class="dim">TH${+x.opponentTownHallLevel||'?'}</span>`,d=tijd(x.battleTimestamp);return `<div class="vg"><b class="naam">${t?`<a href="#speler-${t}">${n}</a>`:n}</b>${ster(x.stars)}<p>${{ranked:'Ranked',legend:'Legend League',homeVillage:T('Gewone aanval')}[x.battleType]||T('Aanval')}${d?`, ${datum(d)}`:''}</p><small>${nl(+x.destructionPercentage||0,0)}%</small></div>`}).join('')}</details></section>`:''};
 // Leagues van Ranked: codes 105000001 (laagste) tot en met 105000036 (Legend I). Van voor oktober 2025 bestaan alleen trofeeën
 const LIGA='Skeleton,Barbarian,Archer,Wizard,Valkyrie,Witch,Golem,P.E.K.K.A,Titan,Dragon,Electro'.split(','),LIGA0=105000000;
 const liga=id=>{const n=id-LIGA0;return n>0&&n<34?`${LIGA[Math.ceil(n/3)-1]} League ${n}`:{34:'Legend League',35:'Legend League II',36:'Legend League I'}[n]||''};
@@ -1109,22 +1123,22 @@ const besteLiga=l=>(l||[]).filter(x=>liga(+x.leagueTierId)).reduce((a,x)=>!a||+x
 let ligaLijst;const ligaLogos=()=>ligaLijst??=extra('/leagues').then(j=>Object.fromEntries(j.items.map(x=>[x.id,x.iconUrls])),()=>{ligaLijst=null;return{}});
 const logo=i=>{const u=String(i?.large||i?.small||'');return u.startsWith('https://api-assets.clashofclans.com/')?`<img src="${esc(u)}" alt="" onerror="this.remove()">`:''};
 const BEKER='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h4v3a4 4 0 0 1-4.300 4A5.500 5.500 0 0 1 13 14.900V18h4v3H7v-3h4v-3.100A5.500 5.500 0 0 1 7.300 12 4 4 0 0 1 3 8V5h4zM5 7v1a2 2 0 0 0 2 2V7zm14 0h-2v3a2 2 0 0 0 2-2z"/></svg>';
-const stand=(j,l,logos)=>{const nu=+j.leagueTier?.id||0,in1=nu>LIGA0,b=besteLiga(l),oud=b&&+b.leagueTierId>nu,sinds=oud&&+b.leagueSeasonId>1e9?`Week van ${datum(b.leagueSeasonId*1000)}`:'',nuLogo=logo(j.leagueTier?.iconUrls);
+const stand=(j,l,logos)=>{const nu=+j.leagueTier?.id||0,in1=nu>LIGA0,b=besteLiga(l),oud=b&&+b.leagueTierId>nu,sinds=oud&&+b.leagueSeasonId>1e9?`${T`Week van ${datum(b.leagueSeasonId*1000)}`}`:'',nuLogo=logo(j.leagueTier?.iconUrls);
 const vak=(k,plaat,naam,klein='')=>`<div class="stand"><span>${k}</span><i>${plaat}</i><b>${esc(naam)}</b>${klein?`<small>${klein}</small>`:''}</div>`;
-return `<section class="panel strip pad"><h2>League en trofeeën</h2><div class="standen">${vak('League nu',nuLogo,in1?j.leagueTier.name:'Geen league')}${l?vak('Hoogste, 8 weken',oud?logo(logos?.[b.leagueTierId]):nuLogo,oud?liga(+b.leagueTierId):in1?j.leagueTier.name:'Geen league',oud?sinds:in1?'Dat is nu':''):''}${vak('Trofeeën nu',BEKER,nl(+j.trophies||0,0))}${vak('Meeste ooit',BEKER,nl(+j.bestTrophies||0,0))}</div><p class="small">${l?'Supercell bewaart de leagues van hooguit 8 weken, dus de hoogste league ooit is niet bekend. ':''}De meeste trofeeën gelden voor de hele tijd dat de speler speelt.</p></section>`};
-const FASE={preparation:'Voorbereiding',inWar:'Bezig',warEnded:'Afgelopen'};
+return `<section class="panel strip pad"><h2>${T`League en trofeeën`}</h2><div class="standen">${vak(T('League nu'),nuLogo,in1?j.leagueTier.name:T('Geen league'))}${l?vak(T('Hoogste, 8 weken'),oud?logo(logos?.[b.leagueTierId]):nuLogo,oud?liga(+b.leagueTierId):in1?j.leagueTier.name:T('Geen league'),oud?sinds:in1?T('Dat is nu'):''):''}${vak(T('Trofeeën nu'),BEKER,nl(+j.trophies||0,0))}${vak(T('Meeste ooit'),BEKER,nl(+j.bestTrophies||0,0))}</div><p class="small">${T`${l?T('Supercell bewaart de leagues van hooguit 8 weken, dus de hoogste league ooit is niet bekend. '):''}De meeste trofeeën gelden voor de hele tijd dat de speler speelt.`}</p></section>`};
+const FASE={preparation:T('Voorbereiding'),inWar:T('Bezig'),warEnded:T('Afgelopen')};
 const nuOorlog=(o,tag)=>{const wij=[o?.clan,o?.opponent].find(c=>c?.members?.some(m=>tagVan(m.tag)===tag));if(!wij||!FASE[o.state])return'';
 const zij=wij===o.clan?o.opponent:o.clan,ik=wij.members.find(m=>tagVan(m.tag)===tag),l=ik.attacks||[],max=+o.attacksPerMember||0,eind=tijd(o.endTime);
-return `<section class="panel"><div class="th"><span>Clanoorlog</span><span>${FASE[o.state]}</span></div><div class="vg"><b class="naam">${esc(wij.name)} tegen ${esc(zij?.name)}</b><span class="goud">${+wij.stars||0} - ${+zij?.stars||0}</span><p>${eind?`${o.state==='warEnded'?'Afgelopen op':'Tot'} ${datum(eind)}`:''}</p><small>${l.length}${max?` van ${max}`:''} ${max===1||!max&&l.length===1?'aanval':'aanvallen'}</small></div>${l.map(a=>{const d=zij?.members?.find(m=>m.tag===a.defenderTag);return `<div class="vg"><b class="naam">${esc(d?.name||'Onbekend')} <span class="dim">TH${+d?.townhallLevel||'?'}</span></b>${ster(a.stars)}<p>Aanval van deze speler</p><small>${nl(+a.destructionPercentage||0,0)}%</small></div>`}).join('')}</section>`};
-const spelers=()=>{const l=volg();return `<header class="panel strip pad"><h1>Spelers</h1><p class="lead">Typ bovenin een speler-ID om meteen het profiel te openen. Het hekje staat er al. Zoeken op naam kan ook, maar dan vind je niet iedereen.</p>
-<p class="small">Het ID staat in het spel onder de naam op het profiel.</p></header><div id="spres" aria-live="polite">${spLijst()}</div>
-${l.length?`<section class="panel"><div class="th"><span>Bewaarde spelers</span><span>${l.length}</span></div>${l.map(spRij).join('')}</section>`:''}
-<p class="small">Wat je hier zoekt gaat naar ClashKing, een gratis dienst van fans${STATION?", en via ons eigen tussenstation naar Supercell":""}. Het gaat om openbare spelgegevens. Je eigen dorp bij Voortgang blijft op je toestel.</p>`};
+return `<section class="panel"><div class="th"><span>${T`Clanoorlog`}</span><span>${FASE[o.state]}</span></div><div class="vg"><b class="naam">${T`${esc(wij.name)} tegen ${esc(zij?.name)}`}</b><span class="goud">${+wij.stars||0} - ${+zij?.stars||0}</span><p>${eind?`${o.state==='warEnded'?T('Afgelopen op'):T('Tot')} ${datum(eind)}`:''}</p><small>${l.length}${max?` ${T`van ${max}`}`:''} ${max===1||!max&&l.length===1?T('aanval'):T('aanvallen')}</small></div>${l.map(a=>{const d=zij?.members?.find(m=>m.tag===a.defenderTag);return `<div class="vg"><b class="naam">${esc(d?.name||T('Onbekend'))} <span class="dim">TH${+d?.townhallLevel||'?'}</span></b>${ster(a.stars)}<p>${T`Aanval van deze speler`}</p><small>${nl(+a.destructionPercentage||0,0)}%</small></div>`}).join('')}</section>`};
+const spelers=()=>{const l=volg();return `<header class="panel strip pad"><h1>${T`Spelers`}</h1><p class="lead">${T`Typ bovenin een speler-ID om meteen het profiel te openen. Het hekje staat er al. Zoeken op naam kan ook, maar dan vind je niet iedereen.`}</p>
+<p class="small">${T`Het ID staat in het spel onder de naam op het profiel.`}</p></header><div id="spres" aria-live="polite">${spLijst()}</div>
+${l.length?`<section class="panel"><div class="th"><span>${T`Bewaarde spelers`}</span><span>${l.length}</span></div>${l.map(spRij).join('')}</section>`:''}
+<p class="small">${T`Wat je hier zoekt gaat naar ClashKing, een gratis dienst van fans${STATION?T(", en via ons eigen tussenstation naar Supercell"):""}. Het gaat om openbare spelgegevens. Je eigen dorp bij Voortgang blijft op je toestel.`}</p>`};
 const ROL={leader:'Leader',coLeader:'Co-leader',admin:'Elder',member:'Member'};
 const ICO='https://assets.clashk.ing/',schoon=n=>String(n).toLowerCase().replace(/ /g,'_').replace(/[^a-z0-9_-]/g,'');
 const SUPER=/^(Super .+|Sneaky Goblin|Rocket Balloon|Inferno Dragon|Ice Hound)$/,GUARD=['Longshot','Smasher','Logger'];
 const plaatje=(g,n)=>ICO+(g==='z'?`spells/${schoon(n)}`:g==='u'?`equipment/${schoon(n)}`:`${g==='h'?'heroes':g==='p'?'pets':'troops'}/${schoon(n)}/icon`)+'.webp';
-const tegel=(g,[n,x,y])=>`<button class="tegel ${x?x>=y?'max':'':'slot'}" data-tegel="${esc(n)}: ${x?`niveau ${x} van ${y}`:'nog niet vrijgespeeld'}" aria-label="${esc(n)}, ${x?`niveau ${x} van ${y}`:'nog niet vrijgespeeld'}"><span>${esc(n)}</span><img src="${plaatje(g,n)}" alt="" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">${x?`<b>${x}</b>`:''}</button>`;
+const tegel=(g,[n,x,y])=>`<button class="tegel ${x?x>=y?'max':'':'slot'}" data-tegel="${esc(n)}: ${x?`${T`niveau ${x} van ${y}`}`:T('nog niet vrijgespeeld')}" aria-label="${esc(n)}, ${x?`${T`niveau ${x} van ${y}`}`:T('nog niet vrijgespeeld')}"><span>${esc(n)}</span><img src="${plaatje(g,n)}" alt="" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">${x?`<b>${x}</b>`:''}</button>`;
 const groep=(g,n,l)=>l.length?`<div class="tg"><h3>${n}</h3><div class="tegels">${l.map(x=>tegel(g,x)).join('')}</div><p class="small" aria-live="polite"></p></div>`:'';
 const balkje=(n,l)=>{const a=l.reduce((s,x)=>s+Math.min(x[1],x[2]),0),b=l.reduce((s,x)=>s+x[2],0);return b?`<div class="bj"><span>${n}</span><i class="meet"><i style="width:${pct(a,b)}%"></i></i><b>${pct(a,b)}%</b></div>`:''};
 const profiel=j=>{const t=+j.townHallLevel||0,vak=l=>`<dl>${l.filter(x=>x[1]!=null&&x[1]!=='').map(([a,b])=>`<div><dt>${a}</dt><dd>${typeof b==='number'?nl(b,0):esc(b)}</dd></div>`).join('')}</dl>`;
@@ -1136,115 +1150,115 @@ const id=CODE[n.toLowerCase()];if(!id&&SUPER.test(n))continue; // Super Troops h
 if(id)heb.add(id);gr[id?vakVan(id,n):k].push([n,lv,id&&t&&maxNiv(id,t)||+x.maxLevel||lv])}
 for(const id in SPEL){const n=SPEL[id][0];if('hops'.includes(soort(id))&&!heb.has(id)&&t&&maxNiv(id,t)&&!GUARD.includes(n))gr[vakVan(id,n)].push([n,0,maxNiv(id,t)])}
 const lab=[...gr.o,...gr.z,...gr.b];
-return `<section class="panel strip"><div class="pad"><h2>Hoe ver op TH${t}?</h2>${balkje('Lab',lab)}${balkje('Helden',gr.h)}${balkje('Huisdieren',gr.p)}${balkje('Squads',gr.s)}${balkje('Uitrusting',gr.u)}<p class="small">Gebouwen en muren van andere spelers zijn niet openbaar.</p></div>
-${groep('h','Helden',gr.h)}${groep('o','Troepen',gr.o)}${groep('s','Squads',gr.s)}${groep('z','Spreuken',gr.z)}${groep('b','Siege Machines',gr.b)}${groep('p','Huisdieren',gr.p)}${groep('u','Uitrusting',gr.u)}
-<p class="note">Tik op een plaatje voor de naam. Goud: hoogste niveau voor deze Town Hall. Grijs: nog niet vrijgespeeld.</p></section>
-${bb.o.length||bb.h.length?`<section class="panel"><div class="pad"><h2>Builder Hall ${+j.builderHallLevel||''}</h2>${balkje('Lab',bb.o)}${balkje('Helden',bb.h)}<p class="small">Vergeleken met het hoogste niveau in het hele spel.</p></div>${groep('o','Troepen',bb.o)}${groep('h','Helden',bb.h)}</section>`:''}
-<section class="panel pad"><h2>Overzicht</h2>${vak([['Ervaring',+j.expLevel||null],['Oorlogssterren',j.warStars],['Aanvallen gewonnen dit seizoen',j.attackWins],['Verdedigingen gewonnen dit seizoen',j.defenseWins],['Troepen gedoneerd',j.donations],['Troepen ontvangen',j.donationsReceived],['Rol in de clan',ROL[j.role]||null],['Doet mee aan oorlog',j.warPreference?j.warPreference==='in'?'Ja':'Nee':null]])}</section>`};
+return `<section class="panel strip"><div class="pad"><h2>${T`Hoe ver op TH${t}?`}</h2>${balkje('Lab',lab)}${balkje(T('Helden'),gr.h)}${balkje(T('Huisdieren'),gr.p)}${balkje('Squads',gr.s)}${balkje(T('Uitrusting'),gr.u)}<p class="small">${T`Gebouwen en muren van andere spelers zijn niet openbaar.`}</p></div>
+${groep('h',T('Helden'),gr.h)}${groep('o',T('Troepen'),gr.o)}${groep('s','Squads',gr.s)}${groep('z',T('Spreuken'),gr.z)}${groep('b','Siege Machines',gr.b)}${groep('p',T('Huisdieren'),gr.p)}${groep('u',T('Uitrusting'),gr.u)}
+<p class="note">${T`Tik op een plaatje voor de naam. Goud: hoogste niveau voor deze Town Hall. Grijs: nog niet vrijgespeeld.`}</p></section>
+${bb.o.length||bb.h.length?`<section class="panel"><div class="pad"><h2>Builder Hall ${+j.builderHallLevel||''}</h2>${balkje('Lab',bb.o)}${balkje(T('Helden'),bb.h)}<p class="small">${T`Vergeleken met het hoogste niveau in het hele spel.`}</p></div>${groep('o',T('Troepen'),bb.o)}${groep('h',T('Helden'),bb.h)}</section>`:''}
+<section class="panel pad"><h2>${T`Overzicht`}</h2>${vak([[T('Ervaring'),+j.expLevel||null],[T('Oorlogssterren'),j.warStars],[T('Aanvallen gewonnen dit seizoen'),j.attackWins],[T('Verdedigingen gewonnen dit seizoen'),j.defenseWins],[T('Troepen gedoneerd'),j.donations],[T('Troepen ontvangen'),j.donationsReceived],[T('Rol in de clan'),ROL[j.role]||null],[T('Doet mee aan oorlog'),j.warPreference?j.warPreference==='in'?T('Ja'):T('Nee'):null]])}</section>`};
 const speler=tag=>{const s=spMap[tag];if(!s){laadSp(tag);return speler(tag)}
-const terug=spL?.length?'<a class="knop stil" href="#spelers" style="margin:0">Terug naar zoekresultaten</a>':'';
-if(s.laad)return terug+'<p class="panel pad" role="status">Speler ophalen...</p>';
-if(!s.p)return terug+`<section class="panel pad"><p>${s.fout||(s.stuk?'De actuele stats zijn nu niet bereikbaar. Misschien heeft het spel onderhoud. Probeer het straks nog eens.':'Deze speler is niet gevonden. Controleer het ID.')}</p><button class="knop" data-opnieuw="${tag}">Opnieuw proberen</button><button class="knop stil" data-opnaam="${esc(spQ||tag)}">Zoek "${esc(spQ||tag)}" als naam</button></section>`;
-const p=s.p,vast=volg().some(x=>x.tag===tag),mis='<p class="panel pad">De oorlogsgegevens konden nu niet worden opgehaald.</p>',laatst=Math.max(0,...(s.w||[]).map(x=>tijd(x.warEndTime))),oud=laatst&&Date.now()-laatst>90*864e5;
+const terug=spL?.length?`<a class="knop stil" href="#spelers" style="margin:0">${T`Terug naar zoekresultaten`}</a>`:'';
+if(s.laad)return terug+`<p class="panel pad" role="status">${T`Speler ophalen...`}</p>`;
+if(!s.p)return terug+`<section class="panel pad"><p>${s.fout||(s.stuk?T('De actuele stats zijn nu niet bereikbaar. Misschien heeft het spel onderhoud. Probeer het straks nog eens.'):T('Deze speler is niet gevonden. Controleer het ID.'))}</p><button class="knop" data-opnieuw="${tag}">${T`Opnieuw proberen`}</button><button class="knop stil" data-opnaam="${esc(spQ||tag)}">${T`Zoek "${esc(spQ||tag)}" als naam`}</button></section>`;
+const p=s.p,vast=volg().some(x=>x.tag===tag),mis=`<p class="panel pad">${T`De oorlogsgegevens konden nu niet worden opgehaald.`}</p>`,laatst=Math.max(0,...(s.w||[]).map(x=>tijd(x.warEndTime))),oud=laatst&&Date.now()-laatst>90*864e5;
 return `${terug}<header class="panel pad"><div class="title"><h1 class="naam">${esc(p.naam)}</h1><span class="chip">#${tag}</span></div>
-<div class="head"><div><p class="stat"><span>Town Hall</span><b>${p.th||'?'}</b></p><p class="small">Clan: ${p.clan?esc(p.clan):'onbekend'}</p>${p.liga&&!s.live?`<p class="small">League: ${esc(p.liga)}</p>`:''}</div>${TH[p.th]?art(p.th):''}</div>
-${s.live?'':`<p class="fout">${s.sinds?`Verouderd: deze Town Hall komt uit een oorlog van ${datum(s.sinds)}.`:'Deze gegevens kunnen achterlopen op het spel.'}${s.stuk?' De actuele stats zijn nu niet bereikbaar.':''}</p>`}<div class="tweeling"><button class="knop ${vast?'stil':''}" data-volg="${tag}" aria-pressed="${vast}">${vast?'Bewaard':'Bewaar speler'}</button><button class="knop stil" data-opnieuw="${tag}">Ververs</button></div>
-<a class="knop stil" href="https://link.clashofclans.com/en?action=OpenPlayerProfile&tag=${tag}" target="_blank" rel="noopener">${s.live?'Open profiel in het spel':'Bekijk helden en troepen in het spel'}</a>${s.live&&!bases.some(b=>b.tag===tag)?`<button class="knop stil" data-mijn="${tag}">Dit is mijn basis</button>`:''}</header>
-${s.live?stand(s.live,s.l,s.lg)+advies(vanApi(s.live))+profiel(s.live):''}${gevechten(s.g)}${nuOorlog(s.o,tag)}${oud?`<section class="panel"><details><summary class="txt">Oude oorlogen, tot ${datum(laatst)}</summary><div class="body" style="display:grid;gap:12px"><p>ClashKing volgt deze speler niet meer. Deze cijfers zijn dus niet actueel.</p>${oorlog(s.w)}${s.c?cwl(s.c):''}</div></details></section>`:(s.w?oorlog(s.w):mis)+(s.c?cwl(s.c):'')}
-${TH[p.th]?`<button class="knop stil" data-go="${p.th}">Bekijk de gids voor TH${p.th}</button>`:''}<p class="small">Gegevens: <a href="https://clashk.ing">ClashKing</a>. Niet elke oorlog is bekend.${s.live?" Niveaus, league, overzicht en recente aanvallen: Supercell.":""}</p>`};
+<div class="head"><div><p class="stat"><span>Town Hall</span><b>${p.th||'?'}</b></p><p class="small">Clan: ${p.clan?esc(p.clan):T('onbekend')}</p>${p.liga&&!s.live?`<p class="small">League: ${esc(p.liga)}</p>`:''}</div>${TH[p.th]?art(p.th):''}</div>
+${s.live?'':`<p class="fout">${s.sinds?`${T`Verouderd: deze Town Hall komt uit een oorlog van ${datum(s.sinds)}.`}`:T('Deze gegevens kunnen achterlopen op het spel.')}${s.stuk?T(' De actuele stats zijn nu niet bereikbaar.'):''}</p>`}<div class="tweeling"><button class="knop ${vast?'stil':''}" data-volg="${tag}" aria-pressed="${vast}">${vast?T('Bewaard'):T('Bewaar speler')}</button><button class="knop stil" data-opnieuw="${tag}">${T`Ververs`}</button></div>
+<a class="knop stil" href="https://link.clashofclans.com/en?action=OpenPlayerProfile&tag=${tag}" target="_blank" rel="noopener">${s.live?T('Open profiel in het spel'):T('Bekijk helden en troepen in het spel')}</a>${s.live&&!bases.some(b=>b.tag===tag)?`<button class="knop stil" data-mijn="${tag}">${T`Dit is mijn basis`}</button>`:''}</header>
+${s.live?stand(s.live,s.l,s.lg)+advies(vanApi(s.live))+profiel(s.live):''}${gevechten(s.g)}${nuOorlog(s.o,tag)}${oud?`<section class="panel"><details><summary class="txt">${T`Oude oorlogen, tot ${datum(laatst)}`}</summary><div class="body" style="display:grid;gap:12px"><p>${T`ClashKing volgt deze speler niet meer. Deze cijfers zijn dus niet actueel.`}</p>${oorlog(s.w)}${s.c?cwl(s.c):''}</div></details></section>`:(s.w?oorlog(s.w):mis)+(s.c?cwl(s.c):'')}
+${TH[p.th]?`<button class="knop stil" data-go="${p.th}">${T`Bekijk de gids voor TH${p.th}`}</button>`:''}<p class="small">${T`Gegevens: <a href="https://clashk.ing">ClashKing</a>. Niet elke oorlog is bekend.${s.live?T(" Niveaus, league, overzicht en recente aanvallen: Supercell."):""}`}</p>`};
 
 let bh=get('bh',2);if(!BB[bh])bh=2;
 let bsub=get('bsub','aanvallen');
-const wereld=(w,l=[['dorp','Town Hall'],['bouwer','Builder Base']])=>`<div class="seg" role="group" aria-label="Kies een gids">${l.map(([k,n])=>btn('naar',k,n,k===w)).join('')}</div>`;
-const vinkjes=(p,l)=>l.map((x,i)=>{const k=p+i,[a,b,c]=x;return `<li><label><input type="checkbox" id="v${k.replace(':','-')}" data-k="${k}" ${done[k]?'checked':''}><span>${a}</span><p>${b}${c?`<b>${c}</b>`:''}</p></label></li>`}).join('');
+const wereld=(w,l=[['dorp','Town Hall'],['bouwer','Builder Base']])=>`<div class="seg" role="group" aria-label="${T`Kies een gids`}">${l.map(([k,n])=>btn('naar',k,n,k===w)).join('')}</div>`;
+const vinkjes=(p,l)=>l.map((x,i)=>{const k=p+i,[a,b,c]=x;return `<li><label><input type="checkbox" id="v${k.replace(':','-')}" data-k="${k}" ${done[k]?'checked':''}><span>${T(a)}</span><p>${T(b)}${c?`<b>${T(c)}</b>`:''}</p></label></li>`}).join('');
 const telV=(p,l)=>l.filter((_,i)=>done[p+i]).length;
-const stappen=l=>`<ol class="stap">${l.map((x,i)=>`<li><span class="num">${i+1}</span><p>${x}</p></li>`).join('')}</ol>`;
+const stappen=l=>`<ol class="stap">${l.map((x,i)=>`<li><span class="num">${i+1}</span><p>${T(x)}</p></li>`).join('')}</ol>`;
 const bbPic=n=>`<img class="pic" src="${plaatje(/^Battle/.test(n)?'h':'o',n)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
-const bbLeger=([n,t,m,k,how,s,g,v],open)=>`<details ${open?'open':''}><summary>${bbPic(k.reduce((a,b)=>b[0]>a[0]?b:a)[1])}<span><h3>${n}</h3><small>${t}, ${m.toLowerCase()}</small></span><i></i></summary><div class="body"><p>${how}</p><h4>Troepen</h4><ul class="units">${k.map(([a,b])=>`<li>${/^Battle/.test(b)?b:`<b>${a}</b> ${a>1?'kampen':'kamp'} ${b}`}</li>`).join('')}</ul><h4>Zo voer je het uit</h4>${stappen(s)}<h4>Goed tegen</h4><p>${g}</p><h4>Veelgemaakte fout</h4><p>${v}</p></div></details>`;
+const bbLeger=([n,t,m,k,how,s,g,v],open)=>`<details ${open?'open':''}><summary>${bbPic(k.reduce((a,b)=>b[0]>a[0]?b:a)[1])}<span><h3>${T(n)}</h3><small>${T(t)}, ${T(m).toLowerCase()}</small></span><i></i></summary><div class="body"><p>${T(how)}</p><h4>${T`Troepen`}</h4><ul class="units">${k.map(([a,b])=>`<li>${/^Battle/.test(b)?b:`<b>${a}</b> ${a>1?T('kampen'):T('kamp')} ${b}`}</li>`).join('')}</ul><h4>${T`Zo voer je het uit`}</h4>${stappen(s)}<h4>${T`Goed tegen`}</h4><p>${T(g)}</p><h4>${T`Veelgemaakte fout`}</h4><p>${T(v)}</p></div></details>`;
 const rushKeuze=w=>wereld(w,[['rushen','Town Hall'],['bhrush','Builder Base']]);
-const bhPicker=()=>`<div class="seg" id="pick" role="group" aria-label="Kies je Builder Hall">${Object.keys(BB).map(l=>btn('bh',l,l,+l===bh,'Builder Hall '+l)).join('')}</div>`;
-const tabel=(h,l,o='')=>`<section class="panel"><div class="th"><span>${h}</span></div>${l.map(([a,b,c,d])=>regel(a,b,c,d||' ')).join('')}${o?`<p class="note">${o}</p>`:''}</section>`;
-const lijst=(k,[a,b,c])=>`<li><label><input type="checkbox" id="v${k}" data-k="${k}" ${done[k]?'checked':''}><span>${a}</span><p>${b}${c?`<b>${c}</b>`:''}</p></label></li>`;
+const bhPicker=()=>`<div class="seg" id="pick" role="group" aria-label="${T`Kies je Builder Hall`}">${Object.keys(BB).map(l=>btn('bh',l,l,+l===bh,'Builder Hall '+l)).join('')}</div>`;
+const tabel=(h,l,o='')=>`<section class="panel"><div class="th"><span>${T(h)}</span></div>${l.map(([a,b,c,d])=>regel(T(a),T(b),T(c),T(d||' '))).join('')}${o?`<p class="note">${T(o)}</p>`:''}</section>`;
+const lijst=(k,[a,b,c])=>`<li><label><input type="checkbox" id="v${k}" data-k="${k}" ${done[k]?'checked':''}><span>${T(a)}</span><p>${T(b)}${c?`<b>${T(c)}</b>`:''}</p></label></li>`;
 // de drie Gear Ups (y1, y3, y5) vormen samen taak z0: houd die twee gelijk
 const GEAR=['y1','y3','y5'];
 const gelijk=k=>{if(k==='z0'){if(done.z0)GEAR.forEach(x=>done[x]=1);else GEAR.forEach(x=>delete done[x])}
 else if(GEAR.includes(k)){if(GEAR.every(x=>done[x]))done.z0=1;else delete done.z0}};
 const zesdeDeel=()=>{if(done.z0)gelijk('z0');const d=ZB[bh],l=(d.y||[]).filter(x=>x[0]!=='y9').concat((d.t||[]).map(i=>['z'+i,...ZES[i]]),(d.y||[]).filter(x=>x[0]==='y9'));
-return `<section class="panel strip" id="zesde"><div class="th"><span>Voor je zesde builder</span><span>${telV('z',ZES)} / 4 taken</span></div><p class="note">${d.z}</p>${l.length?`<ul class="check">${l.map(([k,...x])=>lijst(k,x)).join('')}</ul>`:''}</section>
-${rij(bh===2?'De vier taken':'Goed om te weten',d.r)}${(d.tab||[]).map(t=>tabel(...ZTAB[t])).join('')}`};
-const bhKlaar=()=>{const k=BBP[bh].k,n=telV('x'+bh+':',k);return n===k.length?(bh===10?'Alles klaar':'Je kunt door'):`${n} / ${k.length}`};
+return `<section class="panel strip" id="zesde"><div class="th"><span>${T`Voor je zesde builder`}</span><span>${T`${telV('z',ZES)} / 4 taken`}</span></div><p class="note">${T(d.z)}</p>${l.length?`<ul class="check">${l.map(([k,...x])=>lijst(k,x)).join('')}</ul>`:''}</section>
+${rij(bh===2?T('De vier taken'):T('Goed om te weten'),d.r)}${(d.tab||[]).map(t=>tabel(...ZTAB[t])).join('')}`};
+const bhKlaar=()=>{const k=BBP[bh].k,n=telV('x'+bh+':',k);return n===k.length?(bh===10?T('Alles klaar'):T('Je kunt door')):`${n} / ${k.length}`};
 const bbSubs={
-aanvallen:d=>`<section class="panel pad"><h2>Waar je op let</h2><p class="lead">${d.w}</p></section>
-<section class="panel strip"><div class="th"><span>Legers voor BH${bh}</span></div>${d.a.map((x,i)=>bbLeger(x,!i)).join('')}<p class="note">Elk kamp heeft één soort troepen. De verdeling is een startpunt: er zijn weinig betrouwbare cijfers over legers in de Builder Base. Wissel gerust een kamp.</p></section>`,
-upgrades:d=>`${jouw(BW)}<section class="panel strip"><div class="th"><span>Eerst upgraden</span></div><div class="bar"><i id="bfill" style="width:${telV('b'+bh+':',d.u)/d.u.length*100}%"></i></div><ul class="check">${vinkjes('b'+bh+':',d.u)}</ul><p class="note">Dit is de rustige volgorde. Wil je zo snel mogelijk omhoog? Kijk dan bij <a href="#bhrush">Rushen</a>. Kosten en tijden zijn zonder korting.</p></section>
+aanvallen:d=>`<section class="panel pad"><h2>${T`Waar je op let`}</h2><p class="lead">${T(d.w)}</p></section>
+<section class="panel strip"><div class="th"><span>${T`Legers voor BH${bh}`}</span></div>${d.a.map((x,i)=>bbLeger(x,!i)).join('')}<p class="note">${T`Elk kamp heeft één soort troepen. De verdeling is een startpunt: er zijn weinig betrouwbare cijfers over legers in de Builder Base. Wissel gerust een kamp.`}</p></section>`,
+upgrades:d=>`${jouw(BW)}<section class="panel strip"><div class="th"><span>${T`Eerst upgraden`}</span></div><div class="bar"><i id="bfill" style="width:${telV('b'+bh+':',d.u)/d.u.length*100}%"></i></div><ul class="check">${vinkjes('b'+bh+':',d.u)}</ul><p class="note">${T`Dit is de rustige volgorde. Wil je zo snel mogelijk omhoog? Kijk dan bij <a href="#bhrush">Rushen</a>. Kosten en tijden zijn zonder korting.`}</p></section>
 ${zesdeDeel()}
-${rij('Eerst in het Star Laboratory',labStandB(d.l))}
-${d.d?`<section class="panel"><div class="th"><span>Volgorde voor je verdediging</span></div><ol>${d.d.map((x,i)=>`<li><span class="num">${i+1}</span><p>${x}</p></li>`).join('')}</ol></section>`:''}
-${rij('Veelgemaakte fouten',d.f)}
-${d.g?`<section class="panel strip pad"><h2>Wanneer naar BH${bh+1}?</h2><p class="lead">${d.g}</p></section>`:''}`,
-nieuw:d=>`${rij('Nieuw op BH'+bh,d.n)}${rij('Zo werkt de Builder Base',[['Goud haal je met aanvallen','Elixir verdien je juist met verdedigen. Je vindt het in de Elixir Cart bij het strand, dus leeg die elke keer.'],['Aanvallen mag onbeperkt','De meeste buit komt uit de dagelijkse Star Bonus. Daarvoor heb je 7 tot 12 sterren nodig, afhankelijk van je league.'],['Je buit is veilig','Tegenstanders stelen niets. Je kunt dus rustig sparen voor een dure upgrade. Alleen trofeeën kun je verliezen.'],['Tweede stage vanaf BH6','Haal Stage 1 helemaal neer en je overlevende troepen gaan door naar Stage 2. Samen zijn er zes sterren te halen.']])}`};
+${rij(T('Eerst in het Star Laboratory'),labStandB(d.l))}
+${d.d?`<section class="panel"><div class="th"><span>${T`Volgorde voor je verdediging`}</span></div><ol>${d.d.map((x,i)=>`<li><span class="num">${i+1}</span><p>${T(x)}</p></li>`).join('')}</ol></section>`:''}
+${rij(T('Veelgemaakte fouten'),d.f)}
+${d.g?`<section class="panel strip pad"><h2>${T`Wanneer naar BH${bh+1}?`}</h2><p class="lead">${T(d.g)}</p></section>`:''}`,
+nieuw:d=>`${rij(T('Nieuw op BH')+bh,d.n)}${rij(T('Zo werkt de Builder Base'),[[T('Goud haal je met aanvallen'),T('Elixir verdien je juist met verdedigen. Je vindt het in de Elixir Cart bij het strand, dus leeg die elke keer.')],[T('Aanvallen mag onbeperkt'),T('De meeste buit komt uit de dagelijkse Star Bonus. Daarvoor heb je 7 tot 12 sterren nodig, afhankelijk van je league.')],[T('Je buit is veilig'),T('Tegenstanders stelen niets. Je kunt dus rustig sparen voor een dure upgrade. Alleen trofeeën kun je verliezen.')],[T('Tweede stage vanaf BH6'),T('Haal Stage 1 helemaal neer en je overlevende troepen gaan door naar Stage 2. Samen zijn er zes sterren te halen.')]])}`};
 if(!bbSubs[bsub])bsub='aanvallen';
 // afgelopen timers verwerken voordat een gidspagina de vinkjes toont
 const bijgewerkt=w=>{const d=dorp(w);if(!d)return;const v=JSON.stringify(d);bijwerken(d);if(JSON.stringify(d)!==v)sla(d)};
 const pages={
 spelers(){return spelers()},
 dorp(){const d=TH[th];return `${bases.length>1?balkBases():''}${wereld('dorp')}${picker()}
-<header class="panel"><div class="pad"><div class="title"><h1>Town Hall ${th}</h1><span class="chip">${d.r[0]}</span></div><p class="lead">${GIDS[th].z}</p>
-<div class="head"><p class="stat"><span>Upgrades klaar</span><b id="cnt">${count()} / ${d.u.length}</b></p>${art(th)}</div></div>
-<div class="tabs" role="group" aria-label="Onderdeel">${[['aanvallen','Aanvallen'],['upgrades','Upgrades'],['nieuw','Nieuw']].map(([k,n])=>btn('sub',k,n,k===sub)).join('')}</div></header>${subs[sub](d)}`},
+<header class="panel"><div class="pad"><div class="title"><h1>Town Hall ${th}</h1><span class="chip">${T(d.r[0])}</span></div><p class="lead">${T(GIDS[th].z)}</p>
+<div class="head"><p class="stat"><span>${T`Upgrades klaar`}</span><b id="cnt">${count()} / ${d.u.length}</b></p>${art(th)}</div></div>
+<div class="tabs" role="group" aria-label="${T`Onderdeel`}">${[['aanvallen',T('Aanvallen')],['upgrades','Upgrades'],['nieuw',T('Nieuw')]].map(([k,n])=>btn('sub',k,n,k===sub)).join('')}</div></header>${subs[sub](d)}`},
 
 bouwer(){const d=BB[bh];bijgewerkt(BW);const n=telV('b'+bh+':',d.u);return `${bases.length>1?balkBases():''}${wereld('bouwer')}
 ${bhPicker()}
-<header class="panel"><div class="pad"><div class="title"><h1>Builder Hall ${bh}</h1><span class="chip">${bh<6?'Snel door':bh<9?'Kort blijven':bh===9?'Zesde builder':'Eindstation'}</span></div><p class="lead">${d.z}</p>
-<div class="lv"><p class="stat"><span>Upgrades klaar</span><b id="bcnt">${n} / ${d.u.length}</b></p><p class="stat"><span>Taken zesde builder</span><b>${telV('z',ZES)} / 4</b></p></div></div>
-<div class="tabs" role="group" aria-label="Onderdeel">${[['aanvallen','Aanvallen'],['upgrades','Upgrades'],['nieuw','Nieuw']].map(([k,n])=>btn('bsub',k,n,k===bsub)).join('')}</div></header>${bbSubs[bsub](d)}`},
+<header class="panel"><div class="pad"><div class="title"><h1>Builder Hall ${bh}</h1><span class="chip">${bh<6?T('Snel door'):bh<9?T('Kort blijven'):bh===9?T('Zesde builder'):T('Eindstation')}</span></div><p class="lead">${T(d.z)}</p>
+<div class="lv"><p class="stat"><span>${T`Upgrades klaar`}</span><b id="bcnt">${n} / ${d.u.length}</b></p><p class="stat"><span>${T`Taken zesde builder`}</span><b>${telV('z',ZES)} / 4</b></p></div></div>
+<div class="tabs" role="group" aria-label="${T`Onderdeel`}">${[['aanvallen',T('Aanvallen')],['upgrades','Upgrades'],['nieuw',T('Nieuw')]].map(([k,n])=>btn('bsub',k,n,k===bsub)).join('')}</div></header>${bbSubs[bsub](d)}`},
 
 bhrush(){const p=BBP[bh],last=bh===10,h=BHK[bh+1],rest=Object.entries(BHK).filter(([l])=>+l>bh&&+l<10).map(x=>x[1]),som=i=>rest.reduce((a,x)=>a+x[i],0);
-const goud=m=>m<1?Math.round(m*1000)+'.000':String(+m.toFixed(2)).replace('.',',')+' mln',dag=d=>d<1?'1 uur':Math.floor(d)===1?'1 dag':Math.floor(d)+' dagen';
-const lv=last?[]:[['BH'+(bh+1)+', goud',goud(h[0])],['BH'+(bh+1)+', bouwtijd',dag(h[1])],...(bh<8?[['Tot en met BH9, goud',goud(som(0))],['Tot en met BH9, tijd',dag(som(1))]]:[])];
-return `${bases.length>1?balkBases():''}${rushKeuze('bhrush')}${bhPicker()}<header class="panel strip pad"><div class="title"><h1>${last?'Bijwerken op BH10':`Rushen op BH${bh}`}</h1><span class="chip">${bh<6?'Snel door':bh<9?'Kort blijven':bh===9?'Zesde builder':'Eindstation'}</span></div><p class="lead">${p.d}</p>
-${lv.length?`<div class="lv">${lv.map(([n,v])=>`<p class="stat"><span>${n}</span><b>${v}</b></p>`).join('')}</div><p class="small">Alleen de Builder Hall zelf, zonder korting. Nieuwe gebouwen komen daar nog bij.</p>`:''}</header>
-<section class="panel"><div class="th"><span>Stap voor stap</span></div><ol>${p.s.map(([a,b],i)=>`<li><span class="num">${i+1}</span><div><h3>${a}</h3><p>${b}</p></div></li>`).join('')}</ol></section>
-<section class="panel">${[['Neerzetten',p.n],['Builders',p.b],['Buit halen',p.l],['Overslaan',p.x]].map(([a,b])=>`<div class="row wide"><b>${a}</b><p>${b}</p></div>`).join('')}</section>
-<section class="panel strip"><div class="th"><span>${last?'Klaar op BH10?':`Klaar voor BH${bh+1}?`}</span><span id="xcnt">${bhKlaar()}</span></div><ul class="check">${p.k.map((x,i)=>{const v=x[0]==='!'&&!last,k='x'+bh+':'+i;return `<li><label><input type="checkbox" id="x${bh}-${i}" data-k="${k}" ${done[k]?'checked':''}><span>${x.replace(/^!/,'')}</span>${v?'<em>Verplicht</em>':''}</label></li>`}).join('')}</ul>
-<p class="note">${last?'Hoger dan BH10 kan nu niet.':'Verplicht: zonder dit laat het spel je niet door. De rest is advies. Controleer de eisen in het spel zelf, want updates kunnen ze veranderen.'}</p></section>
+const goud=m=>m<1?nl(m*1e6,0):nl(m,2)+T(' mln'),dag=d=>d<1?T('1 uur'):Math.floor(d)===1?T('1 dag'):Math.floor(d)+T(' dagen');
+const lv=last?[]:[['BH'+(bh+1)+T(', goud'),goud(h[0])],['BH'+(bh+1)+T(', bouwtijd'),dag(h[1])],...(bh<8?[[T('Tot en met BH9, goud'),goud(som(0))],[T('Tot en met BH9, tijd'),dag(som(1))]]:[])];
+return `${bases.length>1?balkBases():''}${rushKeuze('bhrush')}${bhPicker()}<header class="panel strip pad"><div class="title"><h1>${last?T('Bijwerken op BH10'):`${T`Rushen op BH${bh}`}`}</h1><span class="chip">${bh<6?T('Snel door'):bh<9?T('Kort blijven'):bh===9?T('Zesde builder'):T('Eindstation')}</span></div><p class="lead">${T(p.d)}</p>
+${lv.length?`<div class="lv">${lv.map(([n,v])=>`<p class="stat"><span>${n}</span><b>${v}</b></p>`).join('')}</div><p class="small">${T`Alleen de Builder Hall zelf, zonder korting. Nieuwe gebouwen komen daar nog bij.`}</p>`:''}</header>
+<section class="panel"><div class="th"><span>${T`Stap voor stap`}</span></div><ol>${p.s.map(([a,b],i)=>`<li><span class="num">${i+1}</span><div><h3>${T(a)}</h3><p>${T(b)}</p></div></li>`).join('')}</ol></section>
+<section class="panel">${[[T('Neerzetten'),p.n],['Builders',p.b],[T('Buit halen'),p.l],[T('Overslaan'),p.x]].map(([a,b])=>`<div class="row wide"><b>${a}</b><p>${T(b)}</p></div>`).join('')}</section>
+<section class="panel strip"><div class="th"><span>${last?T('Klaar op BH10?'):`${T`Klaar voor BH${bh+1}?`}`}</span><span id="xcnt">${bhKlaar()}</span></div><ul class="check">${p.k.map((x,i)=>{const v=x[0]==='!'&&!last,k='x'+bh+':'+i;return `<li><label><input type="checkbox" id="x${bh}-${i}" data-k="${k}" ${done[k]?'checked':''}><span>${T(x).replace(/^!/,'')}</span>${v?`<em>${T`Verplicht`}</em>`:''}</label></li>`}).join('')}</ul>
+<p class="note">${last?T('Hoger dan BH10 kan nu niet.'):T('Verplicht: zonder dit laat het spel je niet door. De rest is advies. Controleer de eisen in het spel zelf, want updates kunnen ze veranderen.')}</p></section>
 ${zesdeDeel()}
-<h2 class="sep">Rushen in de Builder Base</h2>
-<section class="panel"><div class="th"><span>De route in het kort</span></div>${[['BH2–5','Alles neerzetten en meteen door. Op BH6 wacht je tweede builder.'],['BH6–7','Eén builder op de Battle Machine, één op de rest. Niet blijven hangen.'],['BH8','Copter kopen, derde Gear Up starten en beide helden laten lopen.'],['BH9','Stop met rushen. Rond de vier taken af voor je zesde builder.'],['BH10','Pas daarna. Werk eerst je aanval bij, dan je verdediging.']].map(p=>`<div class="row"><b>${p[0]}</b><p>${p[1]}</p></div>`).join('')}</section>
-${rij('Waarom rushen hier slim is',[['Je buit is veilig','Tegenstanders stelen niets. Een zwakke verdediging kost je alleen trofeeën.'],['De beloning staat op BH9','Een zesde builder in je gewone dorp levert meer op dan een sterke Builder Base.']])}
-${rij('Het nadeel',[['Zwaardere tegenstanders','Je troepen lopen achter op je Builder Hall. Win je bijna niets meer, laat dan eerst je hoofdtroep een paar niveaus groeien.'],['De helden houd je niet bij','Ook als je snel op BH9 bent, duren 45 heldenniveaus ongeveer 63 dagen met twee builders. Begin daarom op BH5 al.']])}
-${rij('Sneller zonder te betalen',[['Clock Tower','Zet hem aan zodra hij klaar is en er builders én onderzoek lopen.'],['Star Bonus elke dag','Dit is de grootste vaste bron van goud en elixir.'],['Elixir Cart legen','Helden en onderzoek kosten allebei elixir. Dat verdien je met verdedigen, en je krijgt alleen verdedigingen als je zelf aanvalt.'],['B.O.T.O','Heb je alle Builder’s Huts in je gewone dorp, dan helpt B.O.T.O mee in de Builder Base. Hij telt niet als zesde builder.']])}
-<p class="note">De vier taken voor de zesde builder komen van Supercell. Kosten en tijden komen uit de spelgegevens van november 2026, die van de Gear Ups uit oudere gidsen. De volgorde is ons advies.</p>`},
+<h2 class="sep">${T`Rushen in de Builder Base`}</h2>
+<section class="panel"><div class="th"><span>${T`De route in het kort`}</span></div>${[['BH2–5',T('Alles neerzetten en meteen door. Op BH6 wacht je tweede builder.')],['BH6–7',T('Eén builder op de Battle Machine, één op de rest. Niet blijven hangen.')],['BH8',T('Copter kopen, derde Gear Up starten en beide helden laten lopen.')],['BH9',T('Stop met rushen. Rond de vier taken af voor je zesde builder.')],['BH10',T('Pas daarna. Werk eerst je aanval bij, dan je verdediging.')]].map(p=>`<div class="row"><b>${p[0]}</b><p>${p[1]}</p></div>`).join('')}</section>
+${rij(T('Waarom rushen hier slim is'),[[T('Je buit is veilig'),T('Tegenstanders stelen niets. Een zwakke verdediging kost je alleen trofeeën.')],[T('De beloning staat op BH9'),T('Een zesde builder in je gewone dorp levert meer op dan een sterke Builder Base.')]])}
+${rij(T('Het nadeel'),[[T('Zwaardere tegenstanders'),T('Je troepen lopen achter op je Builder Hall. Win je bijna niets meer, laat dan eerst je hoofdtroep een paar niveaus groeien.')],[T('De helden houd je niet bij'),T('Ook als je snel op BH9 bent, duren 45 heldenniveaus ongeveer 63 dagen met twee builders. Begin daarom op BH5 al.')]])}
+${rij(T('Sneller zonder te betalen'),[['Clock Tower',T('Zet hem aan zodra hij klaar is en er builders én onderzoek lopen.')],[T('Star Bonus elke dag'),T('Dit is de grootste vaste bron van goud en elixir.')],[T('Elixir Cart legen'),T('Helden en onderzoek kosten allebei elixir. Dat verdien je met verdedigen, en je krijgt alleen verdedigingen als je zelf aanvalt.')],['B.O.T.O',T('Heb je alle Builder’s Huts in je gewone dorp, dan helpt B.O.T.O mee in de Builder Base. Hij telt niet als zesde builder.')]])}
+<p class="note">${T`De vier taken voor de zesde builder komen van Supercell. Kosten en tijden komen uit de spelgegevens van november 2026, die van de Gear Ups uit oudere gidsen. De volgorde is ons advies.`}</p>`},
 
-legers(){return `<header class="panel pad"><h1>Alle legers</h1><p class="lead">Zoek op troep, spreuk of naam. Tik op een leger voor de uitleg.</p></header>
-<div class="panel" style="padding:10px"><div class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" placeholder="Leger zoeken..." aria-label="Zoek een leger" autocomplete="off"></div>
-<div class="seg" role="group" aria-label="Type leger">${['Alles',L,G,M].map(t=>btn('type',t,t,t===type)).join('')}</div></div><div id="res"></div>`},
+legers(){return `<header class="panel pad"><h1>${T`Alle legers`}</h1><p class="lead">${T`Zoek op troep, spreuk of naam. Tik op een leger voor de uitleg.`}</p></header>
+<div class="panel" style="padding:10px"><div class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" placeholder="${T`Leger zoeken...`}" aria-label="${T`Zoek een leger`}" autocomplete="off"></div>
+<div class="seg" role="group" aria-label="${T`Type leger`}">${['Alles',L,G,M].map(t=>btn('type',t,T(t),t===type)).join('')}</div></div><div id="res"></div>`},
 
 rushen(){const p=PLAN[th],m=MAX[th]||[],last=th===19;
-const lv=[['Kampplaatsen',m[0]],['Hero Hall',m[1]],['Blacksmith',m[2]],['Pet House',m[3]],['Archer Queen',m[4]]].filter(x=>x[1]);
-return `${bases.length>1?balkBases():''}${rushKeuze('rushen')}${picker()}<header class="panel strip pad"><div class="title"><h1>${last?'Bijwerken op TH19':`Rushen op TH${th}`}</h1><span class="chip">${TH[th].r[0]}</span></div><p class="lead">${p.d}</p>
-${lv.length?`<div class="lv">${lv.map(([n,v])=>`<p class="stat"><span>${n}</span><b>${v}</b></p>`).join('')}</div><p class="small">Het hoogste niveau dat je op TH${th} kunt halen.</p>`:''}</header>
-<section class="panel"><div class="th"><span>Stap voor stap</span></div><ol>${p.s.map(([a,b],i)=>`<li><span class="num">${i+1}</span><div><h3>${a}</h3><p>${b}</p></div></li>`).join('')}</ol></section>
-<section class="panel">${[['Builders',p.b],['Buit halen',p.l],['Overslaan',p.x]].map(([a,b])=>`<div class="row wide"><b>${a}</b><p>${b}</p></div>`).join('')}</section>
-<section class="panel strip"><div class="th"><span>${last?'Klaar op TH19?':`Klaar voor TH${th+1}?`}</span><span id="rcnt">${ready()}</span></div><ul class="check">${p.k.map((x,i)=>{const v=x[0]==='!',k='r'+th+':'+i;return `<li><label><input type="checkbox" id="r${th}-${i}" data-k="${k}" ${done[k]?'checked':''}><span>${v?x.slice(1):x}</span>${v?'<em>Verplicht</em>':''}</label></li>`}).join('')}</ul>
-<p class="note">${last?'Hoger dan TH19 kan nu niet.':'Verplicht: zonder dit laat het spel je niet door. De rest is advies. Controleer de eisen in het spel zelf, want updates kunnen ze veranderen.'}</p></section>
-<h2 class="sep">Rushen in het algemeen</h2>
-<section class="panel"><div class="th"><span>De route in het kort</span></div>${[['TH2–10','Zo snel mogelijk naar TH11. Begin op TH8 aan de Archer Queen.'],['TH11–12','Even bijtrekken. Je krijgt de Grand Warden, Super Troops en Siege Machines.'],['TH13–15','Niet blijven hangen. Royal Champion, Pet House en Dragon Duke vrijspelen en door.'],['TH16–17','Let op verplichte upgrades: de samengevoegde torens en de Eagle Artillery.'],['TH18','Aanval bijwerken en door naar het hoogste niveau.'],['TH19','Stop met rushen. Eerst je aanval op max, dan de verdediging.']].map(p=>`<div class="row"><b>${p[0]}</b><p>${p[1]}</p></div>`).join('')}</section>
-<div class="two">${[['Dit sla je voorlopig over',['Muren, behalve met buit die je over hebt','Mortars, Cannons en andere verdediging die niet verplicht is','De laatste niveaus van mijnen en collectors','Magic items: spaar ze voor TH19, behalve waar het plan iets anders zegt']],
-['Wanneer je beter wacht',['Je haalt op je eigen niveau zelden twee sterren','Je lab of helden lopen meer dan een Town Hall achter','Je clan rekent op je in oorlog of CWL','Je bent nieuw: rustig alles afmaken is dan de veiligere keuze']],
-['De nadelen',['Een gerushte basis verliest vaker','Sommige clans weigeren gerushte spelers']]].map(([h,l])=>`<section class="panel"><div class="th"><span>${h}</span></div><ul class="list">${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div>`},
+const lv=[[T('Kampplaatsen'),m[0]],['Hero Hall',m[1]],['Blacksmith',m[2]],['Pet House',m[3]],['Archer Queen',m[4]]].filter(x=>x[1]);
+return `${bases.length>1?balkBases():''}${rushKeuze('rushen')}${picker()}<header class="panel strip pad"><div class="title"><h1>${last?T('Bijwerken op TH19'):`${T`Rushen op TH${th}`}`}</h1><span class="chip">${T(TH[th].r[0])}</span></div><p class="lead">${T(p.d)}</p>
+${lv.length?`<div class="lv">${lv.map(([n,v])=>`<p class="stat"><span>${n}</span><b>${v}</b></p>`).join('')}</div><p class="small">${T`Het hoogste niveau dat je op TH${th} kunt halen.`}</p>`:''}</header>
+<section class="panel"><div class="th"><span>${T`Stap voor stap`}</span></div><ol>${p.s.map(([a,b],i)=>`<li><span class="num">${i+1}</span><div><h3>${T(a)}</h3><p>${T(b)}</p></div></li>`).join('')}</ol></section>
+<section class="panel">${[['Builders',p.b],[T('Buit halen'),p.l],[T('Overslaan'),p.x]].map(([a,b])=>`<div class="row wide"><b>${a}</b><p>${T(b)}</p></div>`).join('')}</section>
+<section class="panel strip"><div class="th"><span>${last?T('Klaar op TH19?'):`${T`Klaar voor TH${th+1}?`}`}</span><span id="rcnt">${ready()}</span></div><ul class="check">${p.k.map((x,i)=>{const v=x[0]==='!',k='r'+th+':'+i;return `<li><label><input type="checkbox" id="r${th}-${i}" data-k="${k}" ${done[k]?'checked':''}><span>${v?T(x).slice(1):T(x)}</span>${v?`<em>${T`Verplicht`}</em>`:''}</label></li>`}).join('')}</ul>
+<p class="note">${last?T('Hoger dan TH19 kan nu niet.'):T('Verplicht: zonder dit laat het spel je niet door. De rest is advies. Controleer de eisen in het spel zelf, want updates kunnen ze veranderen.')}</p></section>
+<h2 class="sep">${T`Rushen in het algemeen`}</h2>
+<section class="panel"><div class="th"><span>${T`De route in het kort`}</span></div>${[['TH2–10',T('Zo snel mogelijk naar TH11. Begin op TH8 aan de Archer Queen.')],['TH11–12',T('Even bijtrekken. Je krijgt de Grand Warden, Super Troops en Siege Machines.')],['TH13–15',T('Niet blijven hangen. Royal Champion, Pet House en Dragon Duke vrijspelen en door.')],['TH16–17',T('Let op verplichte upgrades: de samengevoegde torens en de Eagle Artillery.')],['TH18',T('Aanval bijwerken en door naar het hoogste niveau.')],['TH19',T('Stop met rushen. Eerst je aanval op max, dan de verdediging.')]].map(p=>`<div class="row"><b>${p[0]}</b><p>${p[1]}</p></div>`).join('')}</section>
+<div class="two">${[[T('Dit sla je voorlopig over'),[T('Muren, behalve met buit die je over hebt'),T('Mortars, Cannons en andere verdediging die niet verplicht is'),T('De laatste niveaus van mijnen en collectors'),T('Magic items: spaar ze voor TH19, behalve waar het plan iets anders zegt')]],
+[T('Wanneer je beter wacht'),[T('Je haalt op je eigen niveau zelden twee sterren'),T('Je lab of helden lopen meer dan een Town Hall achter'),T('Je clan rekent op je in oorlog of CWL'),T('Je bent nieuw: rustig alles afmaken is dan de veiligere keuze')]],
+[T('De nadelen'),[T('Een gerushte basis verliest vaker'),T('Sommige clans weigeren gerushte spelers')]]].map(([h,l])=>`<section class="panel"><div class="th"><span>${h}</span></div><ul class="list">${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div>`},
 
 voortgang(){return voortgang()},
 bhvoortgang(){return voortgang(BW)},
 
-tips(){return intro('Handige info','Wat je op elk niveau verder helpt.')+`
-<section class="panel strip"><div class="th"><span>Held</span><span>Jouw TH: ${th}</span></div>${HEROES.map(([n,l])=>`<div class="row"><b class="${th>=l?'':'off'}">TH${l}</b><p>${n}${th>=l?'':` (nog ${l-th} te gaan)`}</p></div>`).join('')}</section>
-<div class="two">${TIPS.map(([h,q])=>`<section class="panel"><div class="th"><span>${h}</span></div>${q.map(([a,b],i)=>`<details ${i?'':'open'}><summary class="txt">${a}</summary><div class="body"><p>${b}</p></div></details>`).join('')}</section>`).join('')}</div>`}
+tips(){return intro(T('Handige info'),T('Wat je op elk niveau verder helpt.'))+`
+<section class="panel strip"><div class="th"><span>${T`Held`}</span><span>${T`Jouw TH: ${th}`}</span></div>${HEROES.map(([n,l])=>`<div class="row"><b class="${th>=l?'':'off'}">TH${l}</b><p>${n}${th>=l?'':` ${T`(nog ${l-th} te gaan)`}`}</p></div>`).join('')}</section>
+<div class="two">${TIPS.map(([h,q])=>`<section class="panel"><div class="th"><span>${T(h)}</span></div>${q.map(([a,b],i)=>`<details ${i?'':'open'}><summary class="txt">${T(a)}</summary><div class="body"><p>${T(b)}</p></div></details>`).join('')}</section>`).join('')}</div>`}
 };
 
 const results=()=>{const s=query.trim().toLowerCase();
-const out=levels.slice().reverse().map(l=>[l,TH[l].a.filter(a=>(type==='Alles'||a[1]===type)&&a.slice(0,4).join(' ').toLowerCase().includes(s))]).filter(x=>x[1].length);
-document.getElementById('res').innerHTML=out.length?out.map(([l,a])=>`<section class="panel"><div class="th"><button data-go="${l}">Town Hall ${l}</button><span>${l===19?'Drie sterren':''}</span></div>${a.map(x=>army(x)).join('')}${l===19&&a.some(x=>x[4])?winNote:''}</section>`).join(''):'<p class="panel pad">Geen leger gevonden. Probeer de Engelse naam uit het spel, zoals Hog Rider.</p>'};
+const out=levels.slice().reverse().map(l=>[l,TH[l].a.filter(a=>(type==='Alles'||a[1]===type)&&a.slice(0,4).map(x=>T(x)).join(' ').toLowerCase().includes(s))]).filter(x=>x[1].length);
+document.getElementById('res').innerHTML=out.length?out.map(([l,a])=>`<section class="panel"><div class="th"><button data-go="${l}">Town Hall ${l}</button><span>${l===19?T('Drie sterren'):''}</span></div>${a.map(x=>army(x)).join('')}${l===19&&a.some(x=>x[4])?winNote:''}</section>`).join(''):`<p class="panel pad">${T`Geen leger gevonden. Probeer de Engelse naam uit het spel, zoals Hog Rider.`}</p>`};
 
 const show=keep=>{if(location.hash==='#zesde')history.replaceState(null,'','#bouwer'); // oude link
 const m=location.hash.match(/^#th-(\d+)$/);
@@ -1263,9 +1277,9 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 if(d.basis!==undefined){wissel(bases[+d.basis].id);show(true)}
 else if(d.erbij){erbijBasis=true;if(opTracker())show();else location.hash='voortgang'}
 else if(d.zonder){voegToe({id:'b'+Date.now(),tag:'',naam:''});show()}
-else if(d.bij){b.disabled=true;b.textContent='Bezig...';haalBij(true)}
-else if(d.mijn){b.disabled=true;koppel(d.mijn,true).then(()=>{location.hash='voortgang'},e=>{b.disabled=false;alert(typeof e==='string'?e:'Dit lukt nu niet.')})}
-else if(d.weg){if(!confirm(`${noem(deze())} en de voortgang ervan worden van dit toestel gewist. Dit kan niet ongedaan worden gemaakt. Doorgaan?`))return;
+else if(d.bij){b.disabled=true;b.textContent=T('Bezig...');haalBij(true)}
+else if(d.mijn){b.disabled=true;koppel(d.mijn,true).then(()=>{location.hash='voortgang'},e=>{b.disabled=false;alert(typeof e==='string'?e:T('Dit lukt nu niet.'))})}
+else if(d.weg){if(!confirm(`${T`${noem(deze())} en de voortgang ervan worden van dit toestel gewist. Dit kan niet ongedaan worden gemaakt. Doorgaan?`}`))return;
 for(const k of PER)localStorage.removeItem(plek(k));bases=bases.filter(x=>x.id!==basis);set('bases',bases);wissel(bases[0].id);show()}
 else if(d.th){th=+d.th;set('th',th);if(location.hash!=='#rushen')history.replaceState(null,'','#th-'+th);show(true);refocus('th',th)}
 else if(d.naar)location.hash=d.naar
@@ -1285,14 +1299,14 @@ else if(d.klaar)lopend(+d.klaar,'klaar')
 else if(d.tijd)lopend(+d.tijd,'tijd')
 else if(d.stop)lopend(+d.stop,'stop')
 else if(d.wijzig){wijzig=d.wijzig;show(true);app.querySelector('.wz [name=l]')?.select()}
-else if(d.hal){const w=hier(),v=dorp(w),s=reken(v);if(s.bezig>=s.hut&&!confirm('Al je builders zijn al bezig. Toch starten?'))return;v.thr[1]=Date.now()+w.hal[s.t][1]*korting('l',w)*36e5;sla(v);show(true)}
+else if(d.hal){const w=hier(),v=dorp(w),s=reken(v);if(s.bezig>=s.hut&&!confirm(T('Al je builders zijn al bezig. Toch starten?')))return;v.thr[1]=Date.now()+w.hal[s.t][1]*korting('l',w)*36e5;sla(v);show(true)}
 else if(d.zelf){const v=dorp(BW);v.mist=[];sla(v);show(true)}
 else if(d.begin){const t=+document.getElementById('kies').value;const w=hier();kiesHal(t,w);deze()[w.b?'bh':'th']??=t;deze()[w.b?'volB':'vol']=false;set('bases',bases);sla(begin(t,w));show();haalBij(true)}
 else if(d.plak){const v=document.getElementById('plak');if(v.value.trim())bewaar(v.value);
-else(navigator.clipboard?.readText?navigator.clipboard.readText():Promise.reject()).then(bewaar,()=>{document.getElementById('fout').textContent='Plakken met de knop mag hier niet. Houd het vak ingedrukt en kies Plakken.';v.focus()})}
-else if(d.wis&&confirm('Je dorp en geschiedenis worden van dit toestel gewist. Doorgaan?')){for(const k of['dorp','dorpNieuw','dorpLog'])localStorage.removeItem(plek(hier().sl+k));show()}});
-app.addEventListener('submit',e=>{const f=e.target;if(f.matches('.idvorm')){e.preventDefault();const k=f.querySelector('button'),t=k.textContent;k.disabled=true;k.textContent='Zoeken...';
-koppel(f.elements.id.value,!!f.dataset.nieuw).then(()=>{document.activeElement?.blur();show()},x=>{k.disabled=false;k.textContent=t;f.querySelector('.fout').textContent=typeof x==='string'?x:'Er ging iets mis. Probeer het nog eens.'});return}
+else(navigator.clipboard?.readText?navigator.clipboard.readText():Promise.reject()).then(bewaar,()=>{document.getElementById('fout').textContent=T('Plakken met de knop mag hier niet. Houd het vak ingedrukt en kies Plakken.');v.focus()})}
+else if(d.wis&&confirm(T('Je dorp en geschiedenis worden van dit toestel gewist. Doorgaan?'))){for(const k of['dorp','dorpNieuw','dorpLog'])localStorage.removeItem(plek(hier().sl+k));show()}});
+app.addEventListener('submit',e=>{const f=e.target;if(f.matches('.idvorm')){e.preventDefault();const k=f.querySelector('button'),t=k.textContent;k.disabled=true;k.textContent=T('Zoeken...');
+koppel(f.elements.id.value,!!f.dataset.nieuw).then(()=>{document.activeElement?.blur();show()},x=>{k.disabled=false;k.textContent=t;f.querySelector('.fout').textContent=typeof x==='string'?x:T('Er ging iets mis. Probeer het nog eens.')});return}
 if(!f.matches('.wz'))return;e.preventDefault();const v=f.elements,n=+f.dataset.n;zet(f.dataset.id,+f.dataset.l,Math.max(1,Math.min(n,+(v.n?.value||1))),Math.floor(+v.l.value))});
 app.addEventListener('change',e=>{const d=e.target.dataset;if(d.kort){set(d.kort,+e.target.value);show(true)}else if(d.bob){const v=dorp(hier());v.bob=e.target.checked?1:0;sla(v);show(true)}});
 app.addEventListener('paste',e=>{if(e.target.id==='plak')setTimeout(()=>bewaar(e.target.value))});
@@ -1310,7 +1324,7 @@ document.getElementById('cnt').textContent=`${c} / ${n}`;document.getElementById
 app.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;set('q',query);results()}});
 // zoekbalk bovenin: bewaarde spelers verschijnen zodra je erin tikt
 const balk=document.getElementById('zoek'),spq=document.getElementById('spq'),vast=document.getElementById('spvast');
-const toonVast=()=>{const l=spq.value?[]:volg();vast.hidden=!l.length;vast.innerHTML=l.length?`<div class="th"><span>Bewaarde spelers</span></div>${l.map(spRij).join('')}`:''};
+const toonVast=()=>{const l=spq.value?[]:volg();vast.hidden=!l.length;vast.innerHTML=l.length?`<div class="th"><span>${T`Bewaarde spelers`}</span></div>${l.map(spRij).join('')}`:''};
 balk.addEventListener('submit',e=>{e.preventDefault();vast.hidden=true;document.activeElement?.blur();zoek(spq.value)});
 spq.addEventListener('focus',toonVast);spq.addEventListener('input',()=>{if(/^\s*#/.test(spq.value))spq.value=spq.value.replace(/^[\s#]+/,'');toonVast()});
 balk.addEventListener('keydown',e=>{if(e.key==='Escape')vast.hidden=true});
@@ -1318,6 +1332,12 @@ vast.addEventListener('click',e=>{if(e.target.closest('a'))vast.hidden=true});
 document.addEventListener('pointerdown',e=>{if(!balk.contains(e.target))vast.hidden=true});
 document.addEventListener('focusin',e=>{if(!balk.contains(e.target))vast.hidden=true});
 addEventListener('hashchange',()=>{if(!opTracker())erbijBasis=false;meer=10;wijzig=melding='';show()});
+// vaste tekst in kop, voet en menu, en de taalknop
+const taal=document.getElementById('taal');
+if(EN){taal.textContent='NL';taal.lang='nl';taal.ariaLabel='Kies Nederlands';
+for(const v of document.querySelectorAll('footer,nav')){const w=document.createTreeWalker(v,4);while(w.nextNode()){const n=w.currentNode,t=n.data.trim();if(t)n.data=n.data.replace(t,()=>T(t))}}
+for(const e of document.querySelectorAll('nav,#spq,#zoek button'))for(const a of['aria-label','placeholder'])if(e.hasAttribute(a))e.setAttribute(a,T(e.getAttribute(a)))}
+taal.addEventListener('click',()=>{try{localStorage.setItem('cocgids:taal',EN?'nl':'en')}catch{}location.reload()});
 show();haalBij();
 if('serviceWorker' in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
