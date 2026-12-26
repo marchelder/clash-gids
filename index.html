@@ -125,6 +125,8 @@ nav a[aria-current]{color:#fff;border-color:var(--acc)}nav a[aria-current] svg{c
 .groot{font-size:44px;font-weight:800;color:var(--gold);letter-spacing:-1.5px;line-height:1.1;margin-top:12px}
 .tweeling{display:grid;grid-template-columns:1fr 1fr;gap:10px}.aan{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:6px;font-weight:600}.aan input{width:22px;height:22px;accent-color:var(--acc)}
 
+.inli{margin:12px -16px -13px}.uit li>.small{color:var(--dim);margin-top:8px}
+
 /* bases */
 .bases{flex-wrap:wrap}.bases button{flex:0 0 auto;padding:0 14px;max-width:220px;overflow:hidden;text-overflow:ellipsis}.bases small{font-weight:600;opacity:.75}
 .hek{display:block;position:relative}.hek::before{content:"#";position:absolute;left:13px;top:4px;line-height:46px;font-weight:700;color:var(--acc)}.hek .veld{padding-left:29px;text-transform:uppercase}.hek .veld::placeholder{text-transform:none}
@@ -417,7 +419,7 @@ const HELD=[
 ['Royal Champion','Springt over muren en ruimt verdediging aan de achterkant op.',[[13,'Seeking Shield met Royal Gem. Electro Boots zijn beter als je ze hebt.'],[15,'Haste Vial met Seeking Shield of Electro Boots.']],[[14,'L.A.S.S.I'],[15,'Diggy']]],
 ['Dragon Duke','Stuur hem alleen op pad, ver van je andere luchttroepen.',[[15,'Fire Heart met Flame Blower.'],[16,'Fire Heart met Stun Blaster.']],[[15,'Phoenix']]]
 ];
-const vanaf=l=>(l.filter(x=>x[0]<=th).pop()||[])[1];
+const vanaf=(l,t=th)=>(l.filter(x=>x[0]<=t).pop()||[])[1];
 // Hoogste niveaus per Town Hall: h helden, b legergebouwen, d verdediging [aantal, niveau], w muren
 const MX={6:{h:[1,0,0,0,0,0],b:[4,6,3,1,0,0,8,0,2,0,0,0],d:[0,0,0,0,0,0,[2,4],[2,3],0,0,[3,7],[3,7],[2,4],0,0,0,0,0,0,0,0],w:[125,6]},7:{h:[10,0,0,0,0,0],b:[5,6,3,1,0,0,9,2,3,0,0,0],d:[0,0,0,0,0,0,[3,5],[2,4],0,[2,3],[4,8],[5,8],[3,5],0,0,0,0,0,0,0,0],w:[175,7]},8:{h:[20,10,0,0,0,0],b:[6,6,4,2,1,0,10,4,3,2,0,1],d:[0,0,0,0,0,0,[3,6],[3,6],[1,2],[3,6],[5,10],[5,10],[4,6],0,0,0,0,0,0,0,0],w:[225,8]},9:{h:[30,30,10,0,0,0],b:[7,7,5,3,2,0,11,6,4,4,0,2],d:[0,0,0,[2,3],0,0,[4,7],[4,7],[1,3],[4,7],[6,11],[5,11],[4,7],0,0,0,0,0,0,0,0],w:[250,10]},10:{h:[40,40,20,0,0,0],b:[8,8,6,4,3,0,12,7,5,5,0,3],d:[0,0,[2,3],[3,4],0,0,[4,8],[4,9],[2,4],[4,8],[7,13],[6,13],[4,8],0,0,0,0,0,0,0,0],w:[275,11]},11:{h:[50,50,30,20,0,0],b:[9,9,7,5,4,0,13,8,6,5,0,4],d:[[1,2],0,[2,5],[4,5],0,0,[4,9],[5,10],[2,6],[4,9],[8,15],[7,15],[4,10],0,0,0,0,0,0,0,0],w:[300,12]},12:{h:[65,65,40,40,0,0],b:[10,10,8,6,5,0,14,9,6,6,3,5],d:[[1,3],0,[3,6],[4,6],0,0,[4,10],[5,11],[2,7],[5,10],[8,17],[7,17],[4,12],0,0,0,0,0,0,0,0],w:[300,13]},13:{h:[75,75,50,50,25,0],b:[11,11,9,7,6,0,15,10,7,6,5,6],d:[[1,4],[2,2],[3,7],[4,8],0,0,[4,11],[5,13],[2,8],[5,12],[8,19],[7,19],[4,13],0,0,0,0,0,0,0,0],w:[300,14]},14:{h:[85,85,60,60,30,0],b:[12,11,10,8,7,4,16,11,7,7,6,7],d:[[1,5],[2,3],[3,8],[4,9],0,0,[4,12],[5,14],[2,9],[5,13],[8,20],[7,20],[4,14],0,0,0,0,0,0,0,0],w:[325,15]},15:{h:[90,90,70,65,40,10],b:[13,12,11,9,8,8,17,12,8,8,7,8],d:[[1,6],[2,4],[3,9],[4,10],[1,2],[2,3],[4,13],[5,15],[2,10],[5,14],[8,21],[7,21],[4,15],0,0,0,0,0,0,0,0],w:[325,16]},16:{h:[95,95,80,70,45,15],b:[14,12,12,10,9,10,18,13,9,8,8,9],d:[[1,7],[2,5],[3,10],[4,11],[1,3],[2,3],[4,14],[5,16],[2,11],[5,15],[8,21],[7,21],[4,16],[2,2],[2,2],0,0,0,0,0,0],w:[325,17]},17:{h:[100,100,90,75,50,20],b:[15,13,13,11,10,11,19,13,10,8,9,10],d:[0,[2,6],[3,11],[4,12],[1,4],[2,4],[4,15],[5,17],[2,12],[5,16],[9,21],[7,21],[4,17],[3,3],[3,3],[1,2],[2,2],0,0,0,0],w:[325,18]},18:{h:[110,110,95,85,55,25],b:[16,14,14,12,10,12,19,13,10,8,9,11],d:[0,[2,7],[3,12],[4,13],[1,5],[2,4],[4,16],[6,17],[2,13],[5,17],[9,21],[7,21],[4,18],[3,4],[3,4],[1,3],[2,3],[1,2],[2,2],0,0],w:[325,19]},19:{h:[115,115,100,90,60,30],b:[17,14,15,13,10,12,19,13,10,8,9,12],d:[0,0,[3,12],[4,14],[1,5],[2,4],[5,17],[2,17],[2,13],[5,18],0,0,[4,18],[3,5],[3,5],[1,4],[2,3],[1,2],[2,2],[2,2],[2,2]],w:[350,20]}};
 const LEGERGEB=['Laboratory','Army Camp','Clan Castle','Hero Hall','Blacksmith','Pet House','Barracks','Dark Barracks','Spell Factory','Dark Spell Factory','Workshop','Squad Barracks'];
@@ -662,8 +664,9 @@ const pic=n=>`<img class="pic" src="img/${ICON.find(([k])=>n.includes(k))[1]}.pn
 const techniek=n=>{const t=tech(n);return `<h4>Zo voer je het uit</h4><ol class="stap">${t.s.map((x,i)=>`<li><span class="num">${i+1}</span><p>${x}</p></li>`).join('')}</ol><h4>Goed tegen</h4><p>${t.g}</p><h4>Veelgemaakte fout</h4><p>${t.v}</p>`};
 const held=()=>{const l=HELD.map((h,i)=>[h,(MX[th]||{h:th>3?[1]:[]}).h[i]]).filter(x=>x[1]);
 return l.length?l.map(([[n,rol,uit,dier],max])=>`<details><summary class="txt met"><span><h3>${n}</h3><small>Tot niveau ${max}</small></span></summary><div class="body"><p>${rol}</p>${vanaf(uit)?`<h4>Uitrusting</h4><p>${vanaf(uit)}</p>`:''}${vanaf(dier)?`<h4>Huisdier</h4><p>${vanaf(dier)}</p>`:''}</div></details>`).join(''):'<p class="note">Je eerste held komt op TH4: de Barbarian King.</p>'};
+const legerTekst=([n,t,u,how,win])=>`<p>${how}</p>${techniek(n)}${win?`<p>Gemeten over ${win[1]} aanvallen.</p>`:''}<h4>Troepen</h4><ul class="units">${u.split(', ').map(x=>`<li>${x.replace(/^\d+( à \d+)?/,'<b>$&</b>')}</li>`).join('')}</ul>`;
 const army=([n,t,u,how,win],open)=>`<details ${open?'open':''}><summary>${pic(n)}<span><h3>${n}</h3><small>${t}, ${(tech(n).m).toLowerCase()}</small></span>${win?`<span class="win ${win[0]>=70?'hi':''}">${win[0]}%</span>`:'<i></i>'}</summary>
-<div class="body"><p>${how}</p>${techniek(n)}${win?`<p>Gemeten over ${win[1]} aanvallen.</p>`:''}<h4>Troepen</h4><ul class="units">${u.split(', ').map(x=>`<li>${x.replace(/^\d+( à \d+)?/,'<b>$&</b>')}</li>`).join('')}</ul></div></details>`;
+<div class="body">${legerTekst([n,t,u,how,win])}</div></details>`;
 const winNote='<p class="note">Percentage: aanvallen met drie sterren in Legend League, volgens ClashChamps (december 2026).</p>';
 const btn=(attr,v,label,on,aria)=>`<button data-${attr}="${v}" aria-pressed="${on}"${aria?` aria-label="${aria}"`:''}>${label}</button>`;
 const count=()=>TH[th].u.filter((_,i)=>done[th+':'+i]).length;
@@ -771,7 +774,7 @@ const rest=[...r,...(moet>heb?[[0,moet-heb,false]]:[])];
 if(!'wu'.includes(g))for(const[l,n,bezig]of rest)for(let i=l+(bezig?1:0);i<mx;i++){const u=stap(id,i)[1]*n;if('os'.includes(g))lab+=u;else if(g!=='p')uren+=u}
 const q=gr[g]??={a:0,b:0,i:[]};q.a+=a;q.b+=b;q.i.push({id,rest:rest.sort((x,y)=>x[0]-y[0]),mx,a,b})}
 const tel=Object.keys(gr).filter(g=>g!=='u');
-return{w,t,it,loopt,gr,uren,lab,hut:w.b?1+(it[OTTO]?1:0)+(d.bob?1:0):(it[1000015]||[]).reduce((s,x)=>s+x[1],0)+(d.bob?1:0),bezig:loopt.filter(x=>x.w==='b').length,
+return{w,t,it,mist:d.mist||[],loopt,gr,uren,lab,hut:w.b?1+(it[OTTO]?1:0)+(d.bob?1:0):(it[1000015]||[]).reduce((s,x)=>s+x[1],0)+(d.bob?1:0),bezig:loopt.filter(x=>x.w==='b').length,
 tot:Math.floor(tel.reduce((s,g)=>s+Math.min(1,gr[g].a/gr[g].b),0)/tel.length*100)}};
 
 const niveau=(s,id)=>Math.max(0,...(s.it[id]||[]).map(x=>x[0]));
@@ -853,7 +856,48 @@ const straks=s=>{const l=[];for(const g of['h','l','v','t','r'])for(const x of s
 const r=x.rest.find(y=>!y[2]&&y[0]<x.mx);if(!r||blok(s,x.id,r[0])||g==='h'&&!r[0]&&!NIV[x.id][0][3])continue;
 l.push([!r[0]?0:RANG[x.id]||{h:2,l:4,v:5,t:6,r:7}[g],r[0]/x.mx,x.id,r[0]])}
 return l.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,3)};
-const labKeus=s=>{for(const[t,w]of GIDS[s.t].l||[])for(const[id,n]of doelen(t)){const l=niveau(s,id);if(l&&l<Math.min(n,maxNiv(id,s.t))&&!s.it[id].some(x=>x[2])&&!blok(s,id,l))return[id,l,w]}
+// ── Advies op maat ── b = {t: Town Hall, n: code => niveau, of null als het onbekend is}. Werkt voor eigen bases en voor andere spelers
+const vanDorp=s=>({t:s.t,n:id=>s.mist.includes(soort(id))||s.mist.includes('z')&&SPEL[id][5]?.[0]===1000059?null:niveau(s,id),wacht:(id,l)=>blok(s,id,l)});
+const vanApi=j=>{const m={};for(const l of[j.heroes,j.troops,j.spells,j.heroEquipment])for(const x of Array.isArray(l)?l:[]){const id=(!x.village||x.village==='home')&&CODE[String(x.name).toLowerCase()];if(id)m[id]=+x.level||0}return{t:+j.townHallLevel||0,n:id=>m[id]||0}};
+// Gewone troep en niveau dat je nodig hebt voor de Super Troop
+const SUP={'super barbarian':['barbarian',8],'super archer':['archer',8],'super wall breaker':['wall breaker',7],'super wizard':['wizard',9],'super dragon':['dragon',7],'super witch':['witch',5],'super bowler':['bowler',4],'super yeti':['yeti',3]};
+const KORT={king:'barbarian king',queen:'archer queen',warden:'grand warden',heal:'healing spell'};
+const isSp=id=>/ Spell$/.test(SPEL[id][0]),isBel=id=>SPEL[id][5]?.[0]===1000059;
+// Bij welke Town Hall hoort dit niveau, en hoeveel Town Halls loopt het achter (met stukjes ertussen, 0 = op het hoogste niveau)
+const hoort=(id,l)=>{for(let t=2;t<20;t++)if(maxNiv(id,t)>=Math.max(1,l))return t;return 19};
+const achter=(id,l,t)=>{if(l>=maxNiv(id,t))return 0;const h=hoort(id,l);if(!l)return Math.min(5,t-h+1);const v=maxNiv(id,h-1);return Math.min(5,t-h+1-(l-v)/(maxNiv(id,h)-v))};
+// "12 Dragon, Queen met Giant Arrow" wordt [{id, eis, hoofd}]. hoofd: hier draait het leger om
+const eenheden=([naam,,u])=>{let tr=0;const l=[];for(const x of u.split(', ').flatMap(x=>x.replace(/^\d+( à \d+)? |^enkele /,'').split(' met '))){let a=x.toLowerCase(),eis=1;if(!CODE[a]&&!SUP[a])a=a.replace(/s$/,'');a=KORT[a]||a;if(SUP[a])[a,eis]=SUP[a];
+const id=CODE[a]||CODE[a+' spell'];if(!id||l.some(y=>y.id===id))continue;const troep='os'.includes(soort(id))&&!isSp(id)&&!isBel(id);if(troep)tr++;
+l.push({id,eis,hoofd:troep&&tr<3||naam.includes(SPEL[id][0].replace(/ Spell$|^Archer |^Grand /,''))||/^Zap/.test(naam)&&a==='lightning'})}return l};
+const besteLeger=b=>TH[b.t].a.map(a=>{let som=0,w=0,straf={Makkelijk:0,Gemiddeld:.15,Moeilijk:.3}[tech(a[0]).m];const mis=[],laag=[],al=eenheden(a),e=al.filter(x=>b.n(x.id)!=null&&maxNiv(x.id,b.t));straf+=al.filter(x=>x.hoofd&&b.n(x.id)==null).length;
+for(const x of e){const l=b.n(x.id),g=x.hoofd?3:isBel(x.id)?.5:1,k=achter(x.id,l,b.t);som+=g*k;w+=g;if(l<x.eis){mis.push(x);if(x.hoofd)straf+=3}else if(k)laag.push({...x,k})}
+return{a,e,mis,laag:laag.sort((x,y)=>(y.hoofd?1:0)-(x.hoofd?1:0)||y.k-x.k),score:(w?som/w:0)+straf}}).sort((x,y)=>x.score-y.score)[0];
+// Volgorde voor het lab: [code, niveau, doel, uitleg, rang]. Rang 0 en 1: het best passende leger. 2: andere tips uit de gids. 3: leger voorbij het doel uit de gids
+const labRij=(b,best=besteLeger(b))=>{const gids={},l=[];(GIDS[b.t].l||[]).forEach(([t,w])=>{for(const[id,n]of doelen(t))gids[id]??=[Math.min(n,maxNiv(id,b.t)),w]});
+for(const{id,hoofd}of best.e){if(!'os'.includes(soort(id)))continue;const n=b.n(id),mx=maxNiv(id,b.t),g=gids[id]?.[0]||mx,w=`Hoort bij het best passende leger: ${best.a[0]}.`;if(n&&n<mx)l.push(n<g?[id,n,g,w,hoofd?0:1]:[id,n,mx,w,3])}
+for(const id in gids){const n=b.n(id);if(n&&n<gids[id][0]&&!best.e.some(x=>x.id===id))l.push([id,n,...gids[id],2])}
+return l.sort((x,y)=>x[4]-y[4])};
+const opsom=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' en '+l[l.length-1];
+const VOOR=[-.3,.5,0,.4,0,-.2]; // Queen en Warden gaan bij gelijke achterstand voor, King en Duke als laatste
+const advies=(b,sleutel)=>{const t=b.t;if(!TH[t])return'';const best=besteLeger(b);if(!best.e.length||HELD.every(x=>b.n(CODE[x[0].toLowerCase()])==null))return'';const uit=[],nm=x=>SPEL[x.id][0]+(x.eis>1&&b.n(x.id)?` ${x.eis}`:''),punt=(k,h,p,x='')=>uit.push(`<li><small class="soort">${k}</small><h3>${h}</h3><p>${p}</p>${x}</li>`);
+const hfd=best.e.filter(x=>x.hoofd),mist=best.mis,kern=mist.some(x=>x.hoofd);
+punt('Best passend leger',best.a[0],(kern?`${TH[t].a.length>1?'Dit leger is het dichtst bij':`Dit is het aanbevolen leger voor TH${t}`}, maar het kan nog niet helemaal. `:TH[t].a.length>1?`Van de ${TH[t].a.length} legers voor TH${t} past dit het best bij de niveaus van nu. `:`Dit is het aanbevolen leger voor TH${t}. `)+(hfd.length?`De kern: ${opsom(hfd.map(x=>`${SPEL[x.id][0]} ${b.n(x.id)||'ontbreekt'}${b.n(x.id)?` (max ${maxNiv(x.id,t)}${x.eis>1?`, Super vanaf ${x.eis}`:''})`:''}`))}.`:''),
+`${mist.length?`<p class="small">Nog nodig: ${opsom(mist.map(nm))}.</p>`:''}<details class="inli" data-g="advies" ${open.advies?'open':''}><summary class="txt">Zo speel je dit leger</summary><div class="body">${legerTekst(best.a)}</div></details>`);
+const lab=labRij(b,best),goed=lab.filter(x=>x[4]!==2||isSp(x[0])),kies=(goed.length?goed:lab).slice(0,3),dicht=x=>b.wacht?.(x[0],x[1])||'',nu=kies.find(x=>!dicht(x)),later=kies.filter(dicht);
+if(kies.length)punt('Eerst in het lab',opsom(kies.map(x=>SPEL[x[0]][0])),`${nu?`Begin met ${SPEL[nu[0]][0]}. `:'Upgrade eerst het Laboratory. '}${later.length?`${opsom(later.map(x=>SPEL[x[0]][0]))} ${later.length>1?'wachten':'wacht'} nog op een hoger Laboratory. `:''}${kies[0][4]===2?kies[0][3]:'Een leger waarvan de troepen en spreuken op niveau zijn, levert meer op dan van alles een beetje.'}`,`<dl>${kies.map(([id,n,d])=>`<div><dt>${SPEL[id][0]}</dt><dd>${n} → ${d}</dd></div>`).join('')}</dl>`);
+const hl=HELD.map((x,i)=>{const id=CODE[x[0].toLowerCase()],l=b.n(id),mx=maxNiv(id,t);return{x,i,id,l,mx,k:l==null||!mx?0:achter(id,l,t)}}),ach=hl.filter(x=>x.k).sort((x,y)=>y.k+VOOR[y.i]-x.k-VOOR[x.i]);
+if(ach[0]){const{x,id,l,mx}=ach[0],lijst=(tekst,wat)=>{if(!tekst)return'';const k=Object.keys(SPEL).filter(c=>soort(c)===wat&&tekst.includes(SPEL[c][0])&&maxNiv(c,t)&&(SPEL[c][0]!=='Fireball'||best.a[2].includes('Fireball')));if(!k.length||k.some(c=>b.n(c)==null))return'';const heb=k.filter(c=>b.n(c));
+return heb.length?opsom(heb.map(c=>`${SPEL[c][0]} ${b.n(c)} (max ${maxNiv(c,t)})`)):`nog vrijspelen, ${SPEL[k[0]][0]} past goed`},ur=lijst(vanaf(x[2],t),'u'),dr=lijst(vanaf(x[3],t),'p');
+punt('Held om nu te upgraden',`${x[0]} <span class="goud">${l?`${l} van ${mx}`:'vrijspelen'}</span>`,`${x[1]} ${l?hoort(id,l)<t?`Niveau ${l} hoort bij TH${hoort(id,l)}.`:'Nog een paar niveaus en deze held is klaar.':'Deze held is hier al te krijgen.'}${ach[1]?` Daarna: ${ach[1].x[0]} (${ach[1].l||0} van ${ach[1].mx}).`:''}`,
+l&&(ur||dr)?`<p class="small">${[ur&&'Uitrusting die past: '+ur+'.',dr&&'Huisdier dat past: '+dr+'.'].filter(Boolean).join('<br>')}</p>`:'')}
+// Te snel omhoog: nog onder het maximum van de vorige Town Hall
+if(t>7){const oud=(id,l)=>l!=null&&l<maxNiv(id,t-1),hv=hl.filter(x=>x.l!=null&&maxNiv(x.id,t-1)),ho=hv.filter(x=>oud(x.id,x.l)),lv=best.e.filter(x=>'os'.includes(soort(x.id))&&maxNiv(x.id,t-1)),lo=lv.filter(x=>oud(x.id,b.n(x.id))),gm=l=>l.length?l.reduce((s,x)=>s+achter(x.id,b.n(x.id),t),0)/l.length:0;
+const hs=ho.length*2>=hv.length&&gm(hv)>1.5,ls=lo.length*2>=lv.length&&gm(lv)>1.5;
+if(hs||ls)punt('Te snel omhoog gegaan',hs&&ls?'Helden en lab lopen achter':hs?'De helden lopen achter':'Het lab loopt achter',`${hs?`${ho.length<hv.length?`${ho.length} van de ${hv.length} helden ${ho.length===1?'zit':'zitten'}`:ho.length===1?`De ${ho[0].x[0]} zit`:`Alle ${ho.length} helden zitten`} nog onder het maximum van TH${t-1}. `:''}${ls?`Uit het leger ${best.a[0]} ${lo.length>1?'zitten':'zit'} ${opsom([...lo.slice(0,3).map(x=>SPEL[x.id][0]),...(lo.length>3?[`${lo.length-3} andere`]:[])])} nog onder dat van TH${t-1}. `.replace('dat van',hs?'dat van':'het maximum van'):''}${t<19?`Trek dit eerst bij en ga dan pas naar TH${t+1}.`:'Trek dit eerst bij, vóór verdediging en muren.'} Tegenstanders op TH${t} zijn anders vaak te sterk.${t<19?' Rush je bewust? Houd dan in elk geval de Queen en het lab bezig.':''}`)}
+if(!best.mis.length&&!kies.length&&!ach.length)punt('Helden en lab','Alles wat telt staat op het hoogste niveau',t<19?`Helden, lab en leger zijn klaar voor TH${t+1}.`:'Hoger kan nu niet.');
+return `<section class="panel strip"><div class="th"><span>Advies op maat</span><span>TH${t}</span></div><ul class="list uit">${uit.slice(0,4).join('')}</ul><p class="note">Berekend uit de niveaus van ${opsom(['helden','troepen','spreuken',...(t>7?['uitrusting']:[]),...(t>13?['huisdieren']:[])])}. De volgorde is een eigen inschatting. ${sleutel?'Gebouwen tellen hier niet mee.':'Gebouwen van spelers zijn niet openbaar, dus daarover staat hier niets.'}</p></section>`};
+const labKeus=s=>{for(const[id,l,,w]of labRij(vanDorp(s)))if(!s.it[id].some(x=>x[2])&&!blok(s,id,l))return[id,l,w];
 const x=(s.gr.o?.i||[]).filter(y=>y.rest[0][0]&&!y.rest[0][2]&&y.rest[0][0]<y.mx&&!blok(s,y.id,y.rest[0][0])).sort((a,b)=>a.a/a.b-b.a/b.b)[0];
 return x?[x.id,x.rest[0][0],'Deze loopt in je lab het verst achter. Gebruik je hem niet, kies dan een troep uit je eigen leger.']:null};
 const dierKeus=s=>{const x=(s.gr.p?.i||[]).filter(y=>y.rest[0][0]&&!y.rest[0][2]&&y.rest[0][0]<y.mx&&!blok(s,y.id,y.rest[0][0])).sort((a,b)=>a.a/a.b-b.a/b.b)[0];
@@ -931,7 +975,7 @@ return `${balkBases()}${trackKeuze(w)}<header class="panel strip pad"><div class
 <p class="groot">${s.tot}%</p><p class="small" style="margin-top:0">van alles wat op ${w.k}${s.t} kan</p>
 <div class="lv">${[['Builders vrij',`${Math.max(0,s.hut-s.bezig)} van ${s.hut}`],[w.lab,s.it[w.labId]?s.loopt.some(x=>x.w==='o')?'Bezig':'Staat stil':'Nog geen']].concat(s.it[1000068]?[['Pet House',s.loopt.some(x=>x.w==='p')?'Bezig':'Staat stil']]:[]).map(([n,v])=>`<p class="stat"><span>${n}</span><b>${v}</b></p>`).join('')}</div></header>
 ${syncBlok(w)}
-${w.b&&d.mist?.length?`<section class="panel strip pad"><h2>Nog niet compleet</h2><p class="lead">In de tekst van het spel stonden je ${d.mist.map(g=>g==='h'?'helden':'troepen').join(' en ')} niet. ${deze().tag?'Tik hierboven op Werk bij, dan haalt de app ze op.':'Koppel hierboven je speler-ID, dan haalt de app ze op.'}</p><button class="knop stil" data-zelf="1">Ik vul ze zelf in</button></section>`:''}${volgende(s)}${w.b?zesStand(s):''}
+${w.b&&d.mist?.length?`<section class="panel strip pad"><h2>Nog niet compleet</h2><p class="lead">In de tekst van het spel stonden je ${d.mist.map(g=>g==='h'?'helden':'troepen').join(' en ')} niet. ${deze().tag?'Tik hierboven op Werk bij, dan haalt de app ze op.':'Koppel hierboven je speler-ID, dan haalt de app ze op.'}</p><button class="knop stil" data-zelf="1">Ik vul ze zelf in</button></section>`:''}${volgende(s)}${w.b?zesStand(s):deze().tag?advies(vanDorp(s),1):''}
 <section class="panel"><div class="th"><span>Loopt nu</span><span>Nog</span></div>${s.loopt.length?s.loopt.map(x=>`<div class="loop">${regel(x.n,over(x.k-nu),`${x.l?`Niveau ${x.l} naar ${x.l+1}`:'Wordt gebouwd'}${x.w==='o'?', '+w.lab:x.w==='p'?', Pet House':x.w==='x'?', extra hulp':''}`,wanneer(x.k))}<div class="knoppen"><button class="mini" data-klaar="${x.i}">Klaar</button><button class="mini" data-tijd="${x.i}">Tijd aanpassen</button><button class="mini" data-stop="${x.i}">Stoppen</button></div></div>`).join(''):'<p class="note">Er loopt niets. Tik hieronder bij een onderdeel op Start.</p>'}</section>
 <section class="panel"><div class="th"><span>Alle upgrades</span><span>Tik op een niveau om het aan te passen</span></div>${Object.keys(GROEP).filter(g=>s.gr[g]).map(g=>{const q=s.gr[g],c=pct(q.a,q.b);
 return `<details data-g="${g}" ${open[g]?'open':''}><summary class="txt"><span>${w.b&&GROEPB[g]||GROEP[g]}<span class="pct">${q.b?c+'%':''}</span><span class="meet"><i style="width:${q.b?c:0}%"></i></span></span></summary>${q.i.slice().sort((x,y)=>(x.b?x.a/x.b:2)-(y.b?y.a/y.b:2)).map(x=>onderdeel(s,x)).join('')}</details>`}).join('')}
@@ -1036,7 +1080,7 @@ return `${terug}<header class="panel pad"><div class="title"><h1 class="naam">${
 <div class="head"><div><p class="stat"><span>Town Hall</span><b>${p.th||'?'}</b></p><p class="small">Clan: ${p.clan?esc(p.clan):'onbekend'}</p>${p.liga?`<p class="small">League: ${esc(p.liga)}</p>`:''}</div>${TH[p.th]?art(p.th):''}</div>
 ${s.live?'':`<p class="fout">${s.sinds?`Verouderd: deze Town Hall komt uit een oorlog van ${datum(s.sinds)}.`:'Deze gegevens kunnen achterlopen op het spel.'}${s.stuk?' De actuele stats zijn nu niet bereikbaar.':''}</p>`}<div class="tweeling"><button class="knop ${vast?'stil':''}" data-volg="${tag}" aria-pressed="${vast}">${vast?'Bewaard':'Bewaar speler'}</button><button class="knop stil" data-opnieuw="${tag}">Ververs</button></div>
 <a class="knop stil" href="https://link.clashofclans.com/en?action=OpenPlayerProfile&tag=${tag}" target="_blank" rel="noopener">${s.live?'Open profiel in het spel':'Bekijk helden en troepen in het spel'}</a>${s.live&&!bases.some(b=>b.tag===tag)?`<button class="knop stil" data-mijn="${tag}">Dit is mijn basis</button>`:''}</header>
-${s.live?profiel(s.live):''}${oud?`<p class="panel pad">Let op: de laatste oorlog die bekend is, was op ${datum(laatst)}. De cijfers hieronder zijn dus oud.</p>`:''}${s.w?oorlog(s.w):mis}${s.c?cwl(s.c):''}
+${s.live?advies(vanApi(s.live))+profiel(s.live):''}${oud?`<p class="panel pad">Let op: de laatste oorlog die bekend is, was op ${datum(laatst)}. De cijfers hieronder zijn dus oud.</p>`:''}${s.w?oorlog(s.w):mis}${s.c?cwl(s.c):''}
 ${TH[p.th]?`<button class="knop stil" data-go="${p.th}">Bekijk de gids voor TH${p.th}</button>`:''}<p class="small">Gegevens: <a href="https://clashk.ing">ClashKing</a>. Niet elke oorlog is bekend.${s.live?" Niveaus en overzicht: Supercell.":""}</p>`};
 
 let bh=get('bh',2);if(!BB[bh])bh=2;
