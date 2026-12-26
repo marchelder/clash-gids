@@ -183,6 +183,9 @@ summary.duurs{grid-template-columns:1fr auto 14px}
 .kopev{display:flex;align-items:center;gap:12px}.edat{font-weight:700;margin:12px 0 8px}
 .stp{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}.th+.stp{border-top:0}.stp div{display:flex;flex-wrap:wrap;gap:6px}
 .seg button[data-evd]{flex:1 0 auto;padding:0 9px}
+/* bases */
+.bfoto{display:block;width:100%;max-height:420px;object-fit:contain;background:var(--bg);border-bottom:1px solid var(--line)}.bfoto[hidden],.bform [hidden]{display:none}.bfoto:not([src]){min-height:180px}
+.blab{display:block;margin-top:14px;font-size:13px;font-weight:600;color:var(--dim)}.bkies{padding:9px 12px;font-size:14px}.bvoor{margin-top:12px;border:1px solid var(--line);border-radius:8px}
 /* home */
 .hh{position:relative;padding:18px;min-height:178px}.hh>img{position:absolute;right:4px;top:8px;width:160px;height:160px;object-fit:contain;filter:drop-shadow(0 0 22px #7989ec66)}.hh>div{position:relative;max-width:min(180px,55%)}
 .hh>.ehero{top:18px;right:18px;width:min(142px,38%);height:auto;border-radius:12px}
@@ -216,7 +219,7 @@ a.knop{display:grid;place-items:center;text-decoration:none;text-align:center}.n
 // Taal: nl of en. Zonder eigen keuze volgt de app de taal van het toestel; wie de app al gebruikte houdt Nederlands
 const TAAL=(()=>{try{const t=localStorage.getItem('cocgids:taal');if(t)return t==='en'?'en':'nl';
 const eerder=Object.keys(localStorage).some(k=>k.startsWith('cocgids:'))||/^nl/i.test(navigator.language||'nl');localStorage.setItem('cocgids:taal',eerder?'nl':'en');return eerder?'nl':'en'}catch{return'nl'}})();
-if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=17"><\/script>')}
+if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=18"><\/script>')}
 </script>
 <script>
 {
@@ -1588,7 +1591,9 @@ ${rij(T('Het nadeel'),[[T('Zwaardere tegenstanders'),T('Je troepen lopen achter 
 ${rij(T('Sneller zonder te betalen'),[['Clock Tower',T('Zet hem aan zodra hij klaar is en er builders én onderzoek lopen.')],[T('Star Bonus elke dag'),T('Dit is de grootste vaste bron van goud en elixir.')],[T('Elixir Cart legen'),T('Helden en onderzoek kosten allebei elixir. Dat verdien je met verdedigen, en je krijgt alleen verdedigingen als je zelf aanvalt.')],['B.O.T.O',T('Heb je alle Builder’s Huts in je gewone dorp, dan helpt B.O.T.O mee in de Builder Base. Hij telt niet als zesde builder.')]])}
 <p class="note">${T`De vier taken voor de zesde builder komen van Supercell. Kosten en tijden komen uit de spelgegevens van november 2026, die van de Gear Ups uit oudere gidsen. De volgorde is ons advies.`}</p>`},
 
-legers(){return `<header class="panel pad"><h1>${T`Alle legers`}</h1><p class="lead">${T`Zoek op troep, spreuk of naam. Tik op een leger voor de uitleg.`}</p></header>
+bases(){return basesPag()},
+
+legers(){return `${basisKeuze('legers')}<header class="panel pad"><h1>${T`Alle legers`}</h1><p class="lead">${T`Zoek op troep, spreuk of naam. Tik op een leger voor de uitleg.`}</p></header>
 <div class="panel" style="padding:10px"><div class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" placeholder="${T`Leger zoeken...`}" aria-label="${T`Zoek een leger`}" autocomplete="off"></div>
 <div class="seg" role="group" aria-label="${T`Type leger`}">${['Alles',L,G,M].map(t=>btn('type',t,T(t),t===type)).join('')}</div></div><div id="res"></div>`},
 
@@ -1655,6 +1660,75 @@ ${rij(T('Veelgemaakte fouten'),g.f)}
 <section class="panel"><div class="th"><span>${T`Lees ook`}</span></div>${g.l.map(i=>guideRij(GUIDES.find(x=>x.i===i))).join('')}</section>
 <p class="small">${T`Bijgewerkt in december 2026. Gebruikte bronnen:`} ${g.b.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ')}. ${T`De uitleg en vuistregels zijn van ons.`}</p>`};
 
+// ── Bases ── Eigen bases: lijst in 'mijnbases' (geldt voor alle dorpen), foto's apart in IndexedDB omdat localStorage daar te klein voor is
+// VOORB: voorbeelden, alleen met toestemming van de maker. {t: 14 of 'b9', s: soort, n: naam, l: deellink uit het spel, i: foto in bases/, m: maker, p: sterk tegen, c: zwak tegen}
+const VOORB=[];
+const BSOORT={w:'Oorlog',t:'Trofeeën',b:'Buit',a:'Anders'};
+const bNiv=t=>String(t)[0]==='b'?'Builder Hall '+String(t).slice(1):'Town Hall '+t;
+const mijnB=()=>get('mijnbases',[]);
+let bTab='mijn',bSoort='',bForm=null,bMeld='';
+// Zoekt de deellink in geplakte tekst. Alleen links van het spel zelf die een basis openen
+const bLink=t=>{for(const x of String(t).match(/https?:\/\/[^\s<>"']+/gi)||[])try{const u=new URL(x);if(u.hostname==='link.clashofclans.com'&&!u.username&&!u.port&&u.searchParams.get('action')==='OpenLayout'&&u.searchParams.get('id')){u.protocol='https:';return u.href}}catch{}return ''};
+const bUit=l=>{const m=new URL(l).searchParams.get('id').match(/^(TH|BH)(\d+)\b/i);if(!m)return '';const t=(m[1].toUpperCase()==='BH'?'b':'')+ +m[2];return (t[0]==='b'?BB:TH)[+m[2]]?t:''};
+const fotoDb=(m,f)=>new Promise((ok,fout)=>{const o=indexedDB.open('cocgids',1);o.onupgradeneeded=()=>o.result.createObjectStore('fotos');o.onerror=()=>fout(o.error);
+o.onsuccess=()=>{const db=o.result,tr=db.transaction('fotos',m),r=f(tr.objectStore('fotos'));tr.oncomplete=()=>{db.close();ok(r.result)};tr.onerror=tr.onabort=()=>{db.close();fout(tr.error)}}});
+const fotoKlein=async f=>{const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const s=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*s);c.height=Math.round(i.naturalHeight*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}finally{URL.revokeObjectURL(u)}};
+const basisKeuze=w=>wereld(w,[['legers',T('Legers')],['bases','Bases']]);
+const basisKaart=(x,i)=>`<section class="panel">${i!=null?(x.f?`<img class="bfoto" data-bfoto="${esc(x.id)}" alt="${T`Foto van de basis`}">`:''):`<img class="bfoto" src="bases/${x.i}" alt="${T`Foto van de basis`}">`}
+<div class="pad"><div class="title"><h2 class="naam">${i!=null?esc(x.n):T(x.n)}</h2><span class="chip">${T(BSOORT[x.s]||BSOORT.a)}</span></div>
+${i!=null?(x.o?`<p class="lead naam">${esc(x.o)}</p>`:''):`<ul class="kort"><li><b>${T`Sterk tegen:`}</b> ${T(x.p)}</li><li><b>${T`Zwak tegen:`}</b> ${T(x.c)}</li></ul>`}
+<a class="knop" href="${esc(x.l)}" target="_blank" rel="noopener">Open in Clash of Clans</a>
+<div class="tweeling"><button class="knop stil" data-bkop="${esc(x.l)}">${T`Kopieer link`}</button>${i!=null?`<button class="knop stil" data-bwijzig="${esc(x.id)}">${T`Wijzig`}</button>`:''}</div>
+${i!=null?'':`<p class="small">${T`Gemaakt door ${esc(x.m)}, met toestemming.`}</p>`}</div></section>`;
+const basisForm=()=>{const x=bForm,opt=(v,n)=>`<option value="${v}" ${String(x.t)===String(v)?'selected':''}>${n}</option>`;
+return `<form class="panel strip pad bform"><h2>${x.id?T('Basis wijzigen'):T('Basis toevoegen')}</h2>
+${x.id?'':`<p class="small">${T`Open in het spel je dorp bij Edit Layout, tik op Share en kopieer de link. Plak hem hieronder.`}</p>`}
+<label class="blab">${T`Link uit het spel`}<input class="veld" name="l" value="${esc(x.l)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url" placeholder="https://link.clashofclans.com/..."></label>
+<label class="blab">${T`Naam`}<input class="veld" name="n" value="${esc(x.n)}" maxlength="40" autocomplete="off"></label>
+<div class="tweeling"><label class="blab">${T`Niveau`}<select class="veld" name="t"><optgroup label="Town Hall">${levels.slice().reverse().map(l=>opt(l,'TH'+l)).join('')}</optgroup><optgroup label="Builder Hall">${Object.keys(BB).reverse().map(l=>opt('b'+l,'BH'+l)).join('')}</optgroup></select></label>
+<label class="blab">${T`Waarvoor`}<select class="veld" name="s">${Object.entries(BSOORT).map(([k,n])=>`<option value="${k}" ${x.s===k?'selected':''}>${T(n)}</option>`).join('')}</select></label></div>
+<label class="blab">${T`Notitie, mag leeg blijven`}<input class="veld" name="o" value="${esc(x.o)}" maxlength="140" autocomplete="off"></label>
+<label class="blab">${T`Foto, mag leeg blijven`}<input class="veld bkies" name="f" type="file" accept="image/*"></label>
+<img class="bfoto bvoor" alt="${T`Foto van de basis`}" hidden><button type="button" class="knop stil" data-bfweg="1" hidden>${T`Foto weghalen`}</button>
+<p class="fout" role="alert"></p><button class="knop">${T`Bewaar basis`}</button><button type="button" class="knop stil" data-bterug="1">${T`Annuleer`}</button>
+${x.id?`<button type="button" class="knop stil" data-bwis="${esc(x.id)}">${T`Basis verwijderen`}</button>`:''}</form>`};
+const basesPag=()=>{const mijn=mijnB(),tab=btn;let r='';
+if(bForm)return basisKeuze('bases')+basisForm();
+const seg=l=>{const s=Object.keys(BSOORT).filter(k=>l.some(x=>x.s===k));if(!s.includes(bSoort))bSoort='';return s.length>1?`<div class="seg" role="group" aria-label="${T`Waarvoor`}">${btn('bsoort','',T('Alles'),!bSoort)}${s.map(k=>btn('bsoort',k,T(BSOORT[k]),bSoort===k)).join('')}</div>`:''};
+if(bTab==='mijn'){const s=seg(mijn),l=mijn.filter(x=>!bSoort||x.s===bSoort),rang=t=>String(t)[0]==='b'?+t.slice(1):100+ +t;
+r=`<button class="knop" style="margin:0" data-bnieuw="1">${T`Basis toevoegen`}</button><p class="small" role="status" ${bMeld?'':'hidden'}>${bMeld}</p>`+(mijn.length?s+[...new Set(l.map(x=>x.t))].sort((a,b)=>rang(b)-rang(a)).map(t=>`<h2 class="sep">${bNiv(t)}</h2>${l.filter(x=>x.t===t).map(x=>basisKaart(x,1)).join('')}`).join('')+`<p class="small">${T`Je bases en foto’s staan alleen op dit toestel.`}</p>`
+:`<section class="panel pad"><h2>${T`Nog geen bases bewaard`}</h2><p class="lead">${T`Bewaar hier de links van je eigen bases, met een foto erbij. Zo zet je een oude basis met één tik terug en deel je hem makkelijk met je clan.`}</p></section>`)}
+else{const l=VOORB.filter(x=>x.t===th),s=seg(l);r=picker()+s+(l.filter(x=>!bSoort||x.s===bSoort).map(x=>basisKaart(x)).join('')||`<section class="panel pad"><h2>${T`Nog geen voorbeelden voor TH${th}`}</h2><p class="lead">${T`Hier komen bases die je zo kunt overnemen, met een foto en uitleg. We plaatsen ze alleen met toestemming van de maker.`}</p></section>`)}
+return `${basisKeuze('bases')}<header class="panel strip"><div class="pad"><h1>Bases</h1><p class="lead">${T`Bewaar je bases en open ze met één tik in het spel.`}</p></div><div class="tabs">${tab('btab','mijn',T('Mijn bases')+(mijn.length?` (${mijn.length})`:''),bTab==='mijn')}${tab('btab','voorb',T('Voorbeelden'),bTab==='voorb')}</div></header>${r}`};
+const fotoToon=f=>{const i=app.querySelector('.bvoor');if(!i)return;i.hidden=!f;if(f)i.src=f;app.querySelector('[data-bfweg]').hidden=!f};
+// Zet de foto's in de kaarten zodra ze uit de opslag komen
+const fotosIn=()=>{if(bForm){fotoToon(bForm.foto);if(bForm.f&&bForm.foto===undefined){const x=bForm;fotoDb('readonly',s=>s.get(x.id)).then(f=>{if(bForm===x&&x.foto===undefined){x.foto=f||'';fotoToon(f)}},()=>{})}return}
+for(const i of app.querySelectorAll('[data-bfoto]'))fotoDb('readonly',s=>s.get(i.dataset.bfoto)).then(f=>{if(f)i.src=f;else i.remove()},()=>i.remove())};
+const basisKlik=(d,b)=>{
+if(d.btab){bTab=d.btab;bMeld='';show(true);refocus('btab',bTab)}
+else if(d.bsoort!==undefined){bSoort=d.bsoort;show(true);refocus('bsoort',bSoort)}
+else if(d.bnieuw){bForm={id:'',l:'',n:'',t:th,s:'w',o:''};bMeld='';show()}
+else if(d.bwijzig){const x=mijnB().find(x=>x.id===d.bwijzig);if(x){bForm={...x};bMeld='';show()}}
+else if(d.bterug){bForm=null;show()}
+else if(d.bfweg){bForm.foto='';b.form.elements.f.value='';fotoToon('')}
+else if(d.bkop){const t=b.textContent;(navigator.clipboard?.writeText?navigator.clipboard.writeText(d.bkop):Promise.reject()).then(()=>{b.textContent=T('Gekopieerd')},()=>{b.textContent=T('Kopiëren lukt hier niet')}).then(()=>setTimeout(()=>{b.textContent=t},2000))}
+else if(d.bwis){if(!confirm(T('Deze basis en de foto worden van dit toestel gewist. Doorgaan?')))return true;set('mijnbases',mijnB().filter(x=>x.id!==d.bwis));fotoDb('readwrite',s=>s.delete(d.bwis)).catch(()=>{});bForm=null;show()}
+else return false;return true};
+const basisBewaar=async f=>{const e=f.elements,fout=t=>{f.querySelector('.fout').textContent=t},l=bLink(e.l.value),k=f.querySelector('.knop:not(.stil)'),x=bForm;
+if(!l)return fout(T('Dit is geen link naar een basis. Kopieer hem in het spel met Share.'));
+if(x.laadt)return fout(T('De foto wordt nog verkleind. Probeer het zo nog eens.'));k.disabled=true;
+const n={id:x.id||'b'+Date.now(),l,n:e.n.value.trim()||T('Mijn basis'),t:e.t.value[0]==='b'?e.t.value:+e.t.value,s:e.s.value,o:e.o.value.trim(),f:x.foto===undefined?x.f||0:x.foto?1:0};
+let mis='';
+try{if(x.foto&&x.foto!==undefined)await fotoDb('readwrite',s=>s.put(x.foto,n.id));else if(x.f&&x.foto==='')await fotoDb('readwrite',s=>s.delete(n.id))}catch{n.f=x.f||0;mis=T('De basis is bewaard, maar de foto niet. Misschien is de opslag van je toestel vol.')}
+const a=mijnB(),i=a.findIndex(y=>y.id===n.id);if(i<0)a.unshift(n);else a[i]=n;set('mijnbases',a);
+if(!mijnB().some(y=>y.id===n.id&&y.l===n.l)){k.disabled=false;return fout(T('Bewaren lukt niet. Misschien is de opslag van je toestel vol.'))}
+bForm=null;bTab='mijn';bSoort='';bMeld=mis;show()};
+app.addEventListener('submit',e=>{if(e.target.matches('.bform')){e.preventDefault();e.stopImmediatePropagation();basisBewaar(e.target)}});
+// Al bij het plakken het niveau uit de link halen
+app.addEventListener('input',e=>{if(e.target.name==='l'&&bForm){const l=bLink(e.target.value),t=l&&bUit(l);if(t)e.target.form.elements.t.value=t}});
+app.addEventListener('change',e=>{const f=e.target;if(f.name!=='f'||!bForm||!f.files[0])return;const x=bForm,m=f.form.querySelector('.fout');m.textContent='';x.laadt=1;
+fotoKlein(f.files[0]).then(d=>{x.foto=d;if(bForm===x)fotoToon(d)},()=>{f.value='';m.textContent=T('Deze foto kan niet worden geopend. Kies een andere.')}).then(()=>{x.laadt=0})});
+
 const results=()=>{const s=query.trim().toLowerCase();
 const out=levels.slice().reverse().map(l=>[l,TH[l].a.filter(a=>(type==='Alles'||a[1]===type)&&a.slice(0,4).map(x=>T(x)).join(' ').toLowerCase().includes(s))]).filter(x=>x[1].length);
 document.getElementById('res').innerHTML=out.length?out.map(([l,a])=>`<section class="panel"><div class="th"><button data-go="${l}">Town Hall ${l}</button><span>${l===19?T('Drie sterren'):''}</span></div>${a.map(x=>army(x)).join('')}${l===19&&a.some(x=>x[4])?winNote:''}</section>`).join(''):`<p class="panel pad">${T`Geen leger gevonden. Probeer de Engelse naam uit het spel, zoals Hog Rider.`}</p>`};
@@ -1669,8 +1743,9 @@ const ep=location.hash.match(/^#event-([\w-]+)$/)?.[1],ev=Object.hasOwn(EVP,ep||
 const page=tg?'spelers':ep?'events':gd||location.hash.startsWith('#guide-')?'guides':av?'advies':m&&TH[m[1]]?'dorp':Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
 const old=document.getElementById('pick')?.scrollLeft;
 app.innerHTML=tg?speler(tg):gd?guide(gd):ev?evPagina(ev):pages[page]();evNaSchuif();
-document.querySelectorAll('nav a').forEach(a=>a.dataset.t===({dorp:'home',advies:'home',events:'home',bouwer:'home',bhrush:'rushen',bhvoortgang:'voortgang'}[page]||page)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.querySelectorAll('nav a').forEach(a=>a.dataset.t===({dorp:'home',advies:'home',events:'home',bouwer:'home',bhrush:'rushen',bhvoortgang:'voortgang',bases:'legers'}[page]||page)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 if(page==='guides'&&!gd){document.getElementById('gq').value=gZoek;guideLijst()}
+if(page==='bases')fotosIn();
 if(page==='legers'){document.getElementById('q').value=query;results()}
 if(document.getElementById('pick')){const s=document.getElementById('pick'),b=s.querySelector('[aria-pressed=true]');s.scrollLeft=keep&&old!=null?old:b.offsetLeft-s.offsetLeft-s.clientWidth/2+24}
 if(!keep)scrollTo(0,page==='guides'&&!gd?gidsY:0); // terug in de lijst waar je was
@@ -1679,6 +1754,7 @@ if(!keep&&av?.[1]&&av[1]!=='leger')app.querySelector(`[data-adv="${av[1]}"]`)?.s
 const refocus=(k,v)=>document.querySelector(`[data-${k}="${v}"]`)?.focus({preventScroll:true});
 
 app.addEventListener('click',e=>{if(e.target.closest('#gres a'))gidsY=scrollY;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(basisKlik(d,b))return;
 if(d.basis!==undefined){wissel(bases[+d.basis].id);show(true)}
 else if(d.erbij){erbijBasis=true;if(opTracker())show();else location.hash='voortgang'}
 else if(d.zonder){voegToe({id:'b'+Date.now(),tag:'',naam:''});show()}
@@ -1686,7 +1762,7 @@ else if(d.bij){b.disabled=true;b.textContent=T('Bezig...');haalBij(true)}
 else if(d.mijn){b.disabled=true;koppel(d.mijn,true).then(()=>{location.hash='voortgang'},e=>{b.disabled=false;alert(typeof e==='string'?e:T('Dit lukt nu niet.'))})}
 else if(d.weg){if(!confirm(`${T`${noem(deze())} en de voortgang ervan worden van dit toestel gewist. Dit kan niet ongedaan worden gemaakt. Doorgaan?`}`))return;
 for(const k of PER)localStorage.removeItem(plek(k));bases=bases.filter(x=>x.id!==basis);set('bases',bases);wissel(bases[0].id);show()}
-else if(d.th){th=+d.th;set('th',th);if(location.hash!=='#rushen'&&!location.hash.startsWith('#guide-'))history.replaceState(null,'','#th-'+th);show(true);refocus('th',th)}
+else if(d.th){th=+d.th;set('th',th);if(location.hash!=='#rushen'&&location.hash!=='#bases'&&!location.hash.startsWith('#guide-'))history.replaceState(null,'','#th-'+th);show(true);refocus('th',th)}
 else if(d.gb){gBouw=+d.gb;set('gbouw',gBouw);show(true);refocus('gb',gBouw)}
 else if(d.evk){evKeus=d.evk;for(const x of document.querySelectorAll('[data-evk]'))x.setAttribute('aria-pressed',x===b);document.getElementById('evinfo').innerHTML=evInfo()}
 else if(d.evd!=null){evDoel=d.evd;for(const x of document.querySelectorAll('[data-evd]'))x.setAttribute('aria-pressed',x===b);const w=document.getElementById('evweek');w.innerHTML=evWeek();w.scrollLeft=0}
@@ -1720,7 +1796,7 @@ if(!f.matches('.wz'))return;e.preventDefault();const v=f.elements,n=+f.dataset.n
 app.addEventListener('change',e=>{const d=e.target.dataset;if(d.kort){set(d.kort,+e.target.value);show(true)}else if(d.bob){const v=dorp(hier());v.bob=e.target.checked?1:0;sla(v);show(true)}});
 app.addEventListener('paste',e=>{if(e.target.id==='plak')setTimeout(()=>bewaar(e.target.value))});
 app.addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g)open[g]=e.target.open},true);
-const tik=()=>{if(document.hidden)return;evTik();if(dorp(hier())&&rustig())show(true);haalBij()};
+const tik=()=>{if(document.hidden)return;evTik();if(!bForm&&dorp(hier())&&rustig())show(true);haalBij()};
 document.addEventListener('visibilitychange',tik);setInterval(tik,6e4);
 app.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
 if(e.target.checked)done[k]=1;else delete done[k];gelijk(k);set('done',done);
@@ -1741,7 +1817,7 @@ balk.addEventListener('keydown',e=>{if(e.key==='Escape')vast.hidden=true});
 vast.addEventListener('click',e=>{if(e.target.closest('a'))vast.hidden=true});
 document.addEventListener('pointerdown',e=>{if(!balk.contains(e.target))vast.hidden=true});
 document.addEventListener('focusin',e=>{if(!balk.contains(e.target))vast.hidden=true});
-addEventListener('hashchange',()=>{if(!opTracker())erbijBasis=false;meer=10;wijzig=melding='';show();if(opHome())haalBij()});
+addEventListener('hashchange',()=>{bForm=null;bMeld='';if(!opTracker())erbijBasis=false;meer=10;wijzig=melding='';show();if(opHome())haalBij()});
 // vaste tekst in kop, voet en menu, en de taalknop
 const taal=document.getElementById('taal');
 if(EN){taal.textContent='NL';taal.lang='nl';taal.ariaLabel='Kies Nederlands';
