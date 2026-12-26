@@ -126,6 +126,7 @@ nav a[aria-current]{color:#fff;border-color:var(--acc)}nav a[aria-current] svg{c
 .groot{font-size:44px;font-weight:800;color:var(--gold);letter-spacing:-1.5px;line-height:1.1;margin-top:12px}
 .tweeling{display:grid;grid-template-columns:1fr 1fr;gap:10px}.aan{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:6px;font-weight:600}.aan input{width:22px;height:22px;accent-color:var(--acc)}
 
+.vo .num{line-height:1.3}.vo p{margin-top:3px}.vo .kop{align-items:start}
 .inli{margin:12px -16px -13px}.uit li>.small{color:var(--dim);margin-top:8px}
 
 /* bases */
@@ -159,7 +160,7 @@ a.knop{display:grid;place-items:center;text-decoration:none;text-align:center}.n
 <footer class="wrap">
 <p>Dit materiaal is onofficieel en wordt niet onderschreven door Supercell. Meer informatie: <a href="https://www.supercell.com/fan-content-policy">Fan Content Policy van Supercell</a>. Plaatjes: Supercell Fankit.</p>
 <p> Bijgewerkt op 26 december 2026. Legers veranderen met elke balansupdate; de aantallen zijn startpunten.</p>
-<p>Bronnen: <a href="https://supercell.com/en/games/clashofclans/blog/release-notes/the-clash-of-titans-update-is-rolling-out/">Supercell</a>, <a href="https://skycoach.gg/blog/clash-of-clans/articles/best-attack-strategies-for-every-town-hall">Skycoach</a>, <a href="https://blueprintcoc.com/blogs/coc-attack-strategies/best-clash-of-clans-army">Blueprint</a>, <a href="https://trophycoach.com/clash-of-clans/guides/war-attack-strategies-2026">TrophyCoach</a>, <a href="https://www.clashchamps.com/army-iq/th19-armies/">ClashChamps</a>, <a href="https://cocbasedrop.com/blog/coc-upgrade-priority-th11-what-to-upgrade-first-2026">Base Drop</a>, <a href="https://www.clashos.in/guides/max-levels-reference-guide.html">ClashOS</a> (kosten, tijden en hoogste niveaus), <a href="https://support.supercell.com/clash-of-clans/en/articles/builder-base-getting-master-builder-to-home-village-3.html">Supercell Support</a>, <a href="https://houseofclashers.com/strategy-guides/upgrade-priorities-builder-base">House of Clashers</a> en <a href="https://trophycoach.com/clash-of-clans/guides/builder-base-guide">TrophyCoach</a> (Builder Base), <a href="https://clashofclans.fandom.com/hu/wiki/%C3%89p%C3%ADt%C5%91i_k%C3%BAria">Clash of Clans Wiki</a> (eisen per Builder Hall), <a href="https://docs.google.com/document/u/0/d/1zP792qWKVN14hVX_RW4Mui65yRTqqtHaEaj_jwUY-us/mobilebasic">Strategic Rush Bible</a>, <a href="https://github.com/ClashKingInc/ClashKingAssets">ClashKing</a> (cijfers bij Voortgang en Builder Base, november 2026) en de <a href="https://clashk.ing">ClashKing API</a> (gegevens en plaatjes bij Spelers).</p>
+<p>Bronnen: <a href="https://supercell.com/en/games/clashofclans/blog/release-notes/august-update-3/">Supercell over Wall Rings</a>, <a href="https://clash-of-clans.1337wiki.com/walls-home-village/">Clash of Clans 1337wiki over muren</a>, <a href="https://supercell.com/en/games/clashofclans/blog/release-notes/the-clash-of-titans-update-is-rolling-out/">Supercell</a>, <a href="https://skycoach.gg/blog/clash-of-clans/articles/best-attack-strategies-for-every-town-hall">Skycoach</a>, <a href="https://blueprintcoc.com/blogs/coc-attack-strategies/best-clash-of-clans-army">Blueprint</a>, <a href="https://trophycoach.com/clash-of-clans/guides/war-attack-strategies-2026">TrophyCoach</a>, <a href="https://www.clashchamps.com/army-iq/th19-armies/">ClashChamps</a>, <a href="https://cocbasedrop.com/blog/coc-upgrade-priority-th11-what-to-upgrade-first-2026">Base Drop</a>, <a href="https://www.clashos.in/guides/max-levels-reference-guide.html">ClashOS</a> (kosten, tijden en hoogste niveaus), <a href="https://support.supercell.com/clash-of-clans/en/articles/builder-base-getting-master-builder-to-home-village-3.html">Supercell Support</a>, <a href="https://houseofclashers.com/strategy-guides/upgrade-priorities-builder-base">House of Clashers</a> en <a href="https://trophycoach.com/clash-of-clans/guides/builder-base-guide">TrophyCoach</a> (Builder Base), <a href="https://clashofclans.fandom.com/hu/wiki/%C3%89p%C3%ADt%C5%91i_k%C3%BAria">Clash of Clans Wiki</a> (eisen per Builder Hall), <a href="https://docs.google.com/document/u/0/d/1zP792qWKVN14hVX_RW4Mui65yRTqqtHaEaj_jwUY-us/mobilebasic">Strategic Rush Bible</a>, <a href="https://github.com/ClashKingInc/ClashKingAssets">ClashKing</a> (cijfers bij Voortgang en Builder Base, november 2026) en de <a href="https://clashk.ing">ClashKing API</a> (gegevens en plaatjes bij Spelers).</p>
 </footer>
 <nav aria-label="Hoofdmenu"><div>
 <a href="#dorp" data-t="dorp"><svg viewBox="0 0 24 24"><path d="M12 2 2 11h3v10h5v-6h4v6h5V11h3z"/></svg>Mijn TH</a>
@@ -479,7 +480,7 @@ const TIPS=[
 ['Gems: eerst builders','Spaar gems voor extra builders. Versnel geen upgrades met gems. De zesde builder verdien je via de Builder Base. Hoe dat het snelst gaat, lees je bij <a href="#bhrush">Rushen in de Builder Base</a>.'],
 ['Boeken op de langste upgrades','Een Book maakt een upgrade meteen af, ongeacht de duur. Op een korte upgrade is het zonde.'],
 ['Laat builders niet tegelijk klaar zijn','Zorg dat er elke dag of anderhalve dag één vrijkomt. Dan heb je steeds tijd om de volgende upgrade bij elkaar te halen.'],
-['Muren zijn voor wat je over hebt','Ze kosten geen bouwtijd. Zit je opslag bijna vol en zijn alle builders bezig, dan is dit de beste plek voor je buit.']]],
+['Muren zijn voor wat je over hebt','Ze kosten geen bouwtijd, maar je hebt er wel even een vrije builder voor nodig. Zit je opslag bijna vol? Verbeter dan eerst een paar muren en zet de builder daarna aan zijn volgende upgrade. Met Wall Rings heb je geen vrije builder nodig.']]],
 ['Nieuw sinds november 2026',[
 ['Squads','Vaste groepen troepen die je met één tik neerzet, vanaf TH8. Je krijgt meer troepen per plaats dan bij losse inzet. Elke Town Hall geeft een nieuwe squad. Je kunt ze niet doneren.'],
 ['Star Bonus','Hangt niet meer aan je Ranked-league maar aan je Town Hall. Vijf sterren per dag geeft de volle bonus, inclusief ore. Hij spaart tot 48 uur op.'],
@@ -749,11 +750,13 @@ const noteer=(l,w=DW)=>{if(l.length)set(w.sl+'dorpNieuw',[...l,...get(w.sl+'dorp
 const erbij=(d,id,l,n,k=0,x=0)=>{const r=!k&&d.rij.find(y=>y[0]===+id&&y[1]===l&&!y[3]);if(r)r[2]+=n;else d.rij.push([+id,l,n,k,x])};
 const eraf=(d,id,l,n)=>{const r=d.rij.find(y=>y[0]===+id&&y[1]===l&&!y[3]&&y[2]>=n);if(!r)return false;r[2]-=n;if(!r[2])d.rij.splice(d.rij.indexOf(r),1);return true};
 // Zet afgelopen timers om in het nieuwe niveau
-const bijwerken=(d,nu=Date.now())=>{const log=[],w=wv(d);
-if(d.thr[1]&&d.thr[1]<=nu){log.push([d.thr[1],0,d.thr[0],d.thr[0]+1]);d.thr=[Math.min(w.top,d.thr[0]+1),0];kiesHal(d.thr[0],w)}
+const rondAf=(d,nu)=>{const log=[],w=wv(d);
+if(d.thr[1]&&d.thr[1]<=nu){log.push([d.thr[1],0,d.thr[0],d.thr[0]+1]);d.thr=[Math.min(w.top,d.thr[0]+1),0]}
 if(!w.b&&d.thr[0]>16)d.rij=d.rij.filter(x=>x[0]!==+ARTIL);
 for(const x of d.rij.filter(x=>x[3]&&x[3]<=nu)){d.rij.splice(d.rij.indexOf(x),1);const na=x[1]?x[1]+1:eerste(x[0]);erbij(d,x[0],na,x[2]);log.push([x[3],x[0],x[1],na])}
 const stil=d.rij.filter(x=>!x[3]);d.rij=d.rij.filter(x=>x[3]);for(const x of stil)erbij(d,x[0],x[1],x[2]); // gelijke niveaus bij elkaar
+return log};
+const bijwerken=(d,nu=Date.now())=>{const w=wv(d),t=d.thr[0],log=rondAf(d,nu);if(d.thr[0]!==t)kiesHal(d.thr[0],w);
 if(log.length)noteer(log.sort((a,b)=>b[0]-a[0]),w);return d};
 const kiesHal=(t,w)=>{if(w.b){bh=t;set('bh',t)}else{th=t;set('th',t)}};
 const sla=d=>{const w=wv(d);bijwerken(d);set(w.sl+'dorp',d);const s=reken(d);(w.b?vinkB:vink)(d,s);
@@ -853,10 +856,12 @@ return kan[0]?[kan[0][0],kan[0][1],(s.gr.o.i.some(x=>niveau(s,x.id)>kan[0][1]&&n
 // Volgorde voor vrije builders, gelijk aan de tips: nieuw, lab en Hero Hall, helden, kampen en Clan Castle, rest leger, verdediging
 const RANG={1000007:1,1000071:1,1000000:3,1000014:3};
 const WAAROM=[ 'Nieuw op deze Town Hall. Een nieuw gebouw helpt vanaf de eerste dag.','Hiermee worden je troepen of helden sterker. Dit gaat voor op de rest.','','Meer troepen in elke aanval.','Maakt je leger sterker.','Pas nadat je leger en helden bezig zijn.','Goedkoop en snel, goed voor tussendoor.','Voor buit die je over hebt.'];
-const straks=s=>{const l=[];for(const g of['h','l','v','t','r'])for(const x of s.gr[g]?.i||[]){
+// Hooguit de helft van de builders op helden, anders is je Dark Elixir steeds op. De rest van de helden sluit achteraan
+const rijBuilders=s=>{const l=[];let held=Math.max(1,Math.floor(s.hut/2))-s.loopt.filter(x=>x.w==='b'&&x.id&&soort(x.id)==='h').length;for(const g of['h','l','v','t','r'])for(const x of s.gr[g]?.i||[]){
 const r=x.rest.find(y=>!y[2]&&y[0]<x.mx);if(!r||blok(s,x.id,r[0])||g==='h'&&!r[0]&&!NIV[x.id][0][3])continue;
 l.push([!r[0]?0:RANG[x.id]||{h:2,l:4,v:5,t:6,r:7}[g],r[0]/x.mx,x.id,r[0]])}
-return l.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,3)};
+l.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const wacht=l.filter(x=>x[0]===2&&held--<1);return[...l.filter(x=>!wacht.includes(x)),...wacht]};
+const straks=s=>rijBuilders(s).slice(0,3);
 // ── Advies op maat ── b = {t: Town Hall, n: code => niveau, of null als het onbekend is}. Werkt voor eigen bases en voor andere spelers
 const vanDorp=s=>({t:s.t,n:id=>s.mist.includes(soort(id))||s.mist.includes('z')&&SPEL[id][5]?.[0]===1000059?null:niveau(s,id),wacht:(id,l)=>blok(s,id,l)});
 const vanApi=j=>{const m={};for(const l of[j.heroes,j.troops,j.spells,j.heroEquipment])for(const x of Array.isArray(l)?l:[]){const id=(!x.village||x.village==='home')&&CODE[String(x.name).toLowerCase()];if(id)m[id]=+x.level||0}return{t:+j.townHallLevel||0,n:id=>m[id]||0}};
@@ -905,11 +910,50 @@ const dierKeus=s=>{const x=(s.gr.p?.i||[]).filter(y=>y.rest[0][0]&&!y.rest[0][2]
 return x?[x.id,x.rest[0][0],'Neem eerst de huisdieren die je helden dragen.']:null};
 const knop=(id,l,t='Start')=>`<button class="mini" data-start="${id}:${l}" aria-label="${t} ${ALLES[id][0]}">${t}</button>`;
 const kaart=(k,[id,l,w])=>`<li><small class="soort">${k}</small><div class="kop"><h3>${ALLES[id][0]} <span class="goud">${l?`${l} → ${l+1}`:'nieuw'}</span></h3>${knop(id,l,!l&&!bouwt(id)?'Heb ik':'Start')}</div><p>${w}</p><p class="small">${l||bouwt(id)?prijs(id,l):''}</p></li>`;
-const volgende=s=>{const vrij=s.hut-s.bezig,l=s.w.b?straksB(s).map(([,,id,n,w])=>['Builder',[id,n,w]]):straks(s).map(([r,,id,n])=>['Builder',[id,n,r===2||!r&&soort(id)==='h'?HELD.find(y=>y[0]===SPEL[id][0])?.[1]||'':WAAROM[r]]]);
+const waarom=([r,,id])=>r===2||!r&&soort(id)==='h'?HELD.find(y=>y[0]===SPEL[id][0])?.[1]||'':WAAROM[r];
+const vrijTekst=s=>{const vrij=s.hut-s.bezig,eerst=s.loopt.find(x=>x.w==='b');return vrij>0?`${vrij} ${vrij===1?'builder':'builders'} vrij`:eerst?`Builder vrij over ${over(eerst.k-Date.now())}`:''};
+// zonder: laat de builders weg, voor de pagina Voortgang. Daar staat de hele volgorde
+const volgende=(s,zonder)=>{const l=zonder?[]:s.w.b?straksB(s).map(([,,id,n,w])=>['Builder',[id,n,w]]):straks(s).map(x=>['Builder',[x[2],x[3],waarom(x)]]);
 if(!s.loopt.some(x=>x.w==='o')){const x=(s.w.b?labKeusB:labKeus)(s);if(x)l.unshift([s.w.lab+' staat stil',x])}
 if(s.it[1000068]&&!s.loopt.some(x=>x.w==='p')){const x=dierKeus(s);if(x)l.push(['Pet House staat stil',x])}
-const eerst=s.loopt.find(x=>x.w==='b');
-return `<section class="panel strip"><div class="th"><span>Jouw volgende upgrade</span><span>${vrij>0?`${vrij} ${vrij===1?'builder':'builders'} vrij`:eerst?`Builder vrij over ${over(eerst.k-Date.now())}`:''}</span></div><ul class="list uit">${l.map(x=>kaart(...x)).join('')||`<li><p>Alles wat nu kan, is klaar of loopt al.</p></li>`}</ul></section>`};
+if(zonder&&!l.length)return'';
+return `<section class="panel strip"><div class="th"><span>${zonder?s.it[1000068]?'Laboratory en Pet House':s.w.lab:'Jouw volgende upgrade'}</span><span>${zonder?'':vrijTekst(s)}</span></div><ul class="list uit">${l.map(x=>kaart(...x)).join('')||`<li><p>Alles wat nu kan, is klaar of loopt al.</p></li>`}</ul></section>`};
+// ── Upgradevolgorde ── speelt een kopie van het dorp door: steeds als er een builder vrij is, komt de upgrade die dan bovenaan staat erbij.
+// Geeft regels [code, van, naar, aantal, uitleg, kosten, uren]. Gelijke of aansluitende stappen na elkaar worden één regel
+const volgorde=(dorp0,max)=>{const d=JSON.parse(JSON.stringify(dorp0)),uit=[];let s=reken(d),t=Date.now();
+for(let i=0;i<2000&&uit.length<=max;i++){
+const x=s.bezig<s.hut&&(s.w.b?straksB:rijBuilders)(s)[0];
+if(x){const id=x[2],l=x[3],[c,u]=stap(id,l),na=l?l+1:eerste(id),v=uit[uit.length-1],w=s.w.b?x[4]:waarom(x);
+if(l)eraf(d,id,l,1);else for(const[b,m]of ALLES[id][4]||[])eraf(d,b,m,1);
+if(u>0)d.rij.push([+id,l,1,t+u*36e5,0]);else erbij(d,id,na,1);
+if(v&&v[0]===id&&v[1]===l&&v[2]===na){v[3]++;v[5]+=c}else if(v&&v[0]===id&&v[3]===1&&v[2]===l&&l){v[2]=na;v[5]+=c;v[6]+=u}else uit.push([id,l,na,1,w,c,u])}
+else{const e=s.loopt.find(x=>x.k>t);if(!e)break;t=e.k;rondAf(d,t)}
+s=reken(d)}
+return uit};
+let meer=10;
+const volgordeBlok=(d,s)=>{const w=s.w,l=volgorde(d,meer),gehad=new Set;let vorig='';
+const kan=(id,n)=>!gehad.has(id)&&gehad.add(id)&&s.it[id]?.some(x=>x[0]===n&&!x[2])&&!blok(s,id,n)||!n&&!gehad.has(id+':0')&&gehad.add(id+':0')&&!blok(s,id,0);
+return `<section class="panel strip"><div class="th"><span>Upgradevolgorde voor je builders</span><span>${vrijTekst(s)}</span></div>${l.length?`<ol class="vo">${l.slice(0,meer).map(([id,a,b,n,uitleg,c,u],i)=>{const st=STOF[ALLES[id][2]],zelfde=uitleg===vorig;vorig=uitleg;
+return `<li><span class="num">${i+1}</span><div><div class="kop"><h3>${n>1?n+'x ':''}${ALLES[id][0]} <span class="goud">${a?`${a} → ${b}`:b>eerste(id)?`nieuw, tot ${b}`:'nieuw'}</span></h3>${kan(id,a)?knop(id,a):''}</div>${zelfde||!uitleg?'':`<p>${uitleg}</p>`}<p class="small">${c?`${geld(c)} ${st||''}`:'Gratis'}${n>1&&u>0?' samen':''} · ${duur(u)}${n>1&&u>0?' per stuk':a&&b-a>1?' samen':''}</p></div></li>`}).join('')}</ol>`:'<p class="note">Alles wat je builders nu kunnen doen, is klaar of loopt al.</p>'}
+${l.length>meer?'<div class="pad" style="padding-top:0"><button class="knop stil" data-meer="1">Toon meer</button></div>':''}
+<p class="note">Komt er een builder vrij? Pak dan de bovenste upgrade die nog niet loopt. ${w.b?'':'Hooguit de helft van je builders werkt aan helden, zodat je Dark Elixir niet steeds op is. '}Is er te weinig buit voor die upgrade, neem dan de eerstvolgende die je wel kunt betalen. Muren staan hieronder apart.</p></section>`};
+// ── Muren tussendoor ── welke muur eerst, met welke buit en hoeveel je moet laten staan voor de volgende upgrade
+// Elixir mag vanaf muurniveau 5 (Builder Base: 7). Een Wall Ring is tot 1 mln waard, in de Builder Base tot 500.000
+const muurBlok=(d,s)=>{const x=s.gr.w?.i[0];if(!x)return'';const w=s.w,id=x.id,top=!w.b&&s.t===19?150:1e9,laatst=x.mx-1; // TH19: maar 150 muren naar 20
+const op=x.rest.filter(y=>y[0]===x.mx).reduce((a,y)=>a+y[1],0),ruim=l=>l===laatst&&top<1e9?Math.max(0,top-op):1e9;
+const doen=x.rest.map(([l,n])=>[l,Math.min(n,ruim(l))]).filter(([l,n])=>l<x.mx&&n>0);
+const kop=t=>`<section class="panel strip"><div class="th"><span>Muren tussendoor</span><span>${t}</span></div>`;
+if(!doen.length)return kop('Klaar')+`<p class="note">Je muren zijn zo hoog als kan op ${w.k}${s.t}. Alle buit is dus voor je builders en je lab.</p></section>`;
+let kost=0,over19=top-op;for(const[l,n]of x.rest)for(let i=l;i<x.mx;i++){const k=i===laatst&&top<1e9?Math.max(0,Math.min(n,over19)):n;if(i===laatst)over19-=k;kost+=stap(id,i)[0]*k}
+const[l,n]=doen[0],c=stap(id,l)[0],ring=Math.ceil(NIV[id][l][1]/(w.b?500:1000)),el=l+1>=(w.b?7:5),lijst=volgorde(d,10),som=f=>lijst.reduce((a,y)=>a+(ALLES[y[0]][2]===f?y[5]:0),0),g=som('g'),e=som('e'),st=el&&e<g?'e':'g',ander=st==='g'?'e':'g',per=y=>stap(y[0],y[1])[0],eerst=lijst.filter(y=>ALLES[y[0]][2]===st&&per(y)>0).sort((a,b)=>per(b)-per(a))[0];
+const punt=(h,p,k='')=>`<li><div class="kop"><h3>${h}</h3>${k}</div><p>${p}</p></li>`,stuk=k=>`<button class="mini" data-muur="${id}:${l}:${k}">+${k}</button>`,knopen=`<span style="white-space:nowrap">${stuk(1)}${n>1?' '+stuk(Math.min(10,n)):''}</span>`;
+return kop(kost?`Nog ${kost>=1e6?nl(kost/1e6)+' mld':geld(kost)} buit`:'Nieuw')+`<ul class="list uit">
+${l?punt(`${n}x niveau <span class="goud">${l} → ${l+1}</span>`,`Begin met je laagste muren. ${doen.length>1||l+1<x.mx?'Die zijn het goedkoopst en maken je basis het snelst gelijkmatig sterk. ':''}Kosten: ${geld(c)} per muur.`,knopen):punt(`${n} nieuwe muren <span class="goud">plaatsen</span>`,'Zet deze eerst neer. Dat kost niets en je basis is dan weer helemaal dicht.',knopen)}
+${l?punt(`Betaal met ${STOF[st]}`,`${!el?`Muren tot en met niveau ${w.b?6:4} kun je alleen met goud betalen.`:g===e?'Je builders hebben goud en elixir even hard nodig. Neem wat je het meest over hebt.':`Je volgende upgrades kosten vooral ${STOF[ander]}. ${STOF[st][0].toUpperCase()+STOF[st].slice(1)} heb je dus eerder over.`}${eerst?` Laat wel ${geld(per(eerst))} ${STOF[st]} staan voor je ${ALLES[eerst[0]][0]}.`:''}`):''}
+${punt('Doe het vlak voor je volgende upgrade','Een muur is meteen klaar, maar je hebt er wel een vrije builder voor nodig. Komt er een builder vrij? Zet eerst je overgebleven buit in muren en start daarna de volgende upgrade uit de lijst.')}
+${l?punt('Wall Rings',NIV[id][l][1]<(w.b?400:1000)?`Bewaar ze. Deze muur kost ook 1 ring, terwijl een ring tot ${w.b?'500.000':'1 mln'} waard is. Gebruik ze pas op duurdere muren.`:`Voor deze muur heb je ${ring} ${ring===1?'ring':'ringen'} nodig. Met ringen heb je geen vrije builder nodig, dus gebruik ze als al je builders bezig zijn.`):''}
+${punt('Welke muren eerst?',w.b?'Eerst rond je sterkste verdediging. De buitenste muren komen als laatste.':'Eerst rond je Town Hall en je sterkste verdediging, daarna rond je opslag. De buitenste ring komt als laatste.')}</ul>
+<p class="note">Muren gaan nooit voor op je builders en je lab. Tik op + als je muren hebt verbeterd, dan blijft het advies kloppen.</p></section>`};
 const jouw=(w=DW)=>{const d=dorp(w);if(!d||d.thr[0]!==(w.b?bh:th))return'';bijwerken(d);return volgende(reken(d))};
 
 // ── Bases: elke basis heeft een eigen voortgang en kan aan een speler-ID gekoppeld zijn ──
@@ -976,7 +1020,7 @@ return `${balkBases()}${trackKeuze(w)}<header class="panel strip pad"><div class
 <p class="groot">${s.tot}%</p><p class="small" style="margin-top:0">van alles wat op ${w.k}${s.t} kan</p>
 <div class="lv">${[['Builders vrij',`${Math.max(0,s.hut-s.bezig)} van ${s.hut}`],[w.lab,s.it[w.labId]?s.loopt.some(x=>x.w==='o')?'Bezig':'Staat stil':'Nog geen']].concat(s.it[1000068]?[['Pet House',s.loopt.some(x=>x.w==='p')?'Bezig':'Staat stil']]:[]).map(([n,v])=>`<p class="stat"><span>${n}</span><b>${v}</b></p>`).join('')}</div></header>
 ${syncBlok(w)}
-${w.b&&d.mist?.length?`<section class="panel strip pad"><h2>Nog niet compleet</h2><p class="lead">In de tekst van het spel stonden je ${d.mist.map(g=>g==='h'?'helden':'troepen').join(' en ')} niet. ${deze().tag?'Tik hierboven op Werk bij, dan haalt de app ze op.':'Koppel hierboven je speler-ID, dan haalt de app ze op.'}</p><button class="knop stil" data-zelf="1">Ik vul ze zelf in</button></section>`:''}${volgende(s)}${w.b?zesStand(s):deze().tag?advies(vanDorp(s),1):''}
+${w.b&&d.mist?.length?`<section class="panel strip pad"><h2>Nog niet compleet</h2><p class="lead">In de tekst van het spel stonden je ${d.mist.map(g=>g==='h'?'helden':'troepen').join(' en ')} niet. ${deze().tag?'Tik hierboven op Werk bij, dan haalt de app ze op.':'Koppel hierboven je speler-ID, dan haalt de app ze op.'}</p><button class="knop stil" data-zelf="1">Ik vul ze zelf in</button></section>`:''}${volgordeBlok(d,s)}${muurBlok(d,s)}${volgende(s,1)}${w.b?zesStand(s):deze().tag?advies(vanDorp(s),1):''}
 <section class="panel"><div class="th"><span>Loopt nu</span><span>Nog</span></div>${s.loopt.length?s.loopt.map(x=>`<div class="loop">${regel(x.n,over(x.k-nu),`${x.l?`Niveau ${x.l} naar ${x.l+1}`:'Wordt gebouwd'}${x.w==='o'?', '+w.lab:x.w==='p'?', Pet House':x.w==='x'?', extra hulp':''}`,wanneer(x.k))}<div class="knoppen"><button class="mini" data-klaar="${x.i}">Klaar</button><button class="mini" data-tijd="${x.i}">Tijd aanpassen</button><button class="mini" data-stop="${x.i}">Stoppen</button></div></div>`).join(''):'<p class="note">Er loopt niets. Tik hieronder bij een onderdeel op Start.</p>'}</section>
 <section class="panel"><div class="th"><span>Alle upgrades</span><span>Tik op een niveau om het aan te passen</span></div>${Object.keys(GROEP).filter(g=>s.gr[g]).map(g=>{const q=s.gr[g],c=pct(q.a,q.b);
 return `<details data-g="${g}" ${open[g]?'open':''}><summary class="txt"><span>${w.b&&GROEPB[g]||GROEP[g]}<span class="pct">${q.b?c+'%':''}</span><span class="meet"><i style="width:${q.b?c:0}%"></i></span></span></summary>${q.i.slice().sort((x,y)=>(x.b?x.a/x.b:2)-(y.b?y.a/y.b:2)).map(x=>onderdeel(s,x)).join('')}</details>`}).join('')}
@@ -1228,6 +1272,7 @@ else if(d.naar)location.hash=d.naar
 else if(d.bh){bh=+d.bh;set('bh',bh);show(true);refocus('bh',bh)}
 else if(d.bsub){bsub=d.bsub;set('bsub',bsub);show(true);refocus('bsub',bsub)}
 else if(d.sub){sub=d.sub;set('sub',sub);show(true);refocus('sub',sub)}
+else if(d.meer){meer+=10;show(true)}
 else if(d.type){type=d.type;show(true);refocus('type',type)}
 else if(d.go)location.hash='th-'+d.go
 else if(d.tegel)b.closest('.tg').lastElementChild.textContent=d.tegel
@@ -1272,7 +1317,7 @@ balk.addEventListener('keydown',e=>{if(e.key==='Escape')vast.hidden=true});
 vast.addEventListener('click',e=>{if(e.target.closest('a'))vast.hidden=true});
 document.addEventListener('pointerdown',e=>{if(!balk.contains(e.target))vast.hidden=true});
 document.addEventListener('focusin',e=>{if(!balk.contains(e.target))vast.hidden=true});
-addEventListener('hashchange',()=>{if(!opTracker())erbijBasis=false;wijzig=melding='';show()});
+addEventListener('hashchange',()=>{if(!opTracker())erbijBasis=false;meer=10;wijzig=melding='';show()});
 show();haalBij();
 if('serviceWorker' in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
