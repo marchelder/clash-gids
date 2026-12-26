@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Clash gids">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0d0f10;--panel:#131619;--up:#1c2025;--line:#ffffff14;--ink:#e8e8e8;--dim:#a3a5a9;--acc:#a6b0f2;--gold:#ffd47d;--lav:#b79cf5;--ice:#8fd3f4}
+:root{color-scheme:dark;--bg:#0d0f10;--panel:#131619;--up:#1c2025;--line:#ffffff14;--ink:#e8e8e8;--dim:#a3a5a9;--acc:#a6b0f2;--gold:#ffd47d;--lav:#b79cf5;--ice:#8fd3f4;--groen:#6fdc9a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding:0 env(safe-area-inset-right,0px) calc(88px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 34vmax at 0% 62%,#4a43b03d,transparent 70%),radial-gradient(50vmax 30vmax at 100% 78%,#a8873a2e,transparent 70%),radial-gradient(44vmax 26vmax at 62% 88%,#8a3f8a2e,transparent 70%)}
@@ -162,8 +162,30 @@ summary.duurs{grid-template-columns:1fr auto 14px}
 #spvast{position:absolute;right:0;top:50px;width:min(351px,calc(100vw - 24px));max-height:60vh;overflow-y:auto;background:var(--panel);box-shadow:0 12px 32px #000a}#spvast[hidden]{display:none}
 .sp{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;min-height:64px;padding:10px 16px;border:0;border-top:1px solid var(--line);background:none;text-align:left;text-decoration:none;overflow-wrap:anywhere}
 .sp img{width:44px;height:44px;object-fit:contain}.sp small{display:block;font-size:13px;color:var(--dim)}
+/* events */
+.ei{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:8px}.ei img{width:100%;height:100%;object-fit:contain}.ei.los{background:color-mix(in srgb,var(--k) 30%,var(--up))}
+.ev{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;min-height:64px;padding:11px 16px;border-top:1px solid var(--line);text-decoration:none}.th+.ev{border-top:0}
+.ev time{color:var(--gold);font-weight:800;white-space:nowrap}.ev small,.ek small,.et small,.ei2 small{display:block;font-size:13px;font-weight:500;color:var(--dim)}
+.kan h3::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border:solid var(--acc);border-width:2px 2px 0 0;transform:rotate(45deg) translate(-1px,1px)}
+.es{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}.es b{display:block;font-size:21px;font-weight:800;color:var(--ink);line-height:1.3}.es .gr{color:var(--groen)}
+.lijn{overflow-x:auto;scrollbar-width:none}.lijn>div{position:relative;margin-bottom:12px}.dg{position:absolute;top:6px;width:46px;height:24px;border-radius:12px;font-size:13px;font-weight:600;color:var(--dim);white-space:nowrap}.dg.nu{width:32px;margin-left:-6px;text-align:center;background:var(--groen);color:#0d0f10;font-weight:800;line-height:24px}
+.streep{position:absolute;top:30px;bottom:0;width:2px;background:var(--groen)}
+.eb{position:absolute;height:38px;padding:0 10px;border:1px solid color-mix(in srgb,var(--k) 45%,transparent);border-radius:8px;background:color-mix(in srgb,var(--k) 16%,var(--bg));text-align:left;font-size:13px;cursor:pointer}.eb.live{border-color:var(--groen);background:color-mix(in srgb,var(--groen) 20%,var(--bg))}.eb.weg{opacity:.55}.eb[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:1px}
+.eb span{position:sticky;left:10px;display:inline-flex;align-items:center;white-space:nowrap}.eb .uit{position:absolute;left:0;top:0;height:36px;width:100%;justify-content:center}.eb .uit b{position:absolute;left:calc(100% + 8px)}.eb img{width:26px;height:26px;object-fit:contain;flex:none}
+.ei2{display:grid;gap:6px;padding:14px 16px;border-top:1px solid var(--line);font-size:14px;color:#cdcecf}.ei2 b{font-size:16px;color:var(--ink)}.ei2 time{color:var(--gold);font-weight:700}
+.el{justify-self:start;display:inline-block;padding:6px 0;font-size:14px;font-weight:700;color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+.ekop{margin:14px 4px 0}.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ek{position:relative;display:grid;align-content:start;padding:13px;border:1px solid var(--line);border-radius:8px;background:#131619e6;text-decoration:none}.ek>div{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:8px}.ek h3{font-size:15px}.ek.kan h3{padding-right:10px}.ek.kan h3::after{position:absolute;right:13px;top:17px}.ek time{font-size:23px;font-weight:800;letter-spacing:-.5px;color:var(--gold);line-height:1.35}
+.er{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ec{flex:0 0 min(270px,78%);display:flex;flex-direction:column;scroll-snap-align:start;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);text-decoration:none}
+.ep{position:relative;height:104px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--k) 34%,var(--up)),var(--up) 75%)}.ep .ei{width:68px;height:68px}.ep .ei.los{width:92px;height:92px;background:none}.ep .pil{position:absolute;left:10px;bottom:10px}
+.et{display:grid;gap:4px;align-content:start;padding:13px;flex:1}.et p{font-size:14px;color:#cdcecf;margin-top:4px}
+.pil{display:inline-block;border-radius:14px;padding:3px 11px;background:var(--bg);font-size:13px;font-weight:700;color:var(--gold)}.pil.live{color:var(--groen)}
+.kopev{display:flex;align-items:center;gap:12px}.edat{font-weight:700;margin:12px 0 8px}
+.stp{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}.th+.stp{border-top:0}.stp div{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[data-evd]{flex:1 0 auto;padding:0 9px}
 /* home */
 .hh{position:relative;padding:18px;min-height:178px}.hh>img{position:absolute;right:4px;top:8px;width:160px;height:160px;object-fit:contain;filter:drop-shadow(0 0 22px #7989ec66)}.hh>div{position:relative;max-width:min(180px,55%)}
+.hh>.ehero{top:18px;right:18px;width:min(142px,38%);height:auto;border-radius:12px}
 .lg{display:flex;align-items:center;gap:8px;margin-top:20px;font-weight:700;line-height:1.25}.lg img{width:52px;height:52px;object-fit:contain}
 .nr{display:grid;grid-template-columns:46px 1fr 14px;gap:12px;align-items:center;min-height:64px;padding:12px 16px;border-top:1px solid var(--line);text-decoration:none}.panel>.nr:first-child{border-top:0}
 .nr::after{content:"";width:8px;height:8px;border:solid var(--dim);border-width:2px 2px 0 0;transform:rotate(45deg)}.nr small{display:block;color:var(--dim);font-size:13px;font-weight:500}
@@ -194,7 +216,7 @@ a.knop{display:grid;place-items:center;text-decoration:none;text-align:center}.n
 // Taal: nl of en. Zonder eigen keuze volgt de app de taal van het toestel; wie de app al gebruikte houdt Nederlands
 const TAAL=(()=>{try{const t=localStorage.getItem('cocgids:taal');if(t)return t==='en'?'en':'nl';
 const eerder=Object.keys(localStorage).some(k=>k.startsWith('cocgids:'))||/^nl/i.test(navigator.language||'nl');localStorage.setItem('cocgids:taal',eerder?'nl':'en');return eerder?'nl':'en'}catch{return'nl'}})();
-if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=16"><\/script>')}
+if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=17"><\/script>')}
 </script>
 <script>
 {
@@ -1382,6 +1404,130 @@ nieuw:d=>`${rij(T('Nieuw op BH')+bh,d.n)}${rij(T('Zo werkt de Builder Base'),[[T
 if(!bbSubs[bsub])bsub='aanvallen';
 // afgelopen timers verwerken voordat een gidspagina de vinkjes toont
 const bijgewerkt=w=>{const d=dorp(w);if(!d)return;const v=JSON.stringify(d);bijwerken(d);if(JSON.stringify(d)!==v)sla(d)};
+// ── Events ── Wat vast terugkomt rekent `evVast` zelf uit. Losse acties staan in EVT en verdwijnen vanzelf na de einddatum.
+// Een regel is {i: soort uit EVS, n: naam, a: begin, z: einde, t: uitleg, d: alleen de dag is bekend, k: kan nog wijzigen}.
+// Tijden in UTC. Dagen komen van Supercell, uren van spelers. EVBIJ: tot en met welke maand Supercell de data heeft genoemd, wanneer dat is nagekeken en hoe het seizoen heet.
+const EVBIJ={m:'2026-12',op:'2026-12-26',s:'Winter Hunt'},utc=(j,m,d,u=8)=>Date.UTC(j,m-1,d,u);
+const EVT=[
+{i:'hunt',n:'Controllable Hunt Challenge',a:utc(2026,12,23),z:utc(2027,1,1),d:1,t:'Bestuur je helden zelf in een reeks levels.'},
+{i:'sier',n:'Winter Hunt in de shop',a:utc(2026,12,1),z:utc(2027,1,1),d:1,t:'Clashmas Tree, winterlandschap en skins voor je helden. Alleen voor de sier.'},
+{i:'mass-troops',n:'Mass Troops: Mega C.O.O.K.I.E',a:utc(2026,12,28),z:utc(2026,12,29),d:1,t:'Extra troepen bij je leger, één dag lang. Goed moment om buit te halen.'}];
+// Soorten. c: kleur, h: ook op Home, v: loopt altijd (niet in de tijdlijn), w: doelen (u upgraden, b beloningen, c clan), p: plaatje in img/ (ev-… zijn de clanlabels uit het spel), l: korte naam.
+// Heeft een soort een uitlegpagina (#event-<i>), dan staat die in EVP. Bewust zonder pagina: CWL (spreekt voor zich) en acties waarover te weinig bekend is.
+const EVS={
+'clan-games':{c:'#8fd3f4',h:1,w:'ubc',p:'ev-clan-games'},
+'raid-weekend':{c:'#ffb27d',h:1,w:'ubc',p:'ev-raid-weekend'},
+trader:{c:'#ffd47d',v:1,w:'ub',l:'Trader',p:'ev-trader'},
+ranked:{c:'#b79cf5',v:1,w:'b',l:'Ranked',p:'ev-ranked'},
+seizoen:{c:'#9fe3b0',v:1,w:'ub',l:'Seizoen',p:'ev-seizoen'},
+'mass-troops':{c:'#ff9db5',h:1,w:'b',l:'Mass Troops',p:'balloon-squad'},
+'cwl-in':{c:'#a6b0f2',h:1,w:'c',l:'CWL: inschrijven',p:'ev-cwl'},
+hunt:{c:'#f0a6e4',h:1,w:'b',l:'Hunt Challenge',p:'archer-queen'},
+sier:{c:'#cdcecf',v:1,w:'',p:'yeti'}};
+EVS.cwl={...EVS['cwl-in'],l:'CWL: oorlogen'};
+// Uitlegpagina's. z: inleiding, f: feiten, s: zo werkt het, k: slim aanpakken, x: fouten, g: guides, b: bronnen, r: beloningen (alleen geldig in maand m)
+const EVP={
+'clan-games':{n:'Clan Games',z:'Je clan spaart samen punten met opdrachten. Hoe meer punten, hoe meer beloningen iedereen mag kiezen.',
+f:[['Voor wie','Vanaf TH6, in een clan'],['Hoe vaak','Elke maand, meestal van de 22e tot de 28e'],['Meedoen','Hooguit 50 spelers per clan'],['Punten per speler','Hooguit 10.000 in december 2026'],['Extra beloning','Bij 4.000 eigen punten in december 2026']],
+r:{m:'2026-12',l:[[3000,'30% goud','Clock Tower Potion','20 gems'],[7500,'40% Dark Elixir','Hero Potion','Builder Star Jar','Resource Potion'],[12000,'Shovel of Obstacles','Research Potion','50 gems'],[18000,'70% goud','Super Potion','6 Wall Rings'],[30000,'90% elixir','Rune of Builder Elixir','2 Builder Potions'],[50000,'Book of Heroes','Rune of Gold','100 gems']]},
+s:['Kies een opdracht bij de Caravan. Sommige doe je in je gewone dorp, andere in de Builder Base.','Rond je er een af, dan gaan de punten naar het totaal van je clan.','Na afloop kies je per behaalde stap één beloning. Haal ze binnen 7 dagen op, anders zijn ze weg.'],
+k:['Alles open? Dat lukt met 5 spelers die elk 10.000 punten halen, of met 13 die er 4.000 halen.','Kies opdrachten die passen bij het leger dat je toch al speelt.','Kijk naar punten per aanval. 300 punten in één aanval is beter dan 600 in vier.','Loopt een lange heldenupgrade? Dan is het Book of Heroes bij de laatste stap een goede keuze.'],
+x:[['Zomaar een opdracht weggooien','Daarna moet je soms wachten voordat je een nieuwe mag kiezen.'],['Tijdens de Clan Games van clan wisselen','Zodra je een opdracht kiest, zit je voor deze ronde aan die clan vast.']],
+g:['magic-items','muren'],b:[['ClashVault','https://www.clashvault.app/events/clan-games'],['The Click','https://www.theclick.gg/clash-of-clans-clan-games-points/'],['iGitems','https://igitems.com/clashofclans/event-calendar']]},
+'raid-weekend':{n:'Raid Weekend',z:'Je clan valt een weekend lang de hoofdsteden van andere clans aan. Je verdient er Raid Medals mee.',
+f:[['Voor wie','Vanaf TH6, in een clan met een Clan Capital'],['Hoe vaak','Elk weekend, van vrijdag tot maandag'],['Aanvallen','5, plus 1 extra'],['Beloning','Raid Medals, na afloop']],
+s:['Een leider, co-leider of elder start het weekend.','Kies een wijk en val aan. De schade blijft staan, dus een clangenoot gaat verder waar jij stopte.','Maak je zelf een wijk af, dan krijg je een zesde aanval.','Na het weekend krijg je je medailles. Die geef je uit bij de Trader.'],
+k:['Gebruik altijd al je aanvallen. Je medailles hangen af van hoe vaak je aanvalt.','Maak liever een half kapotte wijk af dan aan een nieuwe te beginnen.','Val minstens één keer aan. Anders krijg je ook geen medailles voor het verdedigen.'],
+x:[['In het weekend van clan wisselen','Je kunt per weekend maar voor één clan raiden.'],['Medailles laten oplopen','Je kunt er hooguit 5.000 bewaren.']],
+g:['clan-capital','magic-items'],b:[['1337wiki','https://clash-of-clans.1337wiki.com/clan-capital/'],['Clashboard','https://clashboard.gg/guides/raid-weekends'],['iGitems','https://igitems.com/clashofclans/event-calendar']]},
+trader:{n:'Aanbiedingen van de Trader',z:'De Trader staat in je dorp en wisselt elke week zijn aanbod. Je betaalt met Raid Medals of gems.',
+f:[['Voor wie','Raid Medals vanaf TH6, gems vanaf TH8'],['Hoe vaak','Elke dinsdag nieuw'],['Gratis','Elke week 10 Glowy Ore']],
+s:['Open de Trader en pak eerst je gratis ore.','Bekijk daarna wat je met Raid Medals kunt kopen.','Koop wat je deze week echt gebruikt en bewaar de rest van je medailles.'],
+k:['Zijn je helden belangrijk in je leger? Dan is ore meestal de beste koop.','Kies een Builder Potion of Research Potion alleen als je lange upgrades hebt lopen.','Koop iets voordat je aan 5.000 medailles zit. Meer kun je er niet bewaren.'],
+x:[['Gems uitgeven aan potions','Extra builders zijn een betere koop voor je gems.']],
+g:['clan-capital','magic-items','uitrusting'],b:[['iGitems','https://igitems.com/clashofclans/event-calendar'],['Clash Haven','https://www.clashhaven.com/clash-of-clans/raid-medals-calculator']]},
+ranked:{n:'Ranked-week',z:'Elke week een toernooi tegen spelers uit jouw league. Aan het eind ga je omhoog, omlaag of blijf je staan.',
+f:[['Voor wie','Vanaf TH7, na inschrijven'],['Hoe vaak','Elke week vanaf maandag'],['Aanvallen','6 tot 24 of meer, afhankelijk van je league'],['Beloning','Ranked Medals voor de Prestige Shop']],
+s:['Schrijf je in vóór maandag.','Bij de start legt het spel je basis en je Clan Castle vast.','Doe al je aanvallen in de loop van de week.','Aan het eind gaat de top van je groep omhoog.'],
+k:['Zet vóór maandag je beste basis klaar en vul je Clan Castle.','Verdeel je aanvallen over de week. Dan hoef je zondag niet te haasten.','Je verliest geen buit als anderen jou in Ranked aanvallen.'],
+x:[['Aanvallen laten liggen','Elke gemiste aanval is 0 trofeeën.']],
+g:['ranked','sterke-basis'],b:[['1337wiki','https://clash-of-clans.1337wiki.com/leagues/'],['iGitems','https://igitems.com/clashofclans/event-calendar']]},
+seizoen:{n:'Seizoen en Gold Pass',z:'Elke maand begint een nieuw seizoen met een eigen rij beloningen. Met de Gold Pass krijg je er meer.',
+f:[['Voor wie','Iedereen. De Gold Pass kost geld, de gewone rij is gratis'],['Hoe vaak','Elke maand, van de 1e tot de 1e'],['Punten verdien je met','Dagelijkse taken']],
+s:['Doe de dagelijkse taken. Gemiste dagen kun je tot het einde van het seizoen inhalen.','Met de punten kom je verder in de rij beloningen.','De Hoggy Bank geeft aan het einde van het seizoen extra buit. Met de Gold Pass is dat 5 keer zoveel.'],
+k:['Haal je beloningen op voordat het seizoen eindigt. We hebben niet gevonden wat er gebeurt met wat blijft liggen.','Maak plaats in je opslag voordat je de Hoggy Bank ophaalt.','Is je Town Hall bijna klaar? De beloningen hangen af van je Town Hall aan het begin van het seizoen. Klaar vóór de 1e is dus gunstig.'],
+x:[['De Gold Pass op de laatste dag kopen','Volgens spelers stopt de verkoop 24 uur voor het einde. Bovendien heb je er dan nog maar weinig aan.']],
+g:['builders','buit'],b:[['iGitems','https://igitems.com/clashofclans/event-calendar'],['CocBaseDrop','https://cocbasedrop.com/blog/coc-gold-pass-rework-2026-stamps-hoggy-bank-daily-tasks'],['Chief Ozzy','https://chiefozzy.com/guides/is-the-gold-pass-worth-it']]},
+'mass-troops':{n:'Mass Troops',z:'Een korte actie waarbij je tijdelijk extra troepen meekrijgt in je aanval.',
+f:[['Hoe lang','Meestal één dag'],['Waar','In gewone aanvallen, niet in Ranked'],['In december 2026','4 en 5: Frost Yeti. 28 en 29: Mega C.O.O.K.I.E']],
+s:['Open tijdens de actie je leger en kijk welke extra troepen erbij staan.','Zet ze in een gewone aanval in, naast je eigen leger.','Na de actie zijn ze weer weg.'],
+k:['Gebruik deze dag om buit te halen voor een dure upgrade.','Zorg dat er een builder vrijkomt, zodat je de buit meteen kunt gebruiken.','Hoe sterk de troep is, heeft Supercell niet verteld. Probeer hem eerst uit op een makkelijke basis.'],
+x:[],g:['buit','builders'],b:[['Supercell','https://supercell.com/en/games/clashofclans/blog/news/the-winter-hunt-has-begun/'],['iGitems','https://igitems.com/clashofclans/event-calendar']]}};
+const evVast=nu=>{const l=[],x=new Date(nu),j=x.getUTCFullYear(),m=x.getUTCMonth()+1,W=6048e5,U=36e5,D=864e5;
+// maandag van deze week, 0.00 uur UTC
+const ma=Date.UTC(j,m-1,x.getUTCDate()-(x.getUTCDay()+6)%7);
+for(const w of[-2,-1,0,1,2,3,4]){const b=ma+w*W;
+l.push({i:'raid-weekend',n:'Raid Weekend',a:b+4*D+7*U,z:b+7*D+7*U,t:'Gebruik al je aanvallen: 5, plus 1 extra als je een wijk afmaakt.'},
+{i:'ranked',n:'Ranked-week',a:b+17*U,z:b+7*D+5*U,t:'Maak je aanvallen op voordat de week sluit. Vanaf TH7.'},
+{i:'trader',n:'Aanbiedingen van de Trader',a:b+D+8*U,z:b+8*D+8*U,t:'Elke dinsdag nieuw. Kijk of er iets bij zit voor je Raid Medals.'})}
+for(const i of[-1,0,1,2]){const q=(d,u)=>utc(j,m+i,d,u),k=new Date(q(1)).toISOString().slice(0,7)>EVBIJ.m;
+l.push({i:'cwl-in',n:'Clan War League: inschrijven',a:q(1),z:q(3),k,t:'Je leider schrijft de clan in. Dat kan maar twee dagen.'},
+{i:'cwl',n:'Clan War League: oorlogen',a:q(3),z:q(11),d:1,k,t:'Zeven oorlogen op rij, met elke dag één aanval.'},
+{i:'clan-games',n:'Clan Games',a:q(22),z:q(28),k,t:'Haal samen punten voor beloningen. Vanaf TH6. Ophalen kan tot 7 dagen na het einde.'},
+{i:'seizoen',n:'Seizoen en Gold Pass',a:q(1),z:utc(j,m+i+1,1),t:'Haal je beloningen op voordat het nieuwe seizoen begint.'})}
+return l};
+const evAl=(nu=Date.now())=>[...evVast(nu),...EVT].sort((a,b)=>a.a-b.a),evLive=e=>e.a<=Date.now()&&Date.now()<e.z;
+const evLijst=()=>{const nu=Date.now(),l=evAl(nu),eerst=new Set();
+return{nu:l.filter(evLive).sort((a,b)=>a.z-b.z),
+// van alles wat terugkomt alleen de eerstvolgende keer
+straks:l.filter(e=>e.a>nu&&e.a-nu<40*864e5&&!EVS[e.i].v).filter(e=>!eerst.has(e.i)&&eerst.add(e.i))}};
+const evDag=t=>new Date(t).toLocaleDateString(LAND,{weekday:'short',day:'numeric',month:'short'});
+const evDagen=t=>{const n=[t,Date.now()].map(x=>new Date(x).setHours(12,0,0,0));return Math.round((n[0]-n[1])/864e5)};
+// Aftellen. kaal: zonder 'nog' of 'over', voor de grote cijfers
+const evTekst=(t,live,d,kaal)=>{const n=evDagen(t);if(d&&n<2)return n<1?live?T('laatste dag'):T('vandaag'):live?T('tot morgen'):T('morgen');
+const x=d?`${n} ${T('dagen')}`:over(t-Date.now());return kaal?x:live?`${T`nog ${x}`}`:`${T`over ${x}`}`};
+const evTijd=(e,live,kaal)=>{const t=live?e.z:e.a;return `<time datetime="${new Date(t).toISOString()}" data-evt="${[t,+live,e.d||0,kaal?1:0]}">${evTekst(t,live,e.d,kaal)}</time>`};
+const evWanneer=(e,live)=>`${live?T('Tot'):T('Vanaf')} ${(e.d?evDag:wanneer)(live?e.z:e.a)}${e.k?`, ${T`verwacht`}`:''}`;
+const evPic=i=>`<i class="ei${EVS[i].p.startsWith('ev-')?'':' los'}" style="--k:${EVS[i].c}"><img src="img/${EVS[i].p}.png" alt=""></i>`;
+const evKort=e=>T(EVS[e.i].l||e.n),evLink=e=>EVP[e.i]?`<a class="el" href="#event-${e.i}">${T`Bekijk uitleg`}</a>`:'';
+const evRij=(e,live)=>{const s=`${evPic(e.i)}<div><h3>${T(e.n)}</h3><small>${evWanneer(e,live)}</small></div>${evTijd(e,live)}`;return EVP[e.i]?`<a class="ev kan" href="#event-${e.i}">${s}</a>`:`<div class="ev">${s}</div>`};
+const evBlok=(kop,l,live)=>l.length?`<div class="th"><span>${kop}</span></div>${l.map(e=>evRij(e,live)).join('')}`:'';
+const evHome=()=>{const{nu,straks}=evLijst(),q=l=>l.filter(e=>EVS[e.i].h).slice(0,3);
+return `<section class="panel">${evBlok(T('Nu live'),q(nu),true)}${evBlok(T('Binnenkort'),q(straks),false)}${nr('events','<svg viewBox="0 0 24 24"><path d="M6 1h3v3h6V1h3v3h4v18H2V4h4zM5 10v9h14v-9z"/></svg>',T('Alle events'),T('Kalender, aftellen en uitleg'))}</section>`};
+// Tijdlijn: een week terug tot vier weken vooruit, 46 px per dag. Een tik op een balk zet de uitleg eronder
+const EVPX=46;let evKeus='',evDoel='';const evSleutel=e=>e.i+'_'+e.a;
+const evGekozen=()=>{const l=evAl().filter(e=>!EVS[e.i].v&&e.z>Date.now());return evAl().find(e=>evSleutel(e)===evKeus)||l.find(evLive)||l[0]};
+const evInfo=()=>{const e=evGekozen(),live=evLive(e),weg=e.z<=Date.now();return `<p><b>${T(e.n)}</b><small>${weg?`${T`Afgelopen op ${evDag(e.z)}`}`:`${evWanneer(e,live)}, ${evTijd(e,live)}`}</small></p><p>${T(e.t)}</p>${evLink(e)}`};
+const evLijn=()=>{const v=new Date();v.setHours(0,0,0,0);const dag=i=>new Date(v.getFullYear(),v.getMonth(),v.getDate()+i),van=+dag(-7),n=36,tot=+dag(29),x=t=>(t-van)/864e5*EVPX,rijen=[],keus=evSleutel(evGekozen());
+const balken=evAl().filter(e=>!EVS[e.i].v&&e.z>van&&e.a<tot).map(e=>{const l=Math.max(0,x(e.a)),b=Math.min(n*EVPX,x(e.z))-l,ruim=b>=128;let r=rijen.findIndex(q=>q<=l);if(r<0)r=rijen.length;rijen[r]=l+Math.max(b,ruim?0:b+120)+6;
+return `<button class="eb${evLive(e)?' live':''}${e.z<=Date.now()?' weg':''}" style="left:${l}px;width:${b-4}px;top:${34+r*44}px;--k:${EVS[e.i].c}" data-evk="${evSleutel(e)}" aria-pressed="${evSleutel(e)===keus}" aria-label="${T(e.n)}, ${evDag(e.a)} ${T`tot`} ${evDag(e.z)}"><span${ruim?'':' class="uit"'}>${ruim?'':`<img src="img/${EVS[e.i].p}.png" alt="">`}<b>${evKort(e)}</b></span></button>`}).join('');
+return `<div class="lijn" id="evlijn" tabindex="0" role="group" aria-label="${T`Tijdlijn van events`}"><div style="width:${n*EVPX}px;height:${34+rijen.length*44}px">${[...Array(n)].map((_,i)=>{const d=dag(i-7);return `<span class="dg${i===7?' nu':''}" style="left:${i*EVPX}px">${d.getDate()===1||!i?d.toLocaleDateString(LAND,{day:'numeric',month:'short'}):d.getDate()}</span>`}).join('')}<i class="streep" style="left:${x(Date.now())}px"></i>${balken}</div></div>`};
+const evKlok=()=>{const l=evAl(),w={'raid-weekend':[T('Eindigt over'),T('Begint over')],'clan-games':[T('Eindigt over'),T('Begint over')],trader:[T('Nieuw aanbod over')],ranked:[T('Week sluit over'),T('Week begint over')],seizoen:[T('Eindigt over')],'cwl-in':[T('Inschrijven sluit over'),T('Inschrijven begint over')]};
+return Object.keys(w).map(i=>{const e=l.find(e=>e.i===i&&e.z>Date.now()),live=evLive(e);return[e,live,w[i][live?0:1]||w[i][0]]}).sort((a,b)=>(a[1]?a[0].z:a[0].a)-(b[1]?b[0].z:b[0].a)).map(([e,live,wat])=>{
+const s=`<div>${evPic(e.i)}<h3>${e.i==='cwl-in'?'Clan War League':evKort(e)}</h3></div><small>${wat}</small>${evTijd(e,live,true)}<small>${wanneer(live?e.z:e.a)}</small>`;return EVP[e.i]?`<a class="ek kan" href="#event-${e.i}">${s}</a>`:`<div class="ek">${s}</div>`}).join('')};
+const evWeek=()=>{const{nu,straks}=evLijst(),l=[...nu,...straks.filter(e=>e.a-Date.now()<7*864e5)].filter(e=>EVS[e.i].w.includes(evDoel)&&e.i!=='sier');
+return l.map(e=>{const live=evLive(e),s=`<div class="ep" style="--k:${EVS[e.i].c}">${evPic(e.i)}<span class="${live?'pil live':'pil'}">${evTijd(e,live)}</span></div><div class="et"><h3>${T(e.n)}</h3><small>${evDag(e.a)} ${T`tot`} ${evDag(e.z)}</small>${live?`<span class="meet"><i style="width:${Math.round((Date.now()-e.a)/(e.z-e.a)*100)}%"></i></span>`:''}<p>${T(e.t)}</p>${EVP[e.i]?`<span class="el">${T`Bekijk uitleg`}</span>`:''}</div>`;return EVP[e.i]?`<a class="ec" href="#event-${e.i}">${s}</a>`:`<div class="ec">${s}</div>`}).join('')};
+const evAlles=()=>{const{nu,straks}=evLijst(),se=evAl().find(e=>e.i==='seizoen'&&evLive(e)),bekend=new Date(se.a).toISOString().slice(0,7)===EVBIJ.m,maand=new Date(se.a).toLocaleDateString(LAND,{month:'long',year:'numeric',timeZone:'UTC'});
+return `<header class="panel strip"><div class="hh"><img class="ehero" src="img/yeti.png" alt=""><div><p class="dim">${T`Events in ${maand}`}</p><h1>${bekend?EVBIJ.s:'Events'}</h1><p class="lead">${T`Zie wat nu loopt, wat eraan komt en wat je ermee kunt.`}</p></div></div>
+<div class="es"><p><b class="gr">${nu.filter(e=>!EVS[e.i].v).length}</b>${T`nu live`}</p><p><b>${straks.filter(e=>e.a-Date.now()<7*864e5).length}</b>${T`binnen een week`}</p><p><b>${evTijd({z:se.z,d:1},true,true)}</b>${T`seizoen over`}</p></div></header>
+<section class="panel"><div class="th"><span>${T`In één oogopslag`}</span><span>${evDag(Date.now())}</span></div>${evLijn()}<div class="ei2" id="evinfo" aria-live="polite">${evInfo()}</div></section>
+<h2 class="ekop">${T`Volgende op de klok`}</h2><div class="eg">${evKlok()}</div>
+<h2 class="ekop">${T`Wat doe je deze week?`}</h2><div class="seg" role="group" aria-label="${T`Kies je doel`}">${[['',T('Alles')],['u',T('Upgraden')],['b',T('Beloningen')],['c',T('Clan')]].map(([k,n])=>btn('evd',k,n,k===evDoel)).join('')}</div><div class="er" id="evweek" tabindex="0" role="group" aria-label="${T`Wat doe je deze week?`}">${evWeek()}</div>`};
+const evPagina=i=>{const p=EVP[i],l=evAl().filter(e=>e.i===i),e=l.find(e=>e.z>Date.now()),live=e&&evLive(e),r=p.r&&new Date((e||{a:0}).a).toISOString().slice(0,7)===p.r.m?p.r.l:null;
+return `<a class="knop stil" href="#events" style="margin:0">${T`Alle events`}</a>
+<header class="panel strip pad" style="--k:${EVS[i].c}"><div class="kopev">${evPic(i)}<h1>${T(p.n)}</h1></div>${e?`<p class="edat">${evDag(e.a)} ${T`tot`} ${evDag(e.z)}${e.k?`, ${T`verwacht`}`:''}</p><p><span class="pil${live?' live':''}">${live?'Live, ':''}${evTijd(e,live)}</span></p>${live?`<span class="meet"><i style="width:${Math.round((Date.now()-e.a)/(e.z-e.a)*100)}%"></i></span>`:''}`:`<p class="edat">${T`Nu geen datum bekend`}</p>`}<p class="lead">${T(p.z)}</p></header>
+${r?`<section class="panel"><div class="th"><span>${T`Beloningen per stap`}</span><span>${T`Punten van je clan`}</span></div>${r.map(([n,...b],q)=>`<div class="stp"><span class="num">${q+1}</span><div>${b.map(x=>`<span class="chip">${T(x)}</span>`).join('')}</div><b class="goud">${nl(n,0)}</b></div>`).join('')}<p class="note">${T`Je kiest één beloning per stap. Goud, elixir en Dark Elixir zijn een deel van je Treasury. Het bord in het spel is leidend.`}</p></section>`:''}
+<section class="panel pad art"><h2>${T`Feiten`}</h2><dl>${p.f.map(([a,b])=>`<div><dt>${T(a)}</dt><dd>${T(b)}</dd></div>`).join('')}</dl></section>
+<section class="panel pad art"><h2>${T`Zo werkt het`}</h2>${stappen(p.s)}</section>
+<section class="panel pad"><h2>${T`Slim aanpakken`}</h2><ul class="kort">${p.k.map(x=>`<li>${T(x)}</li>`).join('')}</ul></section>
+${p.x.length?rij(T('Veelgemaakte fouten'),p.x):''}
+<section class="panel"><div class="th"><span>${T`Lees ook`}</span></div>${p.g.map(i=>guideRij(GUIDES.find(x=>x.i===i))).join('')}</section>
+<p class="small">${T`Nagekeken op ${datum(+new Date(EVBIJ.op+'T12:00'))}. Gebruikte bronnen:`} ${p.b.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ')}.</p>`};
+// Elke minuut alleen de teksten bijwerken. Begint of eindigt er iets, dan de hele pagina opnieuw
+let evStand='';const evNu=()=>evAl().filter(evLive).map(evSleutel).join()+new Date().getDate();
+const evNaSchuif=()=>{evStand=evNu();const l=document.getElementById('evlijn');if(l)l.scrollLeft=6*EVPX};
+const evTik=()=>{if(!document.querySelector('[data-evt]'))return;if(evStand!==evNu()&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return show(true);
+for(const e of document.querySelectorAll('[data-evt]')){const[t,l,d,k]=e.dataset.evt.split(',').map(Number);e.textContent=evTekst(t,!!l,d,!!k)}};
 // ── Home ── Staat of valt met één afspraak: niets zelf bijhouden. Alleen wat Supercell geeft (prof), nooit gebouwen, builders of timers uit de tracker
 const KROON='<svg viewBox="0 0 24 24" style="fill:var(--gold)" hidden><path d="M2 7l5 4 5-8 5 8 5-4-2 12H4zM4 20.500h16V22H4z"/></svg>',KOLF='<svg viewBox="0 0 24 24" hidden><path d="M11 2h2v5h-2zM5 5l1.500-1.500L10 7 8.500 8.500zM19 5l-1.500-1.500L14 7l1.500 1.500zM9 9h6v2l4 8a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l4-8z"/></svg>',HAMER='<svg viewBox="0 0 24 24"><path d="M14.500 2.500 21 9l-2.500 2.500-2-2L8 18l1 1-2.500 2.500-4-4L5 15l1 1 8.500-8.500-2.500-2.500z"/></svg>';
 const LOKAAL='Archer Queen,Balloon,Dragon,Dragon Rider,Electro Dragon,Giant,Hog Rider,Lava Hound,Root Rider,Thrower,Witch,Yeti'.split(',');
@@ -1399,17 +1545,21 @@ const homeStart=()=>`<section class="panel strip"><div class="hh" style="min-hei
 <div class="pad" style="border-top:1px solid var(--line)"><h2>${T`Haal je dorp op`}</h2><p class="small">${T`Dit doe je één keer. Daarna haalt de app je niveaus vanzelf op. Het ID staat in het spel onder je naam op je profiel.`}</p>${idVak(T('Haal mijn dorp op'))}</div></section>
 <section class="panel pad"><h2>${T`Of kies je Town Hall`}</h2><div class="keus">${levels.slice().reverse().map(l=>`<button data-go="${l}" aria-label="Town Hall ${l}"><img src="img/th${l}.png" alt="">${l}</button>`).join('')}</div></section>
 <section class="panel"><div class="th"><span>${T`Eerst rondkijken`}</span></div>${nr('legers','<img src="img/dragon.png" alt="">',T('Alle legers'),T('Met uitleg per stap'))}${nr('bouwer',HAMER,'Builder Base',T('Van BH2 tot je zesde builder'))}</section>`;
+const evDeel=()=>`${evHome()}`;
 const homeNieuws=()=>`<section class="panel"><div class="th"><span>${T`Nieuw in het spel`}</span></div>${guideRij(GUIDES.find(g=>g.i==='nieuws'))}</section>`;
-const home=()=>{const w=bases.length>1?balkBases():'',b=deze();if(!b.tag)return w+homeStart()+homeNieuws();
+const home=()=>{const w=bases.length>1?balkBases():'',b=deze();if(!b.tag)return w+homeStart()+evDeel()+homeNieuws();
 const p=get('prof'),v=profB(),t=v?v.t:TH[b.th]?+b.th:th;
 return `${w}<section class="panel strip"><div class="hh"><img src="img/th${t}.png" alt=""><div><h1 class="naam">${esc(noem(b))}</h1><p class="dim" style="font-size:15px;font-weight:600">Town Hall ${t}</p>${p?.lg?`<p class="lg">${logo({large:p.ic})}<span>${esc(p.lg)}</span></p>`:''}</div></div></section>
 ${v?`<section class="panel"><div class="th"><span>${T`Nu slim voor jou`}</span>${b.sync?`<span>${wanneer(b.sync)}</span>`:''}</div>${homeAdvies(v)}</section>`:`<section class="panel pad"><p role="status">${syncFout?T('Supercell is nu niet bereikbaar. Probeer het straks nog eens.'):T('Speler ophalen...')}</p>${syncFout?`<button class="knop" data-bij="1">${T`Opnieuw proberen`}</button>`:''}</section>`}
+${evDeel()}
 <div class="tweeling"><button class="panel tl" data-go="${t}"><span><h2>${T`Gids TH${t}`}</h2><small>${T`Legers en upgrades`}</small></span><img src="img/th${t}.png" alt=""></button>
 <button class="panel tl" data-rush="${t}"><span><h2>${T`Rushen`}</h2><small>${t<19?`${T`Snel naar TH${t+1}`}`:T('Bijwerken op TH19')}</small></span><img src="img/hog-rider.png" alt=""></button></div>${homeNieuws()}`};
 const pages={
 home(){return home()},
 advies(){const v=profB(),a=v&&deze().tag?advies(v):'';return a?`<a class="knop stil" href="#home" style="margin:0">${T`Terug naar Home`}</a>${a}`:home()},
 spelers(){return spelers()},
+events(){return `${evAlles()}
+<section class="panel pad"><p class="small" style="margin:0">${T`De dagen komen van Supercell. De uren komen van spelers en kunnen iets afwijken: de klok in het spel is leidend. Bij "verwacht" gaan we uit van het vaste patroon van elke maand.`}</p><p class="small">${T`Losse acties, zoals Hammer Jam, komen erbij zodra Supercell ze aankondigt. Laatst nagekeken op ${datum(+new Date(EVBIJ.op+'T12:00'))}.`}</p><p class="small">${T`Bronnen:`} <a href="https://supercell.com/en/games/clashofclans/blog/news/the-winter-hunt-has-begun/">Supercell</a>, <a href="https://clash.ninja/guides/when-are-the-next-ingame-events">Clash Ninja</a>, <a href="https://igitems.com/clashofclans/event-calendar">iGitems</a>.</p></section>`},
 dorp(){const d=TH[th];return `${bases.length>1?balkBases():''}${wereld('dorp')}${picker()}
 <header class="panel"><div class="pad"><div class="title"><h1>Town Hall ${th}</h1><span class="chip">${T(d.r[0])}</span></div><p class="lead">${T(GIDS[th].z)}</p>
 <div class="head"><p class="stat"><span>${T`Upgrades klaar`}</span><b id="cnt">${count()} / ${d.u.length}</b></p>${art(th)}</div></div>
@@ -1515,10 +1665,11 @@ const gd=GUIDES.find(g=>location.hash==='#guide-'+g.i);
 const m=location.hash.match(/^#th-(\d+)$/),av=location.hash.match(/^#advies(?:-(\w+))?$/);if(!keep&&av?.[1]==='leger')open.advies=true;
 if(m&&TH[m[1]]){th=+m[1];set('th',th)}
 const st=location.hash.match(/^#speler-(\w+)$/),tg=st&&tagVan(st[1]);
-const page=tg?'spelers':gd||location.hash.startsWith('#guide-')?'guides':av?'advies':m&&TH[m[1]]?'dorp':Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
+const ep=location.hash.match(/^#event-([\w-]+)$/)?.[1],ev=Object.hasOwn(EVP,ep||'')?ep:'';
+const page=tg?'spelers':ep?'events':gd||location.hash.startsWith('#guide-')?'guides':av?'advies':m&&TH[m[1]]?'dorp':Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
 const old=document.getElementById('pick')?.scrollLeft;
-app.innerHTML=tg?speler(tg):gd?guide(gd):pages[page]();
-document.querySelectorAll('nav a').forEach(a=>a.dataset.t===({dorp:'home',advies:'home',bouwer:'home',bhrush:'rushen',bhvoortgang:'voortgang'}[page]||page)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+app.innerHTML=tg?speler(tg):gd?guide(gd):ev?evPagina(ev):pages[page]();evNaSchuif();
+document.querySelectorAll('nav a').forEach(a=>a.dataset.t===({dorp:'home',advies:'home',events:'home',bouwer:'home',bhrush:'rushen',bhvoortgang:'voortgang'}[page]||page)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 if(page==='guides'&&!gd){document.getElementById('gq').value=gZoek;guideLijst()}
 if(page==='legers'){document.getElementById('q').value=query;results()}
 if(document.getElementById('pick')){const s=document.getElementById('pick'),b=s.querySelector('[aria-pressed=true]');s.scrollLeft=keep&&old!=null?old:b.offsetLeft-s.offsetLeft-s.clientWidth/2+24}
@@ -1537,6 +1688,8 @@ else if(d.weg){if(!confirm(`${T`${noem(deze())} en de voortgang ervan worden van
 for(const k of PER)localStorage.removeItem(plek(k));bases=bases.filter(x=>x.id!==basis);set('bases',bases);wissel(bases[0].id);show()}
 else if(d.th){th=+d.th;set('th',th);if(location.hash!=='#rushen'&&!location.hash.startsWith('#guide-'))history.replaceState(null,'','#th-'+th);show(true);refocus('th',th)}
 else if(d.gb){gBouw=+d.gb;set('gbouw',gBouw);show(true);refocus('gb',gBouw)}
+else if(d.evk){evKeus=d.evk;for(const x of document.querySelectorAll('[data-evk]'))x.setAttribute('aria-pressed',x===b);document.getElementById('evinfo').innerHTML=evInfo()}
+else if(d.evd!=null){evDoel=d.evd;for(const x of document.querySelectorAll('[data-evd]'))x.setAttribute('aria-pressed',x===b);const w=document.getElementById('evweek');w.innerHTML=evWeek();w.scrollLeft=0}
 else if(d.naar)location.hash=d.naar
 else if(d.bh){bh=+d.bh;set('bh',bh);show(true);refocus('bh',bh)}
 else if(d.bsub){bsub=d.bsub;set('bsub',bsub);show(true);refocus('bsub',bsub)}
@@ -1567,7 +1720,7 @@ if(!f.matches('.wz'))return;e.preventDefault();const v=f.elements,n=+f.dataset.n
 app.addEventListener('change',e=>{const d=e.target.dataset;if(d.kort){set(d.kort,+e.target.value);show(true)}else if(d.bob){const v=dorp(hier());v.bob=e.target.checked?1:0;sla(v);show(true)}});
 app.addEventListener('paste',e=>{if(e.target.id==='plak')setTimeout(()=>bewaar(e.target.value))});
 app.addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g)open[g]=e.target.open},true);
-const tik=()=>{if(document.hidden)return;if(dorp(hier())&&rustig())show(true);haalBij()};
+const tik=()=>{if(document.hidden)return;evTik();if(dorp(hier())&&rustig())show(true);haalBij()};
 document.addEventListener('visibilitychange',tik);setInterval(tik,6e4);
 app.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
 if(e.target.checked)done[k]=1;else delete done[k];gelijk(k);set('done',done);
