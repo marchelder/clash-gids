@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<title>Clash gids</title>
+<title>Clashplan</title>
 <meta name="claude:search" content="Een Nederlandstalige, onofficiële gids voor Clash of Clans, gemaakt voor de telefoon. Je kiest je Town Hall (2 tot en met 19) en ziet aanvalslegers, een afvinkbare upgradelijst en rushadvies. Er is ook een gids en een rushplan per Builder Hall (2 tot en met 10), met wat je op elk niveau doet voor de zesde builder. Er zijn ook tabbladen met alle legers, een rushplan en guides: losse artikelen over onderwerpen als funnels, clanoorlog, uitrusting en muren. Donker, met panelen, tabbladen en lavendelblauwe en gouden accenten, zoals een statistieksite voor games. Ook wel: CoC guide, strategy guide, rush guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0d0f10">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Clash gids">
+<meta name="apple-mobile-web-app-title" content="Clashplan">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0d0f10;--panel:#131619;--up:#1c2025;--line:#ffffff14;--ink:#e8e8e8;--dim:#a3a5a9;--acc:#a6b0f2;--gold:#ffd47d;--lav:#b79cf5;--ice:#8fd3f4;--groen:#6fdc9a}
@@ -200,7 +200,7 @@ a.knop{display:grid;place-items:center;text-decoration:none;text-align:center}.n
 </style>
 </head>
 <body>
-<header class="kopbalk"><div class="wrap top"><a href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 14 9 4h14l7 10z" fill="#a6b0f2"/><path d="M5 16h22v12H5z" fill="#fff"/><path d="M12 28v-5a4 4 0 0 1 8 0v5z" fill="#0d0f10"/></svg>Clash gids</a>
+<header class="kopbalk"><div class="wrap top"><a href="#home"><svg viewBox="80 80 352 352" aria-hidden="true"><path d="M346 166A127 127 0 1 0 346 346" fill="none" stroke="#a6b0f2" stroke-width="56" stroke-linecap="round"/><circle cx="352" cy="256" r="34" fill="#ffd47d"/></svg>Clashplan</a>
 <form class="zoek" id="zoek" role="search"><input class="veld" id="spq" type="search" placeholder="Speler-ID" aria-label="Speler-ID, het hekje staat er al" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="search"><button aria-label="Zoek speler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></button><div id="spvast" class="panel" hidden></div></form><button id="taal" class="mini" type="button" lang="en" aria-label="Switch to English">EN</button></div></header>
 <main id="app" class="wrap"></main>
 <footer class="wrap">
@@ -219,7 +219,7 @@ a.knop{display:grid;place-items:center;text-decoration:none;text-align:center}.n
 // Taal: nl of en. Zonder eigen keuze volgt de app de taal van het toestel; wie de app al gebruikte houdt Nederlands
 const TAAL=(()=>{try{const t=localStorage.getItem('cocgids:taal');if(t)return t==='en'?'en':'nl';
 const eerder=Object.keys(localStorage).some(k=>k.startsWith('cocgids:'))||/^nl/i.test(navigator.language||'nl');localStorage.setItem('cocgids:taal',eerder?'nl':'en');return eerder?'nl':'en'}catch{return'nl'}})();
-if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=18"><\/script>')}
+if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=19"><\/script>')}
 </script>
 <script>
 {
