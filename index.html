@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Clash gids</title>
-<meta name="claude:search" content="Een Nederlandstalige, onofficiële gids voor Clash of Clans, gemaakt voor de telefoon. Je kiest je Town Hall (2 tot en met 19) en ziet aanvalslegers, een afvinkbare upgradelijst en rushadvies. Er is ook een gids en een rushplan per Builder Hall (2 tot en met 10), met wat je op elk niveau doet voor de zesde builder. Er zijn ook tabbladen met alle legers, een rushplan en tips. Donker, met panelen, tabbladen en lavendelblauwe en gouden accenten, zoals een statistieksite voor games. Ook wel: CoC guide, strategy guide, rush guide.">
+<meta name="claude:search" content="Een Nederlandstalige, onofficiële gids voor Clash of Clans, gemaakt voor de telefoon. Je kiest je Town Hall (2 tot en met 19) en ziet aanvalslegers, een afvinkbare upgradelijst en rushadvies. Er is ook een gids en een rushplan per Builder Hall (2 tot en met 10), met wat je op elk niveau doet voor de zesde builder. Er zijn ook tabbladen met alle legers, een rushplan en guides: losse artikelen over onderwerpen als funnels, clanoorlog, uitrusting en muren. Donker, met panelen, tabbladen en lavendelblauwe en gouden accenten, zoals een statistieksite voor games. Ook wel: CoC guide, strategy guide, rush guide.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -93,10 +93,10 @@ ol p,.row p{color:#cdcecf}
 dl{margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));column-gap:28px}
 dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}dt{color:var(--dim)}dd{margin:0;font-weight:700;color:var(--ink);text-align:right}
 .two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
-.find{position:relative;margin-bottom:10px}
+.find{position:relative;margin-bottom:10px}.find:last-child{margin:0}
 .find svg{position:absolute;left:14px;top:14px;width:20px;fill:none;stroke:var(--dim);stroke-width:2}
-#q{width:100%;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 14px 0 44px;background:var(--bg);font-size:16px}
-#q::placeholder{color:var(--dim)}
+#q,#gq{width:100%;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 14px 0 44px;background:var(--bg);font-size:16px}
+#q::placeholder,#gq::placeholder{color:var(--dim)}
 #res{display:grid;gap:12px}
 footer{font-size:13px;color:var(--dim);padding-block:26px}footer p+p{margin-top:8px}
 
@@ -130,6 +130,17 @@ nav a[aria-current]{color:#fff;border-color:var(--acc)}nav a[aria-current] svg{c
 .inli{margin:12px -16px -13px}.uit li>.small{color:var(--dim);margin-top:8px}
 
 #taal{flex:none;width:44px;height:44px;padding:0;color:var(--acc)}
+/* guides */
+.gd{display:grid;grid-template-columns:1fr 14px;gap:12px;align-items:center;min-height:64px;padding:12px 16px;border-top:1px solid var(--line);text-decoration:none}
+.gd::after{content:"";width:8px;height:8px;border:solid var(--dim);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.gd p{color:#cdcecf;font-size:14px;margin-top:2px}.gd small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
+.art{display:grid;gap:12px;color:#cdcecf}.art>*{margin:0;max-width:66ch}.art h2{color:var(--ink)}.art dl{max-width:none;grid-template-columns:1fr}.art dt{color:#cdcecf;flex:0 1 auto}.art dd{flex:0 1 auto;max-width:60%}
+.art .breed div{display:block}.art .breed dt{color:var(--ink);font-weight:700}.art .breed dd{max-width:none;text-align:left;font-weight:400;color:#cdcecf}
+.kort{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.kort li{padding-left:18px;position:relative}.kort li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:2px;background:var(--gold)}
+.art a{text-decoration-color:var(--acc);text-underline-offset:3px}
+.kies{margin:0 0 4px 4px;font-weight:600}
+summary.duurs{grid-template-columns:1fr auto 14px}
+.tabel{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.tabel th{color:var(--dim);font-size:13px;text-align:right}.tabel td{border-top:1px solid var(--line);padding:8px 0;text-align:right}.tabel :is(td,th):first-child{text-align:left;font-weight:700}.tabel .hier td{color:var(--gold);font-weight:700}
 /* bases */
 .bases{flex-wrap:wrap}.bases button{flex:0 0 auto;padding:0 14px;max-width:220px;overflow:hidden;text-overflow:ellipsis}.bases small{font-weight:600;opacity:.75}
 .hek{display:block;position:relative}.hek::before{content:"#";position:absolute;left:13px;top:4px;line-height:46px;font-weight:700;color:var(--acc)}.hek .veld{padding-left:29px;text-transform:uppercase}.hek .veld::placeholder{text-transform:none}
@@ -168,13 +179,13 @@ a.knop{display:grid;place-items:center;text-decoration:none;text-align:center}.n
 <a href="#voortgang" data-t="voortgang"><svg viewBox="0 0 24 24"><path d="M3 13h4v8H3zM10 8h4v13h-4zM17 3h4v18h-4z"/></svg>Voortgang</a>
 <a href="#legers" data-t="legers"><svg viewBox="0 0 24 24"><path d="M3 2l1 5 7 7-3 3 2 2 2-2 4 4 3-3-4-4 2-2-2-2-3 3-7-7z M21 2l-5 1-3 3 4 4 3-3z"/></svg>Legers</a>
 <a href="#rushen" data-t="rushen"><svg viewBox="0 0 24 24"><path d="M14 1 4 14h6l-2 9 11-14h-7z"/></svg>Rushen</a>
-<a href="#tips" data-t="tips"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.700V17h8v-2.300A7 7 0 0 0 12 2zM8 19h8v1.500a2 2 0 0 1-2 1.500h-4a2 2 0 0 1-2-1.500z"/></svg>Tips</a>
+<a href="#guides" data-t="guides"><svg viewBox="0 0 24 24"><path d="M2 4c4-1 7 0 9 2v14c-2-2-5-3-9-2zM22 4c-4-1-7 0-9 2v14c2-2 5-3 9-2z"/></svg>Guides</a>
 </div></nav>
 <script>
 // Taal: nl of en. Zonder eigen keuze volgt de app de taal van het toestel; wie de app al gebruikte houdt Nederlands
 const TAAL=(()=>{try{const t=localStorage.getItem('cocgids:taal');if(t)return t==='en'?'en':'nl';
 const eerder=Object.keys(localStorage).some(k=>k.startsWith('cocgids:'))||/^nl/i.test(navigator.language||'nl');localStorage.setItem('cocgids:taal',eerder?'nl':'en');return eerder?'nl':'en'}catch{return'nl'}})();
-if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=14"><\/script>')}
+if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=15"><\/script>')}
 </script>
 <script>
 {
@@ -466,47 +477,200 @@ const PLAN={
 };
 // Hoogste niveaus per Town Hall: kampplaatsen, Hero Hall, Blacksmith, Pet House, Archer Queen
 const MAX={3:[70],4:[80,1],5:[135],6:[150],7:[200],8:[200,2,1,0,10],9:[220,3,2],10:[240,4,3],11:[260,5,4],12:[280,6,5,0,65],13:[300,7,6,0,75],14:[300,8,7,4,85],15:[320,9,8,8,90],16:[320,10,9,10,95],17:[340,11,10,11,100],18:[352,12,10,12,110],19:[352,13,10,12,115]};
-const TIPS=[
-['Net op een nieuwe Town Hall',[
-['Gebruik de tijdelijke boost','Na elke Town Hall vechten je troepen en spreuken een tijdje op het maximum van je nieuwe niveau. Dat duurt 3 dagen op TH4 tot 6, 4 dagen op TH7 tot 9 en 5 dagen vanaf TH10. Val in die dagen veel aan.'],
-['Zet het lab als eerste aan','Tijdens de boost merk je niet dat je onderzoek achterloopt. Is het lab klaar als de boost stopt, dan verlies je het minst.'],
-['Plaats alles wat nieuw is','Een nieuw gebouw helpt vanaf de eerste dag. Een upgrade maakt een bestaand gebouw maar een beetje sterker.'],
-['Kijk wat al klaar is','Sommige gebouwen krijgen op jouw niveau geen upgrade. Bij Mijn TH staan de hoogste niveaus onder Upgrades.']]],
-['Buit halen',[
-['Zoek volle collectors','Staan de collectors aan de rand en zien ze er vol uit, dan haal je veel op met een klein leger.'],
-['Sneaky Goblins vanaf TH11','Ze zijn de eerste seconden onzichtbaar en gaan recht op buit af. Je Goblin moet minstens niveau 6 zijn.'],
-['Troepen trainen is gratis','Je betaalt geen elixir meer voor troepen en spreuken. Aanvallen kost je dus alleen tijd.'],
-['Stop niet te vroeg','Haal minstens één ster. Daarmee tel je mee voor de Star Bonus van die dag.']]],
-['Verdedigen',[
-['Zware verdediging in het midden','Zet Inferno Towers, de Eagle Artillery en je Clan Castle waar aanvallers pas laat komen.'],
-['Niet alles bij elkaar','Staan twee zware torens naast elkaar, dan zet één Freeze ze allebei stil.'],
-['Verspreid je Air Defenses','Dan kan een aanvaller er met spreuken niet twee tegelijk raken.'],
-['Vul je Clan Castle','Ook in verdediging vechten gedoneerde troepen mee. Een lege Clan Castle maakt een aanval veel makkelijker.']]],
-['Aanvallen',[
-['Maak altijd eerst een funnel','Haal links en rechts van je aanvalspunt de buitenste gebouwen weg. Anders lopen je troepen om de basis heen in plaats van erin.'],
-['Bekijk de basis voordat je begint','Zoek de Air Defenses, Inferno Towers, de Town Hall en de Clan Castle. Kies de kant waar je de belangrijkste snel bereikt.'],
-['Oefen één leger','Eén leger dat je goed kent levert meer sterren op dan vijf halve. Upgrade ook alleen de troepen van dat leger, dat scheelt veel labtijd.'],
-['Oefen zonder risico','Gebruik Friendly Challenges in je clan. Die tellen niet mee voor je sterren, dus je kunt vrij proberen.']]],
-['Upgraden',[
-['Aanval vóór verdediging','Met een sterke aanval haal je meer buit, en daarmee betaal je de rest. Volgorde: lab en Hero Hall, kampen en Clan Castle, verdediging, muren. Laat je helden intussen steeds doorlopen.'],
-['Laat nooit een builder stilstaan','Bouwtijd is schaarser dan goud. Spreid upgrades, zodat niet alles op hetzelfde moment klaar is. Gebruik muren om overgebleven buit weg te werken.'],
-['Gems: eerst builders','Spaar gems voor extra builders. Versnel geen upgrades met gems. De zesde builder verdien je via de Builder Base. Hoe dat het snelst gaat, lees je bij <a href="#bhrush">Rushen in de Builder Base</a>.'],
-['Boeken op de langste upgrades','Een Book maakt een upgrade meteen af, ongeacht de duur. Op een korte upgrade is het zonde.'],
-['Laat builders niet tegelijk klaar zijn','Zorg dat er elke dag of anderhalve dag één vrijkomt. Dan heb je steeds tijd om de volgende upgrade bij elkaar te halen.'],
-['Muren zijn voor wat je over hebt','Ze kosten geen bouwtijd, maar je hebt er wel even een vrije builder voor nodig. Zit je opslag bijna vol? Verbeter dan eerst een paar muren en zet de builder daarna aan zijn volgende upgrade. Met Wall Rings heb je geen vrije builder nodig.']]],
-['Nieuw sinds november 2026',[
-['Squads','Vaste groepen troepen die je met één tik neerzet, vanaf TH8. Je krijgt meer troepen per plaats dan bij losse inzet. Elke Town Hall geeft een nieuwe squad. Je kunt ze niet doneren.'],
-['Star Bonus','Hangt niet meer aan je Ranked-league maar aan je Town Hall. Vijf sterren per dag geeft de volle bonus, inclusief ore. Hij spaart tot 48 uur op.'],
-['Goedkopere upgrades','Ongeveer 230 niveaus van troepen, spreuken, helden, huisdieren en Guardians zijn aangepast. De meeste zijn goedkoper en sneller geworden.'],
-['Eén niveau voor het Town Hall-wapen','Het wapen van TH17 heeft geen losse upgrades meer. Volg dus geen oude gidsen die daar goud voor sparen.'],
-['Ore kost minder gems','Shiny Ore is ongeveer gehalveerd, Glowy ging van 5 naar 3 gems en Starry van 35 naar 20.']]],
-['Helden en ore',[
-['Ore niet verspreiden','Kies per held twee stukken uitrusting en stop al je ore daarin. Begin met de Archer Queen, Grand Warden en Royal Champion.'],
-['Starry Ore is het schaarst','Gebruik het alleen voor uitrusting die je in elk gevecht draagt.'],
-['Hoe hoog kan uitrusting?','Gewone uitrusting gaat tot niveau 18, vanaf Blacksmith 7. Epische gaat tot 27, vanaf Blacksmith 9.'],
-['Epische stukken: denk na bij 18','Van 18 naar 27 kost 370 van de 480 Starry Ore. Ga alleen verder met een stuk dat je altijd draagt.'],
-['Goede eerste keuzes','Eternal Tome voor de Warden, Electro Boots voor de Royal Champion en Spiky Ball voor de King. Die passen in bijna elk leger.'],
-['Clan War levert ore op','Zoek een actieve clan die vaak oorlog voert. Zo groeit je uitrusting sneller dan met alleen de Star Bonus.']]]
+// ── Guides ── losse artikelen op #guide-<i>. i: vaste naam in de link, c: groep, h: vanaf welke Town Hall het nuttig is, t: titel, z: samenvatting, k: in het kort, d: [kop, ...blokken], f: veelgemaakte fouten, l: lees ook, b: bronnen
+// Blokken: {p: alinea}, {s: genummerde stappen}, {r: tabel}, {x: tabel uit de gegevens hierboven (held, uitrusting, dier) of de rekenhulp 'duur', die zonder kop staat. 'rushtijd': bouwtijd van de Town Halls bij elkaar}. Nieuwe tekst krijgt ook een regel in en.js. Verander i niet: links van anderen gaan dan stuk
+const GUIDES=[
+{i:'funnel',c:'Aanvallen',h:2,t:'Een funnel maken',
+z:'Zo lopen je troepen de basis in, en niet eromheen.',
+k:['Troepen lopen naar het dichtstbijzijnde gebouw, niet naar het midden.','Haal daarom eerst links en rechts van je aanvalspunt de buitenste gebouwen weg.','Stuur je hoofdleger pas als beide kanten open zijn.'],
+d:[['Waarom het werkt',{p:'De meeste troepen vallen aan wat het dichtst bij staat. Staan er aan de buitenkant nog gebouwen, dan buigen ze daarheen af en lopen ze een rondje om de basis. Zijn die gebouwen weg, dan is het volgende doel vanzelf iets in de basis.'},{p:'Troepen met een vast doel volgen een funnel minder goed. Giants, Hog Riders en Balloons gaan recht op verdediging af en slaan de rest over.'}],
+['Stap voor stap',{s:['Kies één plek om binnen te komen. Een kant is te vaag: wijs een stuk muur aan.','Zet links en rechts daarvan een kleine groep neer. Een held, een paar Wizards of een Baby Dragon per kant is vaak genoeg.','Wacht tot de buitenste gebouwen aan beide kanten weg zijn.','Zet één losse troep in het midden en kijk waar hij heen loopt. Gaat hij naar binnen, dan is je funnel goed.','Zet nu je hoofdleger in het midden neer.']}],
+['Hoe breed en hoe lang?',{p:'Maak de opening zo breed als je leger. Een smalle groep heeft aan weinig ruimte genoeg, een brede lijn Dragons heeft bijna een hele kant nodig.'},{p:'Je hebt drie minuten voor de hele aanval. Duurt je funnel langer dan ongeveer 30 seconden, dan kom je aan het einde vaak tijd tekort. Die grens is onze eigen vuistregel.'}]],
+f:[['Te vroeg je hoofdleger inzetten','Er staat dan nog één gebouw aan de rand, en precies daar loopt de helft naartoe.'],['Eén kant vergeten','Je leger buigt dan als geheel af naar de kant die nog dicht zit.'],['Te veel troepen aan de funnel uitgeven','Wat aan de rand vecht, helpt je niet in het midden. Gebruik zo weinig mogelijk.']],
+l:['drie-sterren','spreuken','squads'],b:[['TrophyCoach','https://trophycoach.com/clash-of-clans/guides/how-to-three-star-in-war']]},
+{i:'drie-sterren',c:'Aanvallen',h:2,t:'Van twee naar drie sterren',
+z:'Kijken, plannen en op tijd opruimen. Daar gaat de derde ster meestal mis.',
+k:['Kies vooraf waar je begint én waar je eindigt.','Bewaar 3 tot 5 snelle troepen voor de laatste hoeken.','Oefen één leger. Dat levert meer op dan vijf legers die je half kent.'],
+d:[['Bekijk eerst de basis',{s:['Zoek de Town Hall en de Clan Castle.','Zoek wat jouw leger stopt: Air Defenses voor een luchtleger, Inferno Towers en Scattershots voor de grond.','Kies de kant waar je de gevaarlijkste gebouwen snel bereikt. Je leger is in het begin op zijn sterkst.','Wijs de hoek aan waar de aanval eindigt. Daar heb je straks opruimers nodig.']}],
+['Reken af met de Clan Castle',{p:'Troepen uit de Clan Castle van je tegenstander vallen je leger van achteren aan. Lok ze met één goedkope troep naar buiten, weg van de verdediging, en maak ze af met een Poison Spell en een paar troepen. Loopt een sterke held er toch langs, dan mag die het doen.'}],
+['Begin op tijd met opruimen',{p:'TrophyCoach bekeek 12.593 oorlogsaanvallen van oktober en november 2026. Meer dan de helft van de aanvallen met twee sterren en minstens 90 procent schade liep na 2 minuten en 50 seconden nog. Die spelers hadden dus tijd tekort, geen kracht.'},{p:'Stuur je opruimers daarom terwijl het midden nog bezig is. Archers, Minions en Goblins zijn snel en kosten weinig ruimte. Wacht wel tot er geen verdediging meer op die hoek schiet.'}],
+['Leer van elke aanval',{p:'Kijk een mislukte aanval terug en zoek het eerste moment waarop het anders liep dan je plan. Dat is je oefenpunt, niet wat daarna gebeurde. Met een Friendly Challenge in je clan oefen je zonder risico, want die telt niet mee.'}]],
+f:[['Alles in één keer inzetten','Dan kun je niets meer bijsturen als er iets misgaat.'],['Steeds van leger wisselen','Elk leger vraagt oefening en labtijd. Blijf bij één leger tot het goed gaat.']],
+l:['funnel','spreuken','clanoorlog'],b:[['TrophyCoach','https://trophycoach.com/clash-of-clans/guides/how-to-three-star-in-war']]},
+{i:'spreuken',c:'Aanvallen',h:5,t:'Spreuken op het juiste moment',
+z:'Welke spreuk doet wat, en wanneer gooi je hem?',
+k:['Gooi een spreuk als de schade begint, niet zo vroeg mogelijk.','Mik vóór je troepen. Zij lopen door terwijl de spreuk landt.','Bewaar altijd één spreuk voor het moeilijkste stuk.'],
+d:[['Sterker en langer leven',{r:[['Healing Spell, vanaf TH6','Waar veel verdediging tegelijk schiet'],['Rage Spell, vanaf TH7','Net voor het zwaarste gevecht'],['Haste Spell, vanaf TH9','Balloons sneller naar hun doel'],['Invisibility Spell, vanaf TH11','Op een held die bijna valt'],['Heroic Spell, vanaf TH17','Minder schade en door muren lopen']]}],
+['De basis zwakker maken',{r:[['Lightning Spell, vanaf TH5','Een Air Defense vooraf weghalen'],['Poison Spell, vanaf TH8','Op Clan Castle-troepen en helden'],['Earthquake Spell, vanaf TH8','Muren openen, en samen met Lightning'],['Freeze Spell, vanaf TH9','Op wat je leger nu aan het doden is'],['Jump Spell, vanaf TH9','Grondtroepen over de muren'],['Overgrowth Spell, vanaf TH12','Een heel deel van de basis stilzetten']]}],
+['Freeze goed gebruiken',{p:'Freeze is de spreuk waarmee je een fout nog kunt redden. Kijk niet naar je troepen maar naar wat ze raakt. Een Inferno Tower die je helden vasthoudt is bijna altijd het beste doel. Staan twee zware torens naast elkaar, dan zet één Freeze ze allebei stil.'}],
+['Invisibility heeft een valkuil',{p:'Een onzichtbare held kan niet worden aangewezen, maar is niet onkwetsbaar. Schade die een gebied raakt gaat gewoon door. Gebruik de spreuk om een Inferno Tower te laten loslaten, niet om door een regen van Mortars te lopen.'}]],
+f:[['Twee keer Rage op dezelfde plek','Ze versterken elkaar niet. Leg ze achter elkaar op de looproute.'],['Heal gooien als je troepen al bijna dood zijn','De spreuk geneest beetje bij beetje. Leg hem neer als ze het gevecht in lopen.'],['Met spreuken over eindigen','Een spreuk die je bewaart, levert niets op. Gebruik de laatste om tijd te winnen.']],
+l:['drie-sterren','funnel','squads'],b:[['TrophyCoach','https://trophycoach.com/clash-of-clans/guides/how-to-three-star-in-war']]},
+{i:'squads',c:'Aanvallen',h:8,t:'Squads: groepen in één tik',
+z:'Vaste groepen troepen die samen minder ruimte kosten. Nieuw sinds november 2026.',
+k:['Je krijgt meer troepen per plaats dan bij losse inzet.','Je speelt er één vrij per Town Hall, vanaf TH8.','Je kunt Squads niet doneren.'],
+d:[['Hoe het werkt',{p:'Een Squad zet je met één tik neer. De troepen komen er in een vaste volgorde uit, zodat de sterkste vooraan loopt. Bij de Golem Witch Squad gaan de Golems dus eerst. De troepen hebben het niveau dat ze in jouw lab hebben. Heb je een troep nog niet, dan doet hij mee op niveau 1.'}],
+['Welke Squad krijg je wanneer?',{r:[['TH8: Barch','15 plaatsen'],['TH9: Giant Wizard','25 plaatsen'],['TH10: Wall Breaker','8 plaatsen'],['TH11: Minion','12 plaatsen'],['TH12: Balloon','16 plaatsen'],['TH13: Golem Witch','55 plaatsen'],['TH14: Hog Rider','48 plaatsen'],['TH15: Miner','48 plaatsen'],['TH16: Healer','70 plaatsen'],['TH17: P.E.K.K.A Titan','46 plaatsen'],['TH18: Dragon','85 plaatsen'],['TH19: Baby Dragon','26 plaatsen']]}],
+['Wanneer upgraden?',{p:'Tot TH19 hoeft dat niet: je Squads worden vanzelf sterker als je de gewone troepen upgradet. Op TH19 kan een Squad naar niveau 2 en krijgt hij een eigen vaardigheid. Begin met de Squad die je echt gebruikt, want één stap duurt daar ongeveer twee weken in het lab.'}]],
+f:[['Alle Squads op één punt zetten','Eén schot met gebiedsschade raakt dan alles. Verspreid ze langs de rand.'],['Een Squad kiezen met troepen die achterlopen','Troepen op niveau 1 vallen meteen om. Kijk eerst hoe ver ze in je lab zijn.']],
+l:['funnel','spreuken','nieuws'],b:[['Supercell','https://supercell.com/en/games/clashofclans/blog/release-notes/the-clash-of-titans-update-is-rolling-out/']]},
+{i:'clanoorlog',c:'Oorlog en competitie',h:2,t:'Clanoorlog uitgelegd',
+z:'Hoe een oorlog verloopt, wie je aanvalt en wat je eraan verdient.',
+k:['Je hebt twee aanvallen, elk op een andere basis.','Gebruik ze allebei. Een gemiste aanval is de duurste fout.','Val aan wie je zeker kunt verslaan, niet altijd je spiegelbeeld.'],
+d:[['Zo loopt een oorlog',{r:[['Voorbereiding','23 uur'],['Gevechtsdag','24 uur'],['Aanvallen per speler','2'],['Grootte','5 tegen 5 tot 50 tegen 50']]},{p:'Je krijgt een ster voor 50 procent schade, een voor de Town Hall en een voor alles. Van elke basis telt alleen de beste aanval. Bij evenveel sterren wint de clan met de meeste totale schade.'}],
+['In de voorbereiding',{s:['Zet je beste verdediging in de aparte oorlogsbasis.','Vul de Clan Castles van je clangenoten. Die staan los van je gewone Clan Castle.','Bekijk alvast twee bases en zeg in de chat welke jij pakt.','Start geen upgrade van een held die je nodig hebt.']}],
+['Wie val je aan?',{p:'Uit de cijfers van TrophyCoach over 12.593 oorlogsaanvallen (oktober en november 2026) blijkt hoeveel de Town Hall uitmaakt:'},{r:[['Eén Town Hall lager','76% drie sterren'],['Zelfde Town Hall','59% drie sterren'],['Eén Town Hall hoger','48% drie sterren'],['Twee of meer hoger','24% drie sterren']]},{p:'Kies dus de hoogste basis waarvan je denkt: dit lukt me bijna altijd. Is je eerste aanval klaar, bewaar de tweede dan voor een basis waar nog sterren liggen.'}],
+['Wat levert het op?',{p:'Goud, elixir en Dark Elixir gaan naar je Treasury. Bij winst krijg je alles, bij gelijkspel 75 procent en bij verlies de helft. Vanaf TH8 verdien je ook ore. Eén ster is daarvoor genoeg, dus ook een moeilijke basis levert ore op.'}]],
+f:[['Tot het laatste uur wachten','Dan is er geen tijd meer om een mislukte aanval op te vangen.'],['Een basis pakken die al drie sterren heeft','Dat levert je clan niets op, tenzij je alleen de buit nodig hebt.']],
+l:['cwl','drie-sterren','uitrusting'],b:[['1337wiki','https://clash-of-clans.1337wiki.com/clan-wars/'],['TrophyCoach','https://trophycoach.com/clash-of-clans/guides/how-to-three-star-in-war'],['1337wiki','https://clash-of-clans.1337wiki.com/hero-equipment/']]},
+{i:'cwl',c:'Oorlog en competitie',h:2,t:'Clan War Leagues (CWL)',
+z:'Elke maand zeven oorlogen op rij. Zo haal je de volle beloning.',
+k:['Je hebt per oorlog maar één aanval.','Met 8 sterren in de hele week krijg je alle medailles.','Inschrijven kan maar twee dagen, aan het begin van de maand.'],
+d:[['Hoe het werkt',{p:'Acht clans van ongeveer gelijke sterkte zitten in één groep. In acht dagen vecht je tegen alle zeven andere. Dag één is alleen voorbereiding, daarna is er elke dag een gevecht. Na afloop gaan de beste clans een league omhoog en de laagste omlaag.'},{p:'Je leider schrijft de clan in. Daarna ligt de lijst met spelers vast. Een clan speelt met 15 of 30 spelers per dag, en sinds februari 2026 ook met 5.'}],
+['Hoeveel medailles krijg je?',{p:'Dat hangt af van je league, de plaats van je clan en je eigen sterren:'},{r:[['0 sterren','20%'],['4 sterren','60%'],['8 sterren of meer','100%']]},{p:'Acht sterren is vier keer twee. Je hoeft dus niet elke dag drie sterren te halen. De leider deelt binnen 21 dagen nog extra medailles uit. Elke gewonnen oorlog geeft er één extra bonus bij.'}],
+['Klaar voor de week',{s:['Plan je helden. Een held die upgradet kan niet meevechten.','Kies een leger dat je al kent. Dit is geen week om te oefenen.','Val elke dag op tijd aan. Eén gemiste aanval kost je clan tot drie sterren.','Twijfel je? Ga voor zekere twee sterren in plaats van een gok op drie.']}]],
+f:[['Tijdens de week van clan wisselen','Wie na het inschrijven binnenkomt, kan deze maand niet meer meedoen.'],['Je helden net voor de start upgraden','Je mist ze dan misschien alle zeven dagen.']],
+l:['clanoorlog','ranked','magic-items'],b:[['ClashScout','https://clashscout.gg/news/clan-war-leagues-explained'],['ClashOS','https://www.clashos.in/guides/cwl-guide.html'],['1337wiki','https://clash-of-clans.1337wiki.com/clan-wars/']]},
+{i:'ranked',c:'Oorlog en competitie',h:7,t:'Ranked en leagues',
+z:'Elke week een toernooi tegen spelers uit jouw league.',
+k:['Je schrijft je elke week opnieuw in, vanaf TH7.','Zet je beste basis en een volle Clan Castle klaar vóór maandag.','In Ranked verlies je geen buit als je verdedigt.'],
+d:[['Zo loopt een week',{s:['Schrijf je in. Je komt in een groep van hooguit 100 spelers.','Het toernooi begint maandag om 17.00 uur UTC. In Nederland is dat 18.00 uur, en 19.00 uur in de zomertijd.','Op dat moment legt het spel je basis en je Clan Castle vast. Later wijzigen helpt die week niet meer.','Doe al je aanvallen. Hoeveel dat er zijn hangt af van je league.','Aan het einde gaat de top van je groep omhoog en de onderkant omlaag.']}],
+['Aanvallen per week',{r:[['Skeleton en Barbarian','6'],['Archer en Wizard','8'],['Valkyrie en Witch','10'],['Golem, P.E.K.K.A en Titan','12'],['Dragon','14'],['Electro','18']]},{p:'Daarboven begint de Legend League, met 24 aanvallen per week of meer.'}],
+['Hoe tel je punten?',{p:'Elk gevecht gaat om 40 trofeeën. Drie sterren geeft ze alle 40. Met twee sterren krijg je er 16 tot 32, afhankelijk van je schade. De verdediger krijgt de rest. Zo telt ook een sterke basis mee.'},{p:'Je kunt niet onder de vaste ondergrens van je Town Hall zakken. Even pauze nemen mag: pas na vier weken zonder Ranked ga je omlaag.'}],
+['Wat krijg je ervoor?',{p:'Sinds november 2026 worden je trofeeën aan het einde omgezet in Ranked Medals. Dat zijn er hooguit 500 in de laagste league en hooguit 3.500 net onder Legend. Je geeft ze uit in de Prestige Shop.'}]],
+f:[['Een basis openen om alleen te kijken','Ben je binnen, dan telt de aanval. Overslaan kan niet.'],['Aanvallen laten liggen','Je speelt tegen mensen met evenveel aanvallen. Elke gemiste aanval is 0 trofeeën.']],
+l:['buit','sterke-basis','drie-sterren'],b:[['1337wiki','https://clash-of-clans.1337wiki.com/leagues/'],['Supercell','https://supercell.com/en/games/clashofclans/blog/release-notes/the-clash-of-titans-update-is-rolling-out/']]},
+{i:'buit',c:'Buit en beloningen',h:2,t:'Snel buit halen',
+z:'Welke bases je kiest, waarmee je aanvalt en hoe je elke dag je bonus pakt.',
+k:['Haal elke dag 5 sterren voor je Star Bonus.','Zoek dorpen met volle collectors aan de rand.','Troepen trainen is gratis. Aanvallen kost je alleen tijd.'],
+d:[['De juiste basis kiezen',{p:'Kijk niet alleen naar het bedrag, maar ook naar waar het ligt. Zitten de collectors vol en staan ze buiten de muren, dan haal je veel op met een klein leger. Ligt alles diep in de basis, sla hem dan over. In een gewone aanval mag je zo vaak verder zoeken als je wilt.'}],
+['Waarmee val je aan?',{r:[['Tot en met TH6','Barbarians en Archers'],['TH7 tot en met TH10','Barbarians met Wall Breakers, of Baby Dragons'],['Vanaf TH11','Sneaky Goblins of Super Barbarians']]},{p:'Sneaky Goblins zijn de eerste seconden onzichtbaar en gaan recht op buit af. Je gewone Goblin moet dan minstens niveau 6 zijn.'}],
+['Star Bonus en snacks',{p:'Sinds november 2026 hangt je Star Bonus af van je Town Hall en niet meer van je league. Met 5 sterren krijg je goud, elixir, Dark Elixir en ore. Gewone aanvallen, Ranked en Revenge tellen mee. Oorlog en Friendly Challenges niet. Een gemiste dag is niet meteen weg: de bonus spaart tot 48 uur op.'},{p:'Bij 2 en bij 5 sterren krijg je ook een pakje snacks. Een Battle Bake verdubbelt, verdrievoudigt of verviervoudigt de buit van je volgende aanval. Gebruik hem dus op een volle basis. Laat snacks niet liggen: na een dag gaan ze vanzelf aan.'}],
+['Buit terughalen',{p:'Heeft iemand veel van je gestolen? Dan kun je tot 12 uur later via Revenge een kopie van zijn basis aanvallen. Geef je buit verder snel uit. Wat in een upgrade zit, kan niemand stelen.'}]],
+f:[['Stoppen zonder ster','Haal minstens 50 procent of de Town Hall. Elke ster telt voor je Star Bonus.'],['Sparen met volle opslag','Wat niet past, ben je kwijt. Doe eerst een muur of een kleine upgrade.']],
+l:['clan-capital','ranked','muren'],b:[['TrophyCoach','https://trophycoach.com/clash-of-clans/guides/clash-of-clans-star-bonus-magic-snacks-emotes-update-november-2026'],['Supercell','https://supercell.com/en/games/clashofclans/blog/release-notes/the-clash-of-titans-update-is-rolling-out/'],['1337wiki','https://clash-of-clans.1337wiki.com/leagues/']]},
+{i:'clan-capital',c:'Buit en beloningen',h:6,t:'Clan Capital en Raid Medals',
+z:'Zes aanvallen per weekend, en daarmee koop je magic items en ore.',
+k:['Raid Weekend is elk weekend, van vrijdag- tot maandagochtend.','Gebruik altijd al je aanvallen: 5, plus 1 extra.','Haal elke dag je gratis Capital Gold op in de Forge.'],
+d:[['Hoe een Raid Weekend werkt',{p:'Een leider, co-leider of elder zet het weekend aan. Je clan valt samen de hoofdstad van andere clans aan, wijk voor wijk. Schade blijft staan, dus de volgende speler gaat verder waar jij stopte.'},{r:[['Begin en einde','Vrijdag en maandag, 7.00 uur UTC'],['Aanvallen','5 per speler'],['Zesde aanval','Als jij een wijk afmaakt']]},{p:'7.00 uur UTC is in Nederland 8.00 uur, en 9.00 uur in de zomertijd.'}],
+['Zo krijg je meer medailles',{p:'Je aanvalsmedailles hangen af van wat de hele clan samen verdient, gedeeld door alle aanvallen, maal jouw aantal aanvallen. Zes keer aanvallen telt dus zwaarder dan één heel goede aanval. Daarnaast is er een beloning voor verdedigen, van hooguit 350. Die krijg je alleen als je zelf minstens één keer aanvalt.'}],
+['Waar geef je Raid Medals aan uit?',{p:'Bij de Trader. Ore is een goede keuze als je helden je leger dragen. Potions zijn goed als al je builders of je lab met lange upgrades bezig zijn. Je kunt hooguit 5.000 medailles bewaren.'},{p:'Capital Gold is iets anders: daarmee verbeter je samen de hoofdstad van je clan. Dat kost geen wachttijd.'}]],
+f:[['Zelf alles alleen willen doen','Een wijk hoeft niet in één keer kapot. Ruim op waar je clangenoot stopte.'],['Halverwege van clan wisselen','Je kunt per weekend maar voor één clan raiden.']],
+l:['magic-items','clanoorlog','buit'],b:[['1337wiki','https://clash-of-clans.1337wiki.com/clan-capital/'],['Clashboard','https://clashboard.gg/guides/raid-weekends']]},
+{i:'nieuwe-town-hall',c:'Upgraden',h:3,t:'De eerste week op een nieuwe Town Hall',
+z:'Wat je meteen neerzet, wat je start en wat kan wachten.',
+k:['Zet eerst alles neer wat nieuw is.','Start meteen iets in het lab.','Val de eerste dagen veel aan: je leger is tijdelijk sterker.'],
+d:[['Gebruik de tijdelijke boost',{p:'Na elke Town Hall vechten je troepen en spreuken een tijdje op het maximum van je nieuwe niveau.'},{r:[['TH4 tot en met TH6','3 dagen'],['TH7 tot en met TH9','4 dagen'],['Vanaf TH10','5 dagen']]},{p:'Is je lab klaar met een belangrijke troep als de boost stopt, dan merk je het minst van de overgang. Zet het lab daarom als eerste aan.'}],
+['In deze volgorde',{s:['Nieuwe gebouwen, vallen en muren neerzetten. Alles wat nieuw is helpt vanaf de eerste dag, en gebouwen heb je nodig om verder te mogen.','Laboratory upgraden, zodat je troepen verder kunnen.','Hero Hall, want die bepaalt hoe ver je helden mogen.','Army Camps en Clan Castle. Elke extra plaats helpt in elke aanval.','Pas daarna je verdediging, met de zware torens eerst.']}],
+['Spaar voordat je omhoog gaat',{p:'Kom aan met volle opslag en zoveel mogelijk vrije builders. Dan kun je dezelfde dag alles starten. Bewaar een Book voor de langste upgrade van je nieuwe niveau. Op de pagina <a href="#dorp">Mijn TH</a> zie je per Town Hall wat er nieuw is.'}]],
+f:[['Zoeken naar upgrades die er niet zijn','Sommige gebouwen krijgen op jouw niveau niets nieuws. Bij Mijn TH staan de hoogste niveaus onder Upgrades.'],['Met een kleine verdediging beginnen','Dat voelt snel, maar je leger verdient de buit voor al het andere.']],
+l:['builders','muren','helden'],b:[['TrophyCoach','https://trophycoach.com/clash-of-clans/guides/clash-of-clans-returning-player-guide-2026']]},
+{i:'hoe-lang',c:'Upgraden',h:2,t:'Hoe lang duurt je Town Hall?',
+z:'Reken per Town Hall uit hoeveel tijd en buit alles op max kost, met jouw aantal builders.',
+k:['Kies je Town Hall en je aantal builders. De rest rekent de app uit.','Met vijf builders duurt het lab vanaf TH7 langer dan al je bouwwerk.','Je hoeft niet alles op max te hebben om verder te gaan.'],
+d:[['',{x:'duur'}],
+['Zo lees je de cijfers',{p:'We gaan uit van een dorp dat op de vorige Town Hall helemaal af was. De tijd is het minimum: er staat nooit een builder stil en je hebt altijd genoeg buit. In het echt duurt het langer, want je slaapt ook en moet sparen.'},{p:'Er zit geen korting in van de Gold Pass of een event, en ook geen helpers of magic items. Ore voor uitrusting en Supercharges tellen niet mee. De bouw van de volgende Town Hall staat apart.'}],
+['Zo ben je sneller klaar',{s:['Vul eerst je builders aan. Van vier naar vijf builders scheelt een vijfde van de bouwtijd, en de zesde builder nog eens een zesde.','Laat het lab nooit leeg. Er is er maar één, dus daar helpt een extra builder niet.','Zet lange upgrades aan voor je gaat slapen en korte als je vaak speelt.','Bewaar Books en Hammers voor de langste upgrades uit de lijst hierboven.']}],
+['Moet echt alles op max?',{p:'Nee. Voor de volgende Town Hall moeten alleen de nieuwe gebouwen er staan en een paar verplichte upgrades klaar zijn. Lab, helden en legergebouwen leveren het meest op. De laatste niveaus van je verdediging en je muren kunnen wachten. Bij <a href="#rushen">Rushen</a> staat per Town Hall wat verplicht is.'}]],
+f:[['Wachten tot ook de laatste muur klaar is','Muren kosten vaak meer buit dan een groot deel van de rest samen. Doe ze met wat je over hebt.'],['Alle lange upgrades tegelijk starten','Dan komen al je builders ook tegelijk vrij en kom je buit tekort.']],
+l:['builders','muren','magic-items'],b:[['ClashOS','https://www.clashos.in/guides/how-long-to-max-coc-2026.html']]},
+{i:'rush-alt',c:'Upgraden',h:2,t:'Een alt-account rushen',
+z:'De snelste route voor je tweede account, en waar je het best stopt.',
+k:['Bepaal eerst waar je alt voor is. Dat bepaalt waar je stopt.','Ga zonder omwegen naar TH11. Daar krijg je Sneaky Goblins en de Grand Warden.','Upgrade alleen je leger en wat verplicht is. De rest zet je neer en laat je staan.'],
+d:[['Waarom rushen bij een alt wel slim is',
+{p:'Op je hoofdaccount is een zwakke basis vervelend. Op een alt maakt dat weinig uit: je verliest wat buit, maar je hebt er minder tijd voor nodig. Je weet ook al hoe je moet aanvallen, en dat is precies wat nieuwe spelers met een gerushte basis missen.'},
+{p:'Rushen betekent niet zomaar op de Town Hall tikken. Je slaat je verdediging over, niet je aanval. Loopt je leger ook achter, dan haal je geen buit meer en sta je stil.'}],
+['Waar is je alt voor?',
+{r:[['Buit en oefenen','Stop op TH11'],['Doneren aan je hoofdaccount','Stop op TH13 of TH14'],['Oorlog en CWL','Door naar TH18 of TH19']]},
+{p:'Dit is ons advies, geen regel uit het spel. Weet je het nog niet? Ga dan naar TH11 en kies daar.'}],
+['De route',{s:['TH2 tot en met TH7: zet alles neer en ga meteen door. Upgrade alleen Army Camps, Barracks, Laboratory en Clan Castle.','TH8 tot en met TH10: speel de Archer Queen vrij en laat haar steeds upgraden. De Hero Hall moet op elk niveau mee, anders mag je niet verder.','TH11: eerste tussenstop. Speel de Grand Warden vrij en breng je Goblins naar niveau 6 of hoger voor Sneaky Goblins. Vanaf hier haal je makkelijk buit.','TH12 tot en met TH15: kort blijven. Speel op TH13 de Royal Champion vrij, bouw op TH14 het Pet House en haal op TH15 de Dragon Duke.','TH16 en TH17: hier lopen rushers vast. De Eagle Artillery en een aantal Cannons en Archer Towers zijn verplicht. Begin daar op dag één aan.','TH18: maak je aanval af voordat je verdergaat. TH19 geeft vooral hogere niveaus, dus zonder goed leger heb je er weinig aan.']},
+{p:'Bij <a href="#rushen">Rushen</a> vind je per Town Hall de stappen, wat je overslaat en een lijst die je kunt afvinken.'}],
+['Hoe snel kan het?',{x:'rushtijd'},
+{p:'Dit is alleen de bouwtijd van de Town Halls zelf, vanaf het begin. In het echt duurt het langer, want nieuwe gebouwen, verplichte upgrades en sparen komen erbij. Een andere rushgids rekent op een half jaar tot een jaar voor de hoogste Town Hall.'}],
+['Help je alt met je hoofdaccount',{s:['Zet beide accounts in dezelfde clan. De Clan Castle kun je vanaf TH3 herbouwen.','Doneer sterke troepen van je hoofdaccount. Je alt krijgt ze op een lager niveau als zijn Clan Castle nog laag is, maar ze zijn bijna altijd beter dan zijn eigen troepen.','Upgrade daarom de Clan Castle van je alt vroeg. Vanaf niveau 6, op TH10, kun je ook een Siege Machine sturen.','Doe met beide accounts mee aan het Raid Weekend. Zes aanvallen per account leveren elk hun eigen medailles op.']}],
+['Een alt om te doneren',
+{p:'Voor een donor tellen vooral het lab en de Workshop. Kies een paar troepen en spreuken die jij vaak aanvraagt en maak die af. Helden en uitrusting mag je hier overslaan, op de verplichte Hero Hall na. Doneren kost elixir of Dark Elixir, dus houd wat achter.'},
+{r:[['TH12, Workshop 1 tot en met 3','Wall Wrecker, Battle Blimp, Stone Slammer'],['TH13, Workshop 4 en 5','Siege Barracks, Log Launcher'],['TH14, Workshop 6','Flame Flinger']]},
+{p:'Je ontvanger bepaalt de grens: het niveau van zijn Clan Castle begrenst hoe sterk de troepen aankomen. Verder upgraden dan die grens heeft dus geen zin.'}],
+['Een alt voor oorlog en CWL',
+{p:'Hier zijn helden juist het belangrijkst. Houd altijd één builder op de Archer Queen, daarna op de Grand Warden. Kies één leger en maak dat af in het lab. Stop je ore in twee stukken per held.'},
+{p:'Een gewone oorlog zoekt tegenstanders op sterkte van leger, helden en verdediging. In CWL telt alleen de league van je clan. Je krijgt dan dus vaker zware bases tegenover je. Overleg daarom met je clan voordat je een half afgemaakt account opgeeft.'}],
+['Tien minuten per dag is genoeg',{s:['Zet eerst vrije builders en het lab aan het werk.','Haal 5 sterren voor de Star Bonus.','Haal je Capital Gold op in de Forge, vanaf TH6.','Heb je buit over? Dan pas een paar muren.']},
+{p:'Geef gems alleen uit aan extra builders. Een Gold Pass is op een alt niet nodig. Je kunt je alt bij <a href="#voortgang">Voortgang</a> als tweede basis toevoegen, met een eigen lijst en eigen timers.'}],
+['Is een tweede account toegestaan?',
+{p:'Ja. Je wisselt met Supercell ID, en dat is volgens Supercell de enige ondersteunde manier om meer accounts op één toestel te spelen. Gebruik voor elk account een eigen e-mailadres. Deel een account nooit met iemand anders: dat is tegen de regels en kan je beide accounts kosten.'}]],
+f:[['Rushen zonder lab','Dan kom je op TH11 aan met troepen van TH6. Laat het lab altijd aan je ene leger werken.'],['Je alt net zo willen afmaken als je hoofdaccount','Dat kost dubbel zoveel tijd. Houd je aan het doel dat je hebt gekozen.'],['Magic items vroeg gebruiken','Op een lage Town Hall duren upgrades kort. Bewaar je Books voor TH16 en hoger.']],
+l:['hoe-lang','builders','clan-capital'],b:[['Strategic Rush Bible','https://docs.google.com/document/u/0/d/1zP792qWKVN14hVX_RW4Mui65yRTqqtHaEaj_jwUY-us/mobilebasic'],['HARIOBROS','https://note.com/superhariobros/n/n5d375d8c4dd5?hl=en'],['ClashOS','https://www.clashos.in/guides/clash-of-clans-rush-base-guide-2026.html'],['1337wiki','https://clash-of-clans.1337wiki.com/siege-machines/'],['Supercell','https://support.clashroyale.com/hc/en-us/articles/49484876385947-Playing-with-Multiple-Game-Accounts']]},
+{i:'builders',c:'Upgraden',h:2,t:'Builders, lab en gems',
+z:'Hoe je nooit stilstaat, en waar je gems het meeste opleveren.',
+k:['Bouwtijd is schaarser dan goud. Laat geen builder stilstaan.','Geef gems eerst uit aan extra builders.','Aanval gaat voor op verdediging.'],
+d:[['De volgorde',{s:['Lab en Hero Hall','Army Camps en Clan Castle','Verdediging','Muren, met de buit die je over hebt']},{p:'Je helden lopen hier de hele tijd naast. Met een sterke aanval haal je meer buit, en daarmee betaal je de rest. Voor jouw eigen dorp staat de precieze volgorde bij <a href="#voortgang">Voortgang</a>.'}],
+['Laat builders na elkaar klaar zijn',{p:'Zijn al je builders op dezelfde dag vrij, dan heb je nooit genoeg buit om ze allemaal weer te starten. Spreid lange en korte upgrades, zodat er elke dag of anderhalve dag één vrijkomt. Dan heb je steeds tijd om de volgende bij elkaar te halen.'}],
+['Gems: eerst builders, dan helpers',{p:'Gems krijg je gratis uit Achievements, obstakels en events. Spaar ze voor extra builders tot je er vijf hebt. Daarna leveren de helpers veel op, want die helpen elke dag weer:'},{r:[['Lab Assistant, vanaf TH9','Gratis'],['Builder’s Apprentice, vanaf TH10','500 gems'],['Alchemist, vanaf TH11','100 gems']]},{p:'De eerste twee halen per beurt één uur van een upgrade af, en per niveau een uur meer. De Alchemist wisselt goud, elixir en Dark Elixir in. De zesde builder koop je niet: die verdien je via de Builder Base. Hoe dat het snelst gaat, lees je bij <a href="#bhrush">Rushen in de Builder Base</a>.'}]],
+f:[['Upgrades versnellen met gems','Dat is één keer handig. Een builder of helper werkt voor altijd.'],['Het lab leeg laten','Je hebt er maar één. Een dag stilstand haal je niet meer in.']],
+l:['magic-items','muren','nieuwe-town-hall'],b:[['GameBoost','https://gameboost.com/blog/clash-of-clans-helper-hut']]},
+{i:'magic-items',c:'Upgraden',h:2,t:'Magic items slim gebruiken',
+z:'Books, Hammers, Potions en Runes: wat doen ze en wanneer zet je ze in?',
+k:['Gebruik een Book of Hammer alleen op je langste upgrades.','Gebruik een Potion als alles tegelijk loopt.','Verkoop ze niet voor gems. Je krijgt er weinig voor.'],
+d:[['Books en Hammers',{p:'Een Book maakt een upgrade die al loopt meteen af. De kosten betaal je dus nog zelf. Een Hammer betaalt ook de kosten, maar je moet de upgrade ermee starten. Op iets wat al loopt werkt hij niet.'},{r:[['Building','Gebouwen'],['Fighting','Troepen'],['Spells','Spreuken'],['Heroes','Helden'],['Book of Everything','Elke upgrade']]},{p:'Van elk soort Book kun je er maar één bewaren. Gebruik hem dus voordat je een tweede verdient.'}],
+['Potions',{r:[['Builder Potion','Builders 1 uur lang 10x zo snel'],['Research Potion','Lab 1 uur lang 24x zo snel'],['Pet Potion','Pet House 1 uur lang 24x zo snel'],['Resource Potion','1 dag dubbele productie'],['Hero Potion','Helden 1 uur op max, alleen aanvallend'],['Power Potion','Leger 1 uur op max']]},{p:'Een rekenvoorbeeld: met vijf bezette builders wint één Builder Potion 45 uur bouwtijd. Met één bezette builder maar 9 uur. Twee tegelijk gebruiken maakt het niet sneller, het duurt alleen langer.'}],
+['Runes en Wall Rings',{p:'Een Rune vult je opslag van één soort buit helemaal. Gebruik hem als die opslag bijna leeg is en je meteen iets duurs kunt starten. Een Wall Ring upgradet een muur zonder goud, elixir of vrije builder. Meer daarover staat in het artikel over <a href="#guide-muren">muren</a>.'}]],
+f:[['Een Book op een korte upgrade','Een Book kost hetzelfde of er nu één dag of twee weken van af gaat.'],['Een Hammer op iets goedkoops','Je bespaart ook de kosten. Kies dus iets wat lang duurt én duur is.']],
+l:['builders','clan-capital','cwl'],b:[['1337wiki','https://clash-of-clans.1337wiki.com/magic-items/']]},
+{i:'muren',c:'Upgraden',h:2,t:'Muren zonder je dorp te vertragen',
+z:'Muren zijn voor wat je over hebt. Zo verdwijnt er nooit buit.',
+k:['Muren kosten geen bouwtijd, wel even een vrije builder.','Doe een paar muren als je opslag bijna vol is.','Bewaar Wall Rings voor dure muren.'],
+d:[['Het juiste moment',{s:['Wacht tot er een builder vrijkomt.','Kijk wat zijn volgende upgrade kost en houd dat bedrag apart.','Besteed alles daarboven aan muren.','Zet de builder daarna aan het werk.']},{p:'Zo verlies je geen bouwtijd en raakt je opslag nooit vol. Vanaf muurniveau 5 mag je ook elixir gebruiken. Dat is handig als je lab bezig is en je elixir overhoudt.'}],
+['Welke muren eerst?',{p:'Breng eerst de laagste muren omhoog, zodat alles ongeveer gelijk is. Eén zwak stuk is genoeg om binnen te komen. Is alles gelijk, begin dan rond je Town Hall en je zwaarste torens en werk naar buiten.'}],
+['Zo werken Wall Rings',{p:'Eén ring is 1 miljoen goud of elixir waard. Het aantal wordt naar boven afgerond. Een muur van 1,5 miljoen kost dus 2 ringen, en een muur van 100.000 kost er ook 1. Bewaar ze daarom voor muren van een miljoen of meer. Je hebt er sinds augustus 2026 geen vrije builder meer voor nodig. Je kunt er hooguit 25 bewaren.'},{p:'Vul je dorp in bij <a href="#voortgang">Voortgang</a>. Dan rekent de app voor je uit welke muren je nu het best kunt doen.'}]],
+f:[['Alles op muren zetten','Dan staan je builders stil. Muren maken je niet sterker in de aanval.'],['Eerst muren afmaken voor je verder gaat','Muren zijn niet verplicht voor de volgende Town Hall in je gewone dorp.']],
+l:['builders','magic-items','sterke-basis'],b:[['1337wiki','https://clash-of-clans.1337wiki.com/walls-home-village/'],['Supercell','https://supercell.com/en/games/clashofclans/blog/release-notes/august-update-3/']]},
+{i:'helden',c:'Helden',h:4,t:'Helden: wie eerst?',
+z:'Welke held je wanneer krijgt, en hoe je ze upgradet zonder zwakker te worden.',
+k:['De Archer Queen gaat bijna altijd voor.','Een held die upgradet kan niet mee in de aanval.','Laat dus steeds genoeg helden beschikbaar.'],
+d:[['Wanneer krijg je welke held?',{x:'held'}],
+['Hoeveel helden mogen er mee?',{p:'Op TH8 neem je één held mee, op TH9 twee en vanaf TH13 vier. Je hebt later zes helden. Er kunnen er dus altijd een of twee upgraden zonder dat je aanval kleiner wordt.'}],
+['Een goede volgorde',{s:['Archer Queen. Zij doet de meeste schade en past in bijna elk leger.','Grand Warden. Hij maakt je hele leger sterker en kost elixir, dus hij zit de anderen niet in de weg.','Royal Champion, Minion Prince of Dragon Duke. Kies wie in jouw leger past.','Barbarian King. Hij is nuttig voor je funnel, maar heeft het minst haast.']},{p:'Laat hooguit de helft van je builders aan helden werken. De rest heb je nodig voor je gebouwen.'}],
+['Rond een oorlog',{p:'Kijk voor je een held start wanneer de volgende oorlog of CWL begint. Een Book of Heroes maakt een upgrade meteen af, dus bewaar er een voor die week. Met een Hero Potion vechten je andere helden een uur op hun maximum.'}]],
+f:[['Alle helden tegelijk upgraden','Dan haal je dagenlang minder buit en sterren.'],['De Hero Hall uitstellen','Die bepaalt hoe hoog je helden mogen. Zonder upgrade staan ze stil.']],
+l:['uitrusting','huisdieren','builders'],b:[['TrophyCoach','https://trophycoach.com/clash-of-clans/guides/clash-of-clans-returning-player-guide-2026']]},
+{i:'uitrusting',c:'Helden',h:8,t:'Uitrusting en ore',
+z:'Waar je ore in stopt, hoe hoog je gaat en waar je meer haalt.',
+k:['Kies twee stukken per held en stop al je ore daarin.','Starry Ore is het schaarst. Gebruik het alleen voor wat je altijd draagt.','Je Blacksmith bepaalt hoe hoog je mag.'],
+d:[['Goede keuzes voor jouw Town Hall',{x:'uitrusting'}],
+['Hoe hoog kan het?',{p:'Gewone uitrusting gaat tot niveau 18, epische tot 27. Je Blacksmith moet wel meegroeien:'},{r:[['Blacksmith 1, TH8','Gewoon 9, episch 12'],['Blacksmith 3, TH10','Gewoon 12, episch 15'],['Blacksmith 5, TH12','Gewoon 15, episch 18'],['Blacksmith 7, TH14','Gewoon 18, episch 21'],['Blacksmith 8, TH15','Gewoon 18, episch 24'],['Blacksmith 9, TH16','Gewoon 18, episch 27']]}],
+['Wat kost het samen?',{r:[['Gewoon, tot 18','27.260 Shiny, 1.920 Glowy'],['Episch, tot 27','56.060 Shiny, 3.720 Glowy, 480 Starry']]},{p:'Van de 480 Starry Ore gaan er 370 naar de stap van 18 naar 27. Niveau 18 is daarom een mooi punt om te stoppen en eerst een tweede stuk op te bouwen. Ga alleen verder met iets wat je in elk gevecht draagt. Nieuwe epische stukken worden iets goedkoper, met 430 Starry Ore.'}],
+['Waar haal je ore?',{s:['Star Bonus: elke dag 5 sterren. Dit is je vaste inkomen.','Clanoorlog: één ster op een basis is genoeg voor de volle hoeveelheid. Bij verlies krijg je de helft. Starry Ore krijg je alleen van bases vanaf TH10.','Trader: elke week 10 gratis Glowy Ore. Meer koop je met Raid Medals.','Events en de Hero Journey.']}],
+['Nieuw: Legendary uitrusting',{p:'In december 2026 kwam het eerste legendarische stuk: de Blizzard Axe voor de Barbarian King. Het gaat tot niveau 33 en kost dan samen 705 Starry Ore. De niveaus boven 27 kunnen pas vanaf TH16, en boven 30 vanaf TH18. Het event waarmee je hem gratis kreeg liep tot 22 december. Supercell zegt dat hij later op andere manieren terugkomt, maar noemt nog geen datum.'}]],
+f:[['Overal een beetje ore in stoppen','Vijf halve stukken zijn zwakker dan twee goede.'],['Een zeldzaam stuk kiezen omdat het zeldzaam is','Kijk of het in je leger past. Een goed gewoon stuk is beter dan een episch stuk op niveau 1.']],
+l:['helden','clanoorlog','buit'],b:[['1337wiki','https://clash-of-clans.1337wiki.com/hero-equipment/'],['Supercell','https://supercell.com/en/games/clashofclans/blog/news/an-all-new-equipment-rarity-is-coming-to-clash-of-clans-2/']]},
+{i:'huisdieren',c:'Helden',h:14,t:'Huisdieren bij je helden',
+z:'Welk huisdier hoort bij wie, en in welke volgorde upgrade je ze?',
+k:['Huisdieren krijg je vanaf TH14, met het Pet House.','Begin met de Unicorn voor je Archer Queen.','Laat het Pet House nooit stilstaan.'],
+d:[['Wie past bij wie?',{x:'dier'},{p:'Dit is ons advies per held. Andere gidsen kiezen soms iets anders, want veel hangt af van je leger. Elk huisdier kan maar bij één held tegelijk.'}],
+['Wat doen de belangrijkste?',{r:[['Unicorn','Geneest je held steeds een beetje'],['Phoenix','Geeft een gevallen held een tweede kans'],['Spirit Fox','Maakt je held af en toe onzichtbaar'],['Electro Owl','Schiet mee op grond en lucht'],['Frosty','Vertraagt de verdediging'],['Angry Jelly','Laat je held alleen verdediging aanvallen']]}],
+['Wanneer komen ze vrij?',{r:[['TH14, Pet House 1 tot en met 4','L.A.S.S.I, Electro Owl, Mighty Yak, Unicorn'],['TH15, Pet House 5 tot en met 8','Frosty, Diggy, Poison Lizard, Phoenix'],['TH16, Pet House 9 en 10','Spirit Fox, Angry Jelly'],['TH17, Pet House 11','Sneezy']]}],
+['Hoe upgrade je ze?',{p:'Er kan maar één huisdier tegelijk omhoog en alles kost Dark Elixir. Dat heb je ook nodig voor je helden. Kies daarom eerst het huisdier van de held waar je op leunt, en maak dat een flink stuk sterker voor je aan het volgende begint. Een Pet Potion scheelt een dag.'}]],
+f:[['Alle huisdieren gelijk houden','Je gebruikt er hooguit vier in een aanval. De rest kan wachten.'],['Het huisdier niet wisselen','Upgradet een held, geef zijn huisdier dan aan een ander.']],
+l:['helden','uitrusting','builders'],b:[['Base Drop','https://cocbasedrop.com/blog/best-pets-every-hero-coc-2026-tier-list']]},
+{i:'sterke-basis',c:'Verdedigen',h:3,t:'Een sterke basis bouwen',
+z:'Waar je Town Hall, Clan Castle, torens en vallen horen.',
+k:['Zet het belangrijkste diep in de basis.','Verspreid wat hetzelfde doet.','Houd je Clan Castle altijd gevuld.'],
+d:[['Wat komt waar?',{s:['Town Hall in het midden, achter minstens twee lagen muur.','Clan Castle ook binnenin, net naast het midden. Dan zijn de troepen moeilijk naar buiten te lokken.','Inferno Towers, Scattershots en andere zware torens in de binnenste ring. Aanvallers komen daar pas laat.','Air Defenses verspreid, zodat spreuken er nooit twee tegelijk raken.','Opslag en andere gebouwen erbuiten als buffer.']}],
+['Maak vakken',{p:'Verdeel de basis met muren in losse vakken. Bij één grote ruimte is een aanvaller na één gat overal. Zet geen twee zware torens naast elkaar, want dan stopt één Freeze ze allebei. Maak de basis ook niet precies gelijk aan beide kanten: dan is hij makkelijk te lezen.'}],
+['Vallen',{r:[['Spring Trap','In smalle doorgangen'],['Giant Bomb','Tussen torens waar Hog Riders langskomen'],['Seeking Air Mine','Bij je Air Defenses'],['Tornado Trap','Voor de Town Hall of een zware toren']]}],
+['Test en verbeter',{s:['Vraag een sterke clangenoot om een Friendly Challenge.','Kijk de aanval terug. Waar kwam hij binnen, en welke vallen gingen niet af?','Verander één ding en probeer het opnieuw.']},{p:'Speel je Ranked? Zet je beste basis dan klaar voordat het toernooi op maandag begint. Daarna ligt hij een week vast.'}]],
+f:[['Een basis van internet jarenlang laten staan','Bekende bases zijn vaak al uitgezocht. Verplaats zelf een paar gebouwen en vallen.'],['Alleen op muren vertrouwen','Muren houden tegen, torens doen de schade. Zorg dat elke muur onder vuur ligt.']],
+l:['ranked','clanoorlog','muren'],b:[['Clash layouts','https://clashofclan-layouts.vercel.app/clash-of-clans/guides/how-to-build-a-strong-base-layout-design-guide'],['1337wiki','https://clash-of-clans.1337wiki.com/leagues/']]},
+{i:'nieuws',c:'Nieuw in het spel',h:2,t:'Wat is er nieuw? Update november 2026',
+z:'TH19, Squads, een andere Star Bonus en goedkopere upgrades in het kort.',
+k:['Town Hall 19 is er sinds 16 november 2026.','Veel upgrades zijn goedkoper en sneller geworden.','Oude gidsen kloppen op deze punten niet meer.'],
+d:[['Voor iedereen',{r:[['Star Bonus','Hangt af van je Town Hall, niet van je league'],['Magic Snacks','Kleine beloningen bij 2 en 5 sterren'],['Ranked Medals','Trofeeën worden geld voor de Prestige Shop'],['Ore voor gems','Shiny ongeveer de helft, Glowy van 5 naar 3, Starry van 35 naar 20']]}],
+['Vanaf TH8: Squads',{p:'Vaste groepen troepen die je met één tik neerzet. Lees hoe ze werken in <a href="#guide-squads">Squads: groepen in één tik</a>.'}],
+['Upgrades',{p:'Ongeveer 230 niveaus van troepen, spreuken, helden, huisdieren en Guardians zijn aangepast. De meeste zijn goedkoper en sneller. Het wapen van TH17 heeft geen losse upgrades meer: volg dus geen oude gids die daar goud voor laat sparen.'},{p:'Een Supercharge verdwijnt zodra een gebouw een nieuw niveau krijgt. Steek er dus alleen iets in als je verder echt klaar bent.'}],
+['December 2026',{p:'Met de Blizzard Axe kwam de eerste legendarische uitrusting. Wat dat kost staat in <a href="#guide-uitrusting">Uitrusting en ore</a>.'}]],
+f:[],
+l:['squads','uitrusting','buit'],b:[['Supercell','https://supercell.com/en/games/clashofclans/blog/release-notes/the-clash-of-titans-update-is-rolling-out/'],['Supercell','https://supercell.com/en/games/clashofclans/blog/news/an-all-new-equipment-rarity-is-coming-to-clash-of-clans-2/'],['TrophyCoach','https://trophycoach.com/clash-of-clans/guides/clash-of-clans-star-bonus-magic-snacks-emotes-update-november-2026']]}
 ];
 const HEROES=[['Barbarian King',4],['Archer Queen',8],['Minion Prince',9],['Grand Warden',11],['Royal Champion',13],['Dragon Duke',15]];
 
@@ -867,7 +1031,7 @@ const labKeusB=s=>{const kan=(s.gr.o?.i||[]).map(x=>[x.id,niveau(s,x.id),x.mx]).
 if(s.t<8)for(const[t,w]of BB[s.t].l){const x=kan.find(y=>y[0]===CODEB[t.toLowerCase()]);if(x)return[x[0],x[1],T(w)]}
 return kan[0]?[kan[0][0],kan[0][1],(s.gr.o.i.some(x=>niveau(s,x.id)>kan[0][1]&&niveau(s,x.id)<x.mx))?T('Je sterkste troep wacht op een hoger Star Laboratory of is al bezig. Deze kan nu wel.'):besteT(s)<18?T('Deze troep is het verst. Blijf bij één troep, want voor de zesde builder heb je er één op niveau 18 nodig.'):T('Deze troep is het verst. Maak eerst één leger helemaal af.')]:null};
 
-// Volgorde voor vrije builders, gelijk aan de tips: nieuw, lab en Hero Hall, helden, kampen en Clan Castle, rest leger, verdediging
+// Volgorde voor vrije builders, gelijk aan de guides: nieuw, lab en Hero Hall, helden, kampen en Clan Castle, rest leger, verdediging
 const RANG={1000007:1,1000071:1,1000000:3,1000014:3};
 const WAAROM=[ T('Nieuw op deze Town Hall. Een nieuw gebouw helpt vanaf de eerste dag.'),T('Hiermee worden je troepen of helden sterker. Dit gaat voor op de rest.'),'',T('Meer troepen in elke aanval.'),T('Maakt je leger sterker.'),T('Pas nadat je leger en helden bezig zijn.'),T('Goedkoop en snel, goed voor tussendoor.'),T('Voor buit die je over hebt.')];
 // Hooguit de helft van de builders op helden, anders is je Dark Elixir steeds op. De rest van de helden sluit achteraan
@@ -1251,29 +1415,74 @@ ${lv.length?`<div class="lv">${lv.map(([n,v])=>`<p class="stat"><span>${n}</span
 voortgang(){return voortgang()},
 bhvoortgang(){return voortgang(BW)},
 
-tips(){return intro(T('Handige info'),T('Wat je op elk niveau verder helpt.'))+`
-<section class="panel strip"><div class="th"><span>${T`Held`}</span><span>${T`Jouw TH: ${th}`}</span></div>${HEROES.map(([n,l])=>`<div class="row"><b class="${th>=l?'':'off'}">TH${l}</b><p>${n}${th>=l?'':` ${T`(nog ${l-th} te gaan)`}`}</p></div>`).join('')}</section>
-<div class="two">${TIPS.map(([h,q])=>`<section class="panel"><div class="th"><span>${T(h)}</span></div>${q.map(([a,b],i)=>`<details ${i?'':'open'}><summary class="txt">${T(a)}</summary><div class="body"><p>${T(b)}</p></div></details>`).join('')}</section>`).join('')}</div>`}
+guides(){return intro('Guides',T('Artikelen over één onderwerp tegelijk: wat je doet, waarom, en welke fouten je beter overslaat.'))+`
+<div class="panel" style="padding:10px"><div class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="gq" type="search" placeholder="${T`Zoek een onderwerp...`}" aria-label="${T`Zoek een onderwerp`}" autocomplete="off"></div></div><div id="gres" style="display:grid;gap:12px"></div>`}
 };
+
+// ── Guides: lijst met artikelen en één artikel ──
+let gZoek='',gidsY=0;
+const guideDeel=x=>{if(x.p)return `<p>${T(x.p)}</p>`;if(x.s)return stappen(x.s);
+const min={held:0,uitrusting:8,dier:14}[x.x],t=Math.max(th,min||0);
+const r=x.r?x.r.map(y=>y.map(z=>T(z))):x.x==='rushtijd'?[8,11,13,16,18,19].map(t=>[T`Tot en met TH${t}`,dagen(THTIJD.slice(0,t).reduce((a,y)=>a+y[1],0))]):x.x==='held'?HEROES.map(([n,l])=>[n,`TH${l}${th>=l?'':` ${T`(nog ${l-th} te gaan)`}`}`]):HELD.map(h=>[h[0],T(vanaf(h[x.x==='dier'?3:2],t)||'')]).filter(y=>y[1]);
+return `${min?`<p class="dim">${T`Advies voor TH${t}.`}</p>`:''}<dl${x.x==='uitrusting'?' class="breed"':''}>${r.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`};
+// Rekenhulp: tijd en kosten om een dorp op max te krijgen, zonder korting. Per groep: u uren, m buit (x1000) per soort, i onderdelen
+let gBouw=get('gbouw',0);
+const DUUR={h:T('Helden en Guardians'),l:T('Legergebouwen'),v:T('Verdediging'),t:T('Vallen'),r:T('Mijnen en opslag'),o:T('Laboratory'),s:'Squads',p:T('Huisdieren'),w:T('Muren')};
+const totMax=d=>{const s=reken(d),uit={};let keten=0;
+for(const g in DUUR)for(const y of s.gr[g]?.i||[]){const st=ALLES[y.id][2],it={n:ALLES[y.id][0],u:0,c:0,st,x:0};let vrij=g==='w'&&s.t===19?y.rest.reduce((a,x)=>a+x[1],0)-150:0; // TH19: maar 150 muren naar 20
+for(const[l,n,bezig]of y.rest){let k=0;for(let i=l+(bezig?1:0);i<y.mx;i++){const x=NIV[y.id][BOUW.includes(g)?i:i-1],m=vrij>0&&i===y.mx-1?Math.max(0,n-vrij):n;if(x){it.c+=x[1]*m;it.u+=x[2]*m;k+=x[2]}}
+if(l+(bezig?1:0)<y.mx)it.x+=n;if('hlvtr'.includes(g))keten=Math.max(keten,k)}
+if(!it.c&&!it.u)continue;const q=uit[g]??={u:0,m:{},i:[]};q.u+=it.u;q.m[st]=(q.m[st]||0)+it.c;q.i.push(it)}
+const som=l=>[...l].reduce((a,g)=>a+(uit[g]?.u||0),0);
+return{uit,b:n=>Math.max(som('hlvtr')/n,keten),lab:som('os'),pet:som('p')}};
+const dagen=u=>u?u<24?duur(u):`${nl(Math.ceil(u/24),0)} ${Math.ceil(u/24)===1?T('dag'):T('dagen')}`:T('Niets');
+const mrd=k=>k>=1e6?nl(k/1e6,2)+T(' mld'):geld(k);
+const buit=m=>['g','e','d'].filter(k=>m[k]).map(k=>`${mrd(m[k])} ${STOF[k]}`).join(', ');
+const duurDeel=()=>{const eigen=dorp(),mijn=eigen&&eigen.thr[0]===th?reken(eigen).hut:0,n=gBouw||Math.min(6,Math.max(2,mijn||5)),x=totMax(begin(th)),tot={};
+for(const g in x.uit)if(g!=='w')for(const k in x.uit[g].m)tot[k]=(tot[k]||0)+x.uit[g].m[k];
+const tegels=y=>`<div class="lv">${[['Builders',y.b(n)],['Laboratory',y.lab],...(th>13?[['Pet House',y.pet]]:[])].map(([a,b])=>`<p class="stat"><span>${a}</span><b>${dagen(b)}</b></p>`).join('')}</div>`;
+const lang=[[x.b(n),T('Je builders zijn hier het langst bezig.')],[x.lab,T('Je lab is hier het langst bezig. Laat het dus nooit leeg.')],[x.pet,T('Je Pet House is hier het langst bezig. Begin er meteen aan.')]].sort((a,b)=>b[0]-a[0])[0],mu=x.uit.w,h=THTIJD[th];
+return `<div><p class="dim kies">Town Hall</p>${picker()}<p class="dim kies" style="margin-top:10px">${T`Aantal builders`}</p><div class="seg" role="group" aria-label="${T`Aantal builders`}">${[2,3,4,5,6].map(i=>btn('gb',i,i,i===n,i+' builders')).join('')}</div></div>
+<section class="panel strip pad"><h2>${T`TH${th} helemaal op max, met ${n} builders`}</h2>${tegels(x)}<p class="small">${lang[1]} ${T`Alles loopt naast elkaar, dus tel de tijden niet op.`}</p></section>
+${mijn?`<section class="panel pad"><h2>${T`Jouw dorp: nog te gaan`}</h2>${tegels(totMax(eigen))}<p class="small">${T`Uit je gegevens bij <a href="#voortgang">Voortgang</a>, ook met ${n} builders. Upgrades die al lopen tellen niet mee.`}</p></section>`:''}
+<section class="panel pad art"><h2>${T`Wat kost het?`}</h2><dl>${['g','e','d'].filter(k=>tot[k]).map(k=>`<div><dt>${{g:T('Goud'),e:'Elixir',d:'Dark Elixir'}[k]}</dt><dd>${mrd(tot[k])}</dd></div>`).join('')}${mu?`<div><dt>${T`Muren, goud of elixir`}</dt><dd>${mrd(mu.m.g)}</dd></div>`:''}${h?`<div><dt>${T`Daarna TH${th+1}`}</dt><dd>${buit({g:h[0]})}, ${dagen(h[1])}</dd></div>`:''}</dl></section>
+<section class="panel"><div class="th"><span>${T`Per onderdeel`}</span><span>${T`Tijd`}</span></div>${Object.entries(DUUR).filter(([g])=>x.uit[g]).map(([g,naam])=>{const q=x.uit[g];return `<details><summary class="txt duurs"><span><h3>${naam}</h3><small>${buit(q.m)}</small></span><b class="goud">${g==='w'?T('direct'):dagen(q.u)}</b></summary><div class="body"><dl>${q.i.sort((a,b)=>b.u-a.u||b.c-a.c).map(i=>`<div><dt>${i.x>1?i.x+'x ':''}${i.n}</dt><dd>${[i.c?`${mrd(i.c)}${STOF[i.st]?' '+STOF[i.st]:''}`:'',i.u?dagen(i.u):''].filter(Boolean).join(', ')}</dd></div>`).join('')}</dl></div></details>`}).join('')}<p class="note">${T`Tijd voor één builder. Deel die door je aantal builders. Lab en Pet House doen maar één ding tegelijk.`}</p></section>
+<section class="panel"><details><summary class="txt">${T`Alle Town Halls naast elkaar`}</summary><div class="body"><p>${T`Met ${n} builders.`}</p><table class="tabel"><tr><th>TH</th><th>Builders</th><th>Lab</th><th>Pet House</th></tr>${levels.map(l=>{const y=totMax(begin(l));return `<tr${l===th?' class="hier"':''}><td>${l}</td><td>${dagen(y.b(n))}</td><td>${y.lab?dagen(y.lab):'-'}</td><td>${y.pet?dagen(y.pet):'-'}</td></tr>`}).join('')}</table></div></details></section>`};
+const guideTekst=g=>g.tekst??=[g.t,g.z,...g.k,...g.d.flatMap(([k,...r])=>[k,...r.flatMap(x=>x.p||(x.s||x.r||[]).flat())]),...g.f.flat()].map(x=>T(x)).join(' ').replace(/<[^>]+>/g,'');
+const guideInfo=g=>`${T`${Math.max(1,Math.round(guideTekst(g).split(/\s+/).length/200))} min lezen`}${g.h>2?`, ${T`vanaf TH${g.h}`}`:''}`;
+const guideRij=g=>`<a class="gd" href="#guide-${g.i}"><span><h3>${T(g.t)}</h3><p>${T(g.z)}</p><small>${guideInfo(g)}</small></span></a>`;
+const guideLijst=()=>{const w=gZoek.trim().toLowerCase().split(/\s+/),l=GUIDES.filter(g=>w.every(x=>guideTekst(g).toLowerCase().includes(x)));
+document.getElementById('gres').innerHTML=l.length?[...new Set(l.map(g=>g.c))].map(c=>`<section class="panel"><div class="th"><span>${T(c)}</span></div>${l.filter(g=>g.c===c).map(guideRij).join('')}</section>`).join(''):`<p class="panel pad">${T`Geen artikel gevonden. Probeer een ander woord, zoals muren of ore.`}</p>`};
+const guide=g=>{const terug=`<a class="knop stil" href="#guides" style="margin:0">${T`Alle guides`}</a>`;
+return `${terug}<header class="panel strip pad"><div class="title"><span class="chip">${T(g.c)}</span></div><h1 style="margin-top:10px">${T(g.t)}</h1><p class="lead">${T(g.z)}</p><p class="small">${guideInfo(g)}</p></header>
+<section class="panel pad"><h2>${T`In het kort`}</h2><ul class="kort">${g.k.map(x=>`<li>${T(x)}</li>`).join('')}</ul></section>
+${g.d.map(([k,...r])=>r[0].x==='duur'?duurDeel():`<section class="panel pad art"><h2>${T(k)}</h2>${r.map(guideDeel).join('')}</section>`).join('')}
+${rij(T('Veelgemaakte fouten'),g.f)}
+<section class="panel"><div class="th"><span>${T`Lees ook`}</span></div>${g.l.map(i=>guideRij(GUIDES.find(x=>x.i===i))).join('')}</section>
+<p class="small">${T`Bijgewerkt in december 2026. Gebruikte bronnen:`} ${g.b.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ')}. ${T`De uitleg en vuistregels zijn van ons.`}</p>`};
 
 const results=()=>{const s=query.trim().toLowerCase();
 const out=levels.slice().reverse().map(l=>[l,TH[l].a.filter(a=>(type==='Alles'||a[1]===type)&&a.slice(0,4).map(x=>T(x)).join(' ').toLowerCase().includes(s))]).filter(x=>x[1].length);
 document.getElementById('res').innerHTML=out.length?out.map(([l,a])=>`<section class="panel"><div class="th"><button data-go="${l}">Town Hall ${l}</button><span>${l===19?T('Drie sterren'):''}</span></div>${a.map(x=>army(x)).join('')}${l===19&&a.some(x=>x[4])?winNote:''}</section>`).join(''):`<p class="panel pad">${T`Geen leger gevonden. Probeer de Engelse naam uit het spel, zoals Hog Rider.`}</p>`};
 
 const show=keep=>{if(location.hash==='#zesde')history.replaceState(null,'','#bouwer'); // oude link
+if(location.hash==='#tips')history.replaceState(null,'','#guides'); // oude link
+const gd=GUIDES.find(g=>location.hash==='#guide-'+g.i);
 const m=location.hash.match(/^#th-(\d+)$/);
 if(m&&TH[m[1]]){th=+m[1];set('th',th)}
 const st=location.hash.match(/^#speler-(\w+)$/),tg=st&&tagVan(st[1]);
-const page=tg?'spelers':pages[location.hash.slice(1)]?location.hash.slice(1):'dorp';
+const page=tg?'spelers':gd||location.hash.startsWith('#guide-')?'guides':pages[location.hash.slice(1)]?location.hash.slice(1):'dorp';
 const old=document.getElementById('pick')?.scrollLeft;
-app.innerHTML=tg?speler(tg):pages[page]();
+app.innerHTML=tg?speler(tg):gd?guide(gd):pages[page]();
 document.querySelectorAll('nav a').forEach(a=>a.dataset.t===({bouwer:'dorp',bhrush:'rushen',bhvoortgang:'voortgang'}[page]||page)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(page==='guides'&&!gd){document.getElementById('gq').value=gZoek;guideLijst()}
 if(page==='legers'){document.getElementById('q').value=query;results()}
 if(document.getElementById('pick')){const s=document.getElementById('pick'),b=s.querySelector('[aria-pressed=true]');s.scrollLeft=keep&&old!=null?old:b.offsetLeft-s.offsetLeft-s.clientWidth/2+24}
-if(!keep)scrollTo(0,0)};
+if(!keep)scrollTo(0,page==='guides'&&!gd?gidsY:0); // terug in de lijst waar je was
+if(page!=='guides')gidsY=0};
 const refocus=(k,v)=>document.querySelector(`[data-${k}="${v}"]`)?.focus({preventScroll:true});
 
-app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+app.addEventListener('click',e=>{if(e.target.closest('#gres a'))gidsY=scrollY;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.basis!==undefined){wissel(bases[+d.basis].id);show(true)}
 else if(d.erbij){erbijBasis=true;if(opTracker())show();else location.hash='voortgang'}
 else if(d.zonder){voegToe({id:'b'+Date.now(),tag:'',naam:''});show()}
@@ -1281,7 +1490,8 @@ else if(d.bij){b.disabled=true;b.textContent=T('Bezig...');haalBij(true)}
 else if(d.mijn){b.disabled=true;koppel(d.mijn,true).then(()=>{location.hash='voortgang'},e=>{b.disabled=false;alert(typeof e==='string'?e:T('Dit lukt nu niet.'))})}
 else if(d.weg){if(!confirm(`${T`${noem(deze())} en de voortgang ervan worden van dit toestel gewist. Dit kan niet ongedaan worden gemaakt. Doorgaan?`}`))return;
 for(const k of PER)localStorage.removeItem(plek(k));bases=bases.filter(x=>x.id!==basis);set('bases',bases);wissel(bases[0].id);show()}
-else if(d.th){th=+d.th;set('th',th);if(location.hash!=='#rushen')history.replaceState(null,'','#th-'+th);show(true);refocus('th',th)}
+else if(d.th){th=+d.th;set('th',th);if(location.hash!=='#rushen'&&!location.hash.startsWith('#guide-'))history.replaceState(null,'','#th-'+th);show(true);refocus('th',th)}
+else if(d.gb){gBouw=+d.gb;set('gbouw',gBouw);show(true);refocus('gb',gBouw)}
 else if(d.naar)location.hash=d.naar
 else if(d.bh){bh=+d.bh;set('bh',bh);show(true);refocus('bh',bh)}
 else if(d.bsub){bsub=d.bsub;set('bsub',bsub);show(true);refocus('bsub',bsub)}
@@ -1321,7 +1531,8 @@ if(k[0]==='b'){const u=BB[bh].u,c=telV('b'+bh+':',u);document.getElementById('bc
 if(k[0]==='r'){document.getElementById('rcnt').textContent=ready();return}
 const n=TH[th].u.length,c=count();
 document.getElementById('cnt').textContent=`${c} / ${n}`;document.getElementById('fill').style.width=c/n*100+'%'});
-app.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;set('q',query);results()}});
+app.addEventListener('input',e=>{if(e.target.id==='gq'){gZoek=e.target.value;guideLijst()}
+if(e.target.id==='q'){query=e.target.value;set('q',query);results()}});
 // zoekbalk bovenin: bewaarde spelers verschijnen zodra je erin tikt
 const balk=document.getElementById('zoek'),spq=document.getElementById('spq'),vast=document.getElementById('spvast');
 const toonVast=()=>{const l=spq.value?[]:volg();vast.hidden=!l.length;vast.innerHTML=l.length?`<div class="th"><span>${T`Bewaarde spelers`}</span></div>${l.map(spRij).join('')}`:''};
