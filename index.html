@@ -196,6 +196,14 @@ summary.duurs{grid-template-columns:1fr auto 14px}
 .tl{position:relative;display:block;height:148px;padding:14px;cursor:pointer;text-align:left}.tl small{display:block;color:#cdcecf;font-size:13px;line-height:1.4;margin-top:2px}.tl h2{margin:0}.tl span{position:absolute;inset:14px 14px auto}.tl img{position:absolute;right:6px;bottom:4px;width:78px;height:78px;object-fit:contain}
 .keus{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}.keus button{display:grid;justify-items:center;border:1px solid transparent;background:var(--up);border-radius:8px;padding:6px 0 5px;font-weight:700;font-size:14px;cursor:pointer}.keus img{width:40px;height:40px;object-fit:contain}
 [data-adv]{scroll-margin-top:calc(80px + env(safe-area-inset-top,0px))}
+/* vergelijken */
+.vk{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:6px;text-align:center}.vk img{width:92px;height:92px;object-fit:contain}.vk>i{font-style:normal;font-weight:800;font-size:23px;white-space:nowrap}.vk b{display:block;font-size:18px;line-height:1.25}.vk small{color:var(--dim);font-size:13px}.vk div{min-width:0;padding-bottom:9px;border-bottom:4px solid var(--acc)}.vk div:last-child{border-color:var(--gold)}
+.vr,.panel summary.vr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:8px;align-items:center;min-height:52px;padding:8px 16px;border-top:1px solid var(--line);text-align:center;font-size:15px}.th+.vr,.th+details>.vr{border-top:0}.vr>b,.vr>span{overflow-wrap:anywhere}
+.vr>b{justify-self:start;padding:3px 11px;border-radius:14px;color:var(--dim);font-weight:700}.vr>b:last-child{justify-self:end}.vr>b.wint{background:var(--acc);color:#0d0f10}.vr>b.wint:last-child{background:var(--gold)}
+.vr img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 2px}.vr>b.lg2{font-size:13px;line-height:1.25;border-radius:10px;padding:6px 9px;text-align:center}
+summary.vr::after{display:none}summary.vr>span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}details[open]>summary.vr>span::after{transform:rotate(225deg) translate(-2px,-2px)}
+.vd{background:var(--bg)}.vd .vr{min-height:44px;padding-block:5px;font-size:14px}
+.vb{margin-top:14px}.vb p{display:grid;grid-template-columns:1fr 46px;gap:10px;align-items:center;margin-top:5px;font-size:14px}.vb .meet{margin:0;height:9px}.vb b{text-align:right}.vb .ik i i{background:var(--acc)}.vb .ik b{color:var(--acc)}.vb .hij i i{background:var(--gold)}.vb .hij b{color:var(--gold)}
 a.knop{display:grid;place-items:center;text-decoration:none;text-align:center}.naam{overflow-wrap:anywhere}
 </style>
 </head>
@@ -219,7 +227,7 @@ a.knop{display:grid;place-items:center;text-decoration:none;text-align:center}.n
 // Taal: nl of en. Zonder eigen keuze volgt de app de taal van het toestel; wie de app al gebruikte houdt Nederlands
 const TAAL=(()=>{try{const t=localStorage.getItem('cocgids:taal');if(t)return t==='en'?'en':'nl';
 const eerder=Object.keys(localStorage).some(k=>k.startsWith('cocgids:'))||/^nl/i.test(navigator.language||'nl');localStorage.setItem('cocgids:taal',eerder?'nl':'en');return eerder?'nl':'en'}catch{return'nl'}})();
-if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=19"><\/script>')}
+if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=20"><\/script>')}
 </script>
 <script>
 {
@@ -1283,7 +1291,7 @@ const extra=async pad=>{const r=await fetch(STATION+pad,{signal:AbortSignal.time
 const zoekSp=(q,n=25)=>haal(`search?limit=${n}&query=${encodeURIComponent(q)}`).then(l=>l.filter(x=>tagVan(x.tag)).map(x=>({tag:tagVan(x.tag),naam:x.name||T('Zonder naam'),th:+x.townHallLevel||0,clan:x.clan?.name||'',liga:x.leagueTier?.name||''})));
 let spQ='',spL=null,spFout='',spBezig=false;const spMap={},volg=()=>get('volg',[]);
 const thPic=t=>TH[t]?`<img src="img/th${t}.png" alt="" loading="lazy">`:'<span></span>';
-const spRij=x=>`<a class="sp" href="#speler-${esc(x.tag)}">${thPic(x.th)}<span><b>${esc(x.naam)}</b><small>${x.clan?esc(x.clan):T('Clan onbekend')} · #${esc(x.tag)}</small></span><b class="goud">TH${+x.th||'?'}</b></a>`;
+const spRij=(x,naar='speler')=>`<a class="sp" href="#${naar==='vergelijk'?naar:'speler'}-${esc(x.tag)}">${thPic(x.th)}<span><b>${esc(x.naam)}</b><small>${x.clan?esc(x.clan):T('Clan onbekend')} · #${esc(x.tag)}</small></span><b class="goud">TH${+x.th||'?'}</b></a>`;
 const spLijst=()=>spBezig?`<p class="panel pad" role="status">${T`Zoeken...`}</p>`:spFout?`<p class="panel pad fout" role="alert" style="margin:0">${spFout}</p>`:!spL?'':spL.length?`<section class="panel"><div class="th"><span>${T`Gevonden`}</span><span>${spL.length===25?T('Eerste 25'):spL.length}</span></div>${spL.map(spRij).join('')}</section>`:`<p class="panel pad">${T`Geen speler gevonden. Een speler-ID heeft alleen de cijfers 0, 2, 8, 9 en de letters P Y L Q G R J C U V. Het staat in het spel onder de naam op het profiel.`}</p>`;
 const spNaar=h=>{if(location.hash===h)show();else location.hash=h};
 const zoek=async(q,naam)=>{q=q.replace(/^[\s#]+/,'').trim();spQ=q;spFout='';spL=null;spBezig=false;const tag=tagVan(q);
@@ -1348,7 +1356,8 @@ const plaatje=(g,n)=>ICO+(g==='z'?`spells/${schoon(n)}`:g==='u'?`equipment/${sch
 const tegel=(g,[n,x,y])=>`<button class="tegel ${x?x>=y?'max':'':'slot'}" data-tegel="${esc(n)}: ${x?`${T`niveau ${x} van ${y}`}`:T('nog niet vrijgespeeld')}" aria-label="${esc(n)}, ${x?`${T`niveau ${x} van ${y}`}`:T('nog niet vrijgespeeld')}"><span>${esc(n)}</span><img src="${plaatje(g,n)}" alt="" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">${x?`<b>${x}</b>`:''}</button>`;
 const groep=(g,n,l)=>l.length?`<div class="tg"><h3>${n}</h3><div class="tegels">${l.map(x=>tegel(g,x)).join('')}</div><p class="small" aria-live="polite"></p></div>`:'';
 const balkje=(n,l)=>{const a=l.reduce((s,x)=>s+Math.min(x[1],x[2]),0),b=l.reduce((s,x)=>s+x[2],0);return b?`<div class="bj"><span>${n}</span><i class="meet"><i style="width:${pct(a,b)}%"></i></i><b>${pct(a,b)}%</b></div>`:''};
-const profiel=j=>{const t=+j.townHallLevel||0,vak=l=>`<dl>${l.filter(x=>x[1]!=null&&x[1]!=='').map(([a,b])=>`<div><dt>${a}</dt><dd>${typeof b==='number'?nl(b,0):esc(b)}</dd></div>`).join('')}</dl>`;
+// Alle niveaus uit een profiel per groep, als [naam, niveau, hoogste voor deze Town Hall]. bb: Builder Base
+const groepen=j=>{const t=+j.townHallLevel||0;
 const gr={h:[],p:[],o:[],b:[],z:[],s:[],u:[]},bb={o:[],h:[]},heb=new Set,BEL=['Wall Wrecker','Battle Blimp','Stone Slammer','Siege Barracks','Log Launcher','Flame Flinger','Battle Drill','Troop Launcher','Sky Wagon'];
 const vakVan=(id,n)=>{const g=soort(id);return g!=='o'?g:BEL.includes(n)?'b':/ Spell$/.test(n)?'z':'o'};
 for(const[k,l]of[['h',j.heroes],['o',j.troops],['z',j.spells],['u',j.heroEquipment]])for(const x of Array.isArray(l)?l:[]){const n=String(x.name),lv=+x.level||0;
@@ -1356,6 +1365,9 @@ if(x.village&&x.village!=='home'){bb[k]?.push([n,lv,+x.maxLevel||lv]);continue}
 const id=CODE[n.toLowerCase()];if(!id&&SUPER.test(n))continue; // Super Troops hebben geen eigen niveau
 if(id)heb.add(id);gr[id?vakVan(id,n):k].push([n,lv,id&&t&&maxNiv(id,t)||+x.maxLevel||lv])}
 for(const id in SPEL){const n=SPEL[id][0];if('hops'.includes(soort(id))&&!heb.has(id)&&t&&maxNiv(id,t)&&!GUARD.includes(n))gr[vakVan(id,n)].push([n,0,maxNiv(id,t)])}
+return{gr,bb}};
+const profiel=j=>{const t=+j.townHallLevel||0,vak=l=>`<dl>${l.filter(x=>x[1]!=null&&x[1]!=='').map(([a,b])=>`<div><dt>${a}</dt><dd>${typeof b==='number'?nl(b,0):esc(b)}</dd></div>`).join('')}</dl>`;
+const{gr,bb}=groepen(j);
 const lab=[...gr.o,...gr.z,...gr.b];
 return `<section class="panel strip"><div class="pad"><h2>${T`Hoe ver op TH${t}?`}</h2>${balkje('Lab',lab)}${balkje(T('Helden'),gr.h)}${balkje(T('Huisdieren'),gr.p)}${balkje('Squads',gr.s)}${balkje(T('Uitrusting'),gr.u)}<p class="small">${T`Gebouwen en muren van andere spelers zijn niet openbaar.`}</p></div>
 ${groep('h',T('Helden'),gr.h)}${groep('o',T('Troepen'),gr.o)}${groep('s','Squads',gr.s)}${groep('z',T('Spreuken'),gr.z)}${groep('b','Siege Machines',gr.b)}${groep('p',T('Huisdieren'),gr.p)}${groep('u',T('Uitrusting'),gr.u)}
@@ -1370,9 +1382,46 @@ const p=s.p,vast=volg().some(x=>x.tag===tag),mis=`<p class="panel pad">${T`De oo
 return `${terug}<header class="panel pad"><div class="title"><h1 class="naam">${esc(p.naam)}</h1><span class="chip">#${tag}</span></div>
 <div class="head"><div><p class="stat"><span>Town Hall</span><b>${p.th||'?'}</b></p><p class="small">Clan: ${p.clan?esc(p.clan):T('onbekend')}</p>${p.liga&&!s.live?`<p class="small">League: ${esc(p.liga)}</p>`:''}</div>${TH[p.th]?art(p.th):''}</div>
 ${s.live?'':`<p class="fout">${s.sinds?`${T`Verouderd: deze Town Hall komt uit een oorlog van ${datum(s.sinds)}.`}`:T('Deze gegevens kunnen achterlopen op het spel.')}${s.stuk?T(' De actuele stats zijn nu niet bereikbaar.'):''}</p>`}<div class="tweeling"><button class="knop ${vast?'stil':''}" data-volg="${tag}" aria-pressed="${vast}">${vast?T('Bewaard'):T('Bewaar speler')}</button><button class="knop stil" data-opnieuw="${tag}">${T`Ververs`}</button></div>
-<a class="knop stil" href="https://link.clashofclans.com/en?action=OpenPlayerProfile&tag=${tag}" target="_blank" rel="noopener">${s.live?T('Open profiel in het spel'):T('Bekijk helden en troepen in het spel')}</a>${s.live&&!bases.some(b=>b.tag===tag)?`<button class="knop stil" data-mijn="${tag}">${T`Dit is mijn basis`}</button>`:''}</header>
+<a class="knop stil" href="https://link.clashofclans.com/en?action=OpenPlayerProfile&tag=${tag}" target="_blank" rel="noopener">${s.live?T('Open profiel in het spel'):T('Bekijk helden en troepen in het spel')}</a>${s.live&&!bases.some(b=>b.tag===tag)?`<button class="knop stil" data-mijn="${tag}">${T`Dit is mijn basis`}</button>`:''}${s.live?deze().tag===tag?`<a class="knop stil" href="#vergelijk">${T`Vergelijk met een vriend`}</a>`:`<a class="knop stil" href="#vergelijk-${tag}">${T`Vergelijk met mij`}</a>`:''}</header>
 ${s.live?stand(s.live,s.l,s.lg)+advies(vanApi(s.live))+profiel(s.live):''}${gevechten(s.g)}${nuOorlog(s.o,tag)}${oud?`<section class="panel"><details><summary class="txt">${T`Oude oorlogen, tot ${datum(laatst)}`}</summary><div class="body" style="display:grid;gap:12px"><p>${T`ClashKing volgt deze speler niet meer. Deze cijfers zijn dus niet actueel.`}</p>${oorlog(s.w)}${s.c?cwl(s.c):''}</div></details></section>`:(s.w?oorlog(s.w):mis)+(s.c?cwl(s.c):'')}
 ${TH[p.th]?`<button class="knop stil" data-go="${p.th}">${T`Bekijk de gids voor TH${p.th}`}</button>`:''}<p class="small">${T`Gegevens: <a href="https://clashk.ing">ClashKing</a>. Niet elke oorlog is bekend.${s.live?T(" Niveaus, league, overzicht en recente aanvallen: Supercell."):""}`}</p>`};
+
+// ── Vergelijk met een vriend ── #vergelijk kiest een speler, #vergelijk-TAG zet hem naast de gekozen basis. Alleen gegevens van Supercell
+const vsMap={},vsLive=tag=>spMap[tag]?.live||vsMap[tag]?.j,vsP=tag=>{const j=vsLive(tag);return{tag,naam:j.name,th:+j.townHallLevel||0,clan:j.clan?.name||'',liga:j.leagueTier?.name||''}};
+const vsLaad=tag=>{if(vsLive(tag)||vsMap[tag])return;const s=vsMap[tag]={laad:true};
+actueel(tag).then(j=>{if(j?.weg)s.weg=true;else if(j)s.j=j;else s.stuk=true},()=>{s.stuk=true}).then(()=>{s.laad=false;if(location.hash.startsWith('#vergelijk-'))show(true)})};
+const vsRij=(n,a,b,toon=x=>x?nl(x,0):'-',k='')=>`<b class="${k}${a>b?' wint':''}">${toon(a,0)}</b><span>${n}</span><b class="${k}${b>a?' wint':''}">${toon(b,1)}</b>`;
+// Twee lijsten [naam, niveau, hoogste] samen: [naam, niveau van jou, niveau van de ander]
+const vsSamen=(a,b)=>{const m=new Map;a.forEach(x=>m.set(x[0],[x[0],x[1],0]));b.forEach(x=>m.has(x[0])?m.get(x[0])[2]=x[1]:m.set(x[0],[x[0],0,x[1]]));return[...m.values()].filter(x=>x[1]||x[2])};
+const vsTel=(l,i)=>l.reduce((s,x)=>s+x[i],0);
+const vsGroep=(g,n,l)=>l.length?`<details data-g="vs-${g}" ${open['vs-'+g]?'open':''}><summary class="vr">${vsRij(n,vsTel(l,1),vsTel(l,2))}</summary><div class="vd">${l.map(x=>`<div class="vr">${vsRij(`<img src="${plaatje(g.slice(-1),x[0])}" alt="" loading="lazy" onerror="this.remove()">${esc(x[0])}`,x[1],x[2])}</div>`).join('')}</div></details>`:'';
+const vsKies=fout=>{const ik=deze(),l=volg().filter(x=>x.tag!==ik.tag);return `${bases.length>1?balkBases():''}<header class="panel strip pad"><h1>${T`Vergelijk met een vriend`}</h1><p class="lead">${T`Zie in één oogopslag wie waar voorloopt: helden, troepen, spreuken, uitrusting, league en oorlogssterren.`}</p>
+${ik.tag?`<form class="vsvorm" style="margin-top:14px"><label class="small" for="vsid">${T`Speler-ID van je vriend`}</label><span class="hek"><input id="vsid" class="veld" name="id" placeholder="${T`Bijvoorbeeld 2PP`}" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20"></span><button class="knop">${T`Vergelijk`}</button><p class="fout" role="alert">${fout||''}</p></form><p class="small">${T`Het ID staat in het spel onder de naam op het profiel.`}</p>`
+:`<h2 style="margin-top:18px">${T`Eerst je eigen speler-ID`}</h2><p class="small">${T`Dit doe je één keer. Het ID staat in het spel onder je naam op je profiel.`}</p>${idVak(T('Haal mijn dorp op'))}`}</header>
+${ik.tag&&l.length?`<section class="panel"><div class="th"><span>${T`Of kies een bewaarde speler`}</span></div>${l.map(x=>spRij(x,'vergelijk')).join('')}</section>`:''}`};
+const vergelijk=tag=>{const ik=deze();if(!ik.tag)return vsKies();if(ik.tag===tag)return vsKies(T('Dit is je eigen speler-ID. Vul het ID van iemand anders in.'));
+vsLaad(ik.tag);vsLaad(tag);const a=vsLive(ik.tag),b=vsLive(tag),kop=bases.length>1?balkBases():'',ander=`<a class="knop stil" href="#vergelijk" style="margin:0">${T`Kies een andere speler`}</a>`;
+if(!a||!b){const s=[vsMap[ik.tag],vsMap[tag]];if(s.some(x=>x?.laad))return kop+ander+`<p class="panel pad" role="status">${T`Spelers ophalen...`}</p>`;
+return kop+ander+`<section class="panel pad"><p>${s.some(x=>x?.stuk)?T('Supercell is nu niet bereikbaar. Probeer het straks nog eens.'):!b?T('Deze speler is niet gevonden. Controleer het ID.'):T('Je eigen speler-ID is niet gevonden.')}</p><button class="knop" data-vsnieuw="${tag}">${T`Opnieuw proberen`}</button></section>`}
+const A=groepen(a),B=groepen(b),ta=+a.townHallLevel||0,tb=+b.townHallLevel||0,naam=esc(b.name),vast=volg().some(x=>x.tag===tag);
+const G=[['h',T('Helden')],['o',T('Troepen')],['s','Squads'],['z',T('Spreuken')],['b','Siege Machines'],['p',T('Huisdieren')],['u',T('Uitrusting')]].map(([g,n])=>[g,n,vsSamen(A.gr[g],B.gr[g])]).filter(x=>x[2].length);
+const lig=j=>{const n=+j.leagueTier?.id||0;return n>LIGA0?n:0},J=[a,b];
+const S=[['League',lig(a),lig(b),(x,i)=>x?logo(J[i].leagueTier.iconUrls)+esc(J[i].leagueTier.name):T('Geen league'),'lg2'],[T('Trofeeën nu'),+a.trophies||0,+b.trophies||0],[T('Meeste trofeeën ooit'),+a.bestTrophies||0,+b.bestTrophies||0],[T('Oorlogssterren'),+a.warStars||0,+b.warStars||0]];
+const punt=[...G.map(x=>[vsTel(x[2],1),vsTel(x[2],2)]),...S.map(x=>[x[1],x[2]])],wa=punt.filter(x=>x[0]>x[1]).length,wb=punt.filter(x=>x[1]>x[0]).length;
+const ver=[['Lab',x=>[...x.gr.o,...x.gr.z,...x.gr.b]],[T('Helden'),x=>x.gr.h],[T('Huisdieren'),x=>x.gr.p],[T('Uitrusting'),x=>x.gr.u]].map(([n,f])=>[n,f(A),f(B)]).filter(x=>x[1].length&&x[2].length),proc=l=>pct(l.reduce((s,x)=>s+Math.min(x[1],x[2]),0),l.reduce((s,x)=>s+x[2],0));
+// Grootste achterstand die je op je eigen Town Hall al kunt inhalen
+const in1=TH[ta]?G.flatMap(x=>x[2]).map(([n,x,y])=>{const id=CODE[n.toLowerCase()],mx=id&&'hop'.includes(soort(id))?maxNiv(id,ta):0;return[id,x,Math.min(y,mx),mx]}).filter(x=>x[1]&&x[2]>x[1]).sort((x,y)=>(y[2]-y[1])/y[3]-(x[2]-x[1])/x[3]).slice(0,3):[];
+const bh1=+a.builderHallLevel||0,bh2=+b.builderHallLevel||0,bo=vsSamen(A.bb.o,B.bb.o),bhl=vsSamen(A.bb.h,B.bb.h);
+return `${kop}${ander}<header class="panel pad"><h1 style="text-align:center;font-size:22px;margin-bottom:12px">${wa===wb?T('Jullie staan gelijk'):wa>wb?T('Jij loopt voor'):T`${naam} loopt voor`}</h1>
+<div class="vk"><div>${TH[ta]?`<img src="img/th${ta}.png" alt="">`:''}<b class="naam">${T`Jij`}</b><small>Town Hall ${ta||'?'}</small></div><i>${wa} - ${wb}</i><div>${TH[tb]?`<img src="img/th${tb}.png" alt="">`:''}<b class="naam">${naam}</b><small>Town Hall ${tb||'?'}</small></div></div>
+<p class="small" style="text-align:center;margin-top:12px">${T`Vergeleken op ${punt.length} onderdelen. Bij ${punt.length-wa-wb} staan jullie gelijk.`}${ta!==tb?' '+(tb>ta?T`${naam} heeft een hogere Town Hall, dus hogere niveaus zijn logisch.`:T('Jij hebt een hogere Town Hall, dus hogere niveaus zijn logisch.'))+' '+T('Kijk voor een eerlijk beeld bij Hoe ver op je eigen Town Hall.'):''}</p></header>
+<section class="panel"><div class="th"><span>${T`Niveaus bij elkaar opgeteld`}</span></div>${G.map(x=>vsGroep(...x)).join('')}<p class="note">${T`Tik op een regel om alles los te zien. Een streepje betekent nog niet vrijgespeeld.`}</p></section>
+<section class="panel"><div class="th"><span>${T`League en oorlog`}</span></div>${S.map(x=>`<div class="vr">${vsRij(...x)}</div>`).join('')}</section>
+${ver.length?`<section class="panel pad"><h2>${T`Hoe ver op je eigen Town Hall?`}</h2><p class="small">${T`Hoeveel van de niveaus die bij de eigen Town Hall horen al klaar zijn.`} ${T`Boven: jij. Onder: ${naam}.`}</p>${ver.map(([n,x,y])=>`<div class="vb"><h3>${n}</h3>${[['ik',proc(x)],['hij',proc(y)]].map(([k,p])=>`<p class="${k}"><i class="meet"><i style="width:${p}%"></i></i><b>${p}%</b></p>`).join('')}</div>`).join('')}</section>`:''}
+${in1.length?`<section class="panel"><div class="th"><span>${T`Dit kun jij nu al inhalen`}</span></div>${in1.map(([id,x,y])=>`<div class="vg"><b>${SPEL[id][0]}</b><span class="goud">${x} → ${y}</span></div>`).join('')}<p class="note">${T`Hier is het verschil het grootst en kan het al op jouw Town Hall. In welke volgorde je het beste upgradet, zie je op Home.`}</p></section>`:''}
+${bh1||bh2?`<section class="panel"><div class="th"><span>Builder Base</span></div><div class="vr">${vsRij('Builder Hall',bh1,bh2)}</div>${vsGroep('bh',T('Helden'),bhl)}${vsGroep('bo',T('Troepen'),bo)}<p class="note">${T`De Builder Base telt niet mee in de stand bovenaan.`}</p></section>`:''}
+<div class="tweeling"><button class="knop ${vast?'stil':''}" data-volg="${tag}" aria-pressed="${vast}">${vast?T('Bewaard'):T('Bewaar speler')}</button><button class="knop stil" data-vsnieuw="${tag}">${T`Ververs`}</button></div><a class="knop stil" href="#speler-${tag}" style="margin:0">${T`Bekijk het profiel van ${naam}`}</a>
+<p class="small">${T`Gegevens: Supercell. Gebouwen en muren van andere spelers zijn niet openbaar, dus die staan er niet bij.`}</p>`};
 
 let bh=get('bh',2);if(!BB[bh])bh=2;
 let bsub=get('bsub','aanvallen');
@@ -1533,6 +1582,7 @@ const evTik=()=>{if(!document.querySelector('[data-evt]'))return;if(evStand!==ev
 for(const e of document.querySelectorAll('[data-evt]')){const[t,l,d,k]=e.dataset.evt.split(',').map(Number);e.textContent=evTekst(t,!!l,d,!!k)}};
 // ── Home ── Staat of valt met één afspraak: niets zelf bijhouden. Alleen wat Supercell geeft (prof), nooit gebouwen, builders of timers uit de tracker
 const KROON='<svg viewBox="0 0 24 24" style="fill:var(--gold)" hidden><path d="M2 7l5 4 5-8 5 8 5-4-2 12H4zM4 20.500h16V22H4z"/></svg>',KOLF='<svg viewBox="0 0 24 24" hidden><path d="M11 2h2v5h-2zM5 5l1.500-1.500L10 7 8.500 8.500zM19 5l-1.500-1.500L14 7l1.500 1.500zM9 9h6v2l4 8a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l4-8z"/></svg>',HAMER='<svg viewBox="0 0 24 24"><path d="M14.500 2.500 21 9l-2.500 2.500-2-2L8 18l1 1-2.500 2.500-4-4L5 15l1 1 8.500-8.500-2.500-2.500z"/></svg>';
+const DUO='<svg viewBox="0 0 24 24"><path d="M7 4a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7zM17 4a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7zM1 20c0-4 2.500-7 6-7 2 0 3.700 1 4.700 2.500V20zM13 20v-4.500c.8-1.500 2.300-2.500 4-2.500 3.500 0 6 3 6 7z"/></svg>';
 const LOKAAL='Archer Queen,Balloon,Dragon,Dragon Rider,Electro Dragon,Giant,Hog Rider,Lava Hound,Root Rider,Thrower,Witch,Yeti'.split(',');
 // Plaatje van ClashKing, of het tekentje als dat er niet is (zonder internet)
 const nrPic=id=>{const n=SPEL[id][0],h=soort(id)==='h',src=LOKAAL.includes(n)?`img/${n.toLowerCase().replace(/ /g,'-')}.png`:plaatje(h?'h':isSp(id)?'z':'o',n);return `<img src="${src}" alt="" onerror="this.nextElementSibling.removeAttribute('hidden');this.remove()">${h?KROON:KOLF}`};
@@ -1556,11 +1606,12 @@ return `${w}<section class="panel strip"><div class="hh"><img src="img/th${t}.pn
 ${v?`<section class="panel"><div class="th"><span>${T`Nu slim voor jou`}</span>${b.sync?`<span>${wanneer(b.sync)}</span>`:''}</div>${homeAdvies(v)}</section>`:`<section class="panel pad"><p role="status">${syncFout?T('Supercell is nu niet bereikbaar. Probeer het straks nog eens.'):T('Speler ophalen...')}</p>${syncFout?`<button class="knop" data-bij="1">${T`Opnieuw proberen`}</button>`:''}</section>`}
 ${evDeel()}
 <div class="tweeling"><button class="panel tl" data-go="${t}"><span><h2>${T`Gids TH${t}`}</h2><small>${T`Legers en upgrades`}</small></span><img src="img/th${t}.png" alt=""></button>
-<button class="panel tl" data-rush="${t}"><span><h2>${T`Rushen`}</h2><small>${t<19?`${T`Snel naar TH${t+1}`}`:T('Bijwerken op TH19')}</small></span><img src="img/hog-rider.png" alt=""></button></div>${homeNieuws()}`};
+<button class="panel tl" data-rush="${t}"><span><h2>${T`Rushen`}</h2><small>${t<19?`${T`Snel naar TH${t+1}`}`:T('Bijwerken op TH19')}</small></span><img src="img/hog-rider.png" alt=""></button></div><section class="panel">${nr('vergelijk',DUO,T('Vergelijk met een vriend'),T('Wie loopt waar voor?'))}</section>${homeNieuws()}`};
 const pages={
 home(){return home()},
 advies(){const v=profB(),a=v&&deze().tag?advies(v):'';return a?`<a class="knop stil" href="#home" style="margin:0">${T`Terug naar Home`}</a>${a}`:home()},
 spelers(){return spelers()},
+vergelijk(){return vsKies()},
 events(){return `${evAlles()}
 <section class="panel pad"><p class="small" style="margin:0">${T`De dagen komen van Supercell. De uren komen van spelers en kunnen iets afwijken: de klok in het spel is leidend. Bij "verwacht" gaan we uit van het vaste patroon van elke maand.`}</p><p class="small">${T`Losse acties, zoals Hammer Jam, komen erbij zodra Supercell ze aankondigt. Laatst nagekeken op ${datum(+new Date(EVBIJ.op+'T12:00'))}.`}</p><p class="small">${T`Bronnen:`} <a href="https://supercell.com/en/games/clashofclans/blog/news/the-winter-hunt-has-begun/">Supercell</a>, <a href="https://clash.ninja/guides/when-are-the-next-ingame-events">Clash Ninja</a>, <a href="https://igitems.com/clashofclans/event-calendar">iGitems</a>.</p></section>`},
 dorp(){const d=TH[th];return `${bases.length>1?balkBases():''}${wereld('dorp')}${picker()}
@@ -1738,12 +1789,12 @@ if(location.hash==='#tips')history.replaceState(null,'','#guides'); // oude link
 const gd=GUIDES.find(g=>location.hash==='#guide-'+g.i);
 const m=location.hash.match(/^#th-(\d+)$/),av=location.hash.match(/^#advies(?:-(\w+))?$/);if(!keep&&av?.[1]==='leger')open.advies=true;
 if(m&&TH[m[1]]){th=+m[1];set('th',th)}
-const st=location.hash.match(/^#speler-(\w+)$/),tg=st&&tagVan(st[1]);
+const st=location.hash.match(/^#speler-(\w+)$/),tg=st&&tagVan(st[1]),vt=tagVan(location.hash.match(/^#vergelijk-(\w+)$/)?.[1]);
 const ep=location.hash.match(/^#event-([\w-]+)$/)?.[1],ev=Object.hasOwn(EVP,ep||'')?ep:'';
-const page=tg?'spelers':ep?'events':gd||location.hash.startsWith('#guide-')?'guides':av?'advies':m&&TH[m[1]]?'dorp':Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
+const page=tg?'spelers':location.hash.startsWith('#vergelijk')?'vergelijk':ep?'events':gd||location.hash.startsWith('#guide-')?'guides':av?'advies':m&&TH[m[1]]?'dorp':Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
 const old=document.getElementById('pick')?.scrollLeft;
-app.innerHTML=tg?speler(tg):gd?guide(gd):ev?evPagina(ev):pages[page]();evNaSchuif();
-document.querySelectorAll('nav a').forEach(a=>a.dataset.t===({dorp:'home',advies:'home',events:'home',bouwer:'home',bhrush:'rushen',bhvoortgang:'voortgang',bases:'legers'}[page]||page)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+app.innerHTML=tg?speler(tg):vt?vergelijk(vt):gd?guide(gd):ev?evPagina(ev):pages[page]();evNaSchuif();
+document.querySelectorAll('nav a').forEach(a=>a.dataset.t===({dorp:'home',advies:'home',events:'home',vergelijk:'home',bouwer:'home',bhrush:'rushen',bhvoortgang:'voortgang',bases:'legers'}[page]||page)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 if(page==='guides'&&!gd){document.getElementById('gq').value=gZoek;guideLijst()}
 if(page==='bases')fotosIn();
 if(page==='legers'){document.getElementById('q').value=query;results()}
@@ -1776,8 +1827,9 @@ else if(d.go)location.hash='th-'+d.go
 else if(d.rush){th=+d.rush;set('th',th);location.hash='rushen'}
 else if(d.tegel)b.closest('.tg').lastElementChild.textContent=d.tegel
 else if(d.opnaam)zoek(d.opnaam,true)
+else if(d.vsnieuw){for(const t of[d.vsnieuw,deze().tag]){delete vsMap[t];delete spMap[t]}show(true)}
 else if(d.opnieuw){delete spMap[d.opnieuw];show(true)}
-else if(d.volg){const l=volg(),i=l.findIndex(x=>x.tag===d.volg);if(i>=0)l.splice(i,1);else l.unshift(spMap[d.volg].p);set('volg',l.slice(0,50));show(true);refocus('volg',d.volg)}
+else if(d.volg){const l=volg(),i=l.findIndex(x=>x.tag===d.volg);if(i>=0)l.splice(i,1);else l.unshift(spMap[d.volg]?.p||vsP(d.volg));set('volg',l.slice(0,50));show(true);refocus('volg',d.volg)}
 else if(d.start){const[i,l]=d.start.split(':');start(i,+l)}
 else if(d.muur){const[id,l,n]=d.muur.split(':').map(Number);start(id,l,n)}
 else if(d.klaar)lopend(+d.klaar,'klaar')
@@ -1792,6 +1844,7 @@ else(navigator.clipboard?.readText?navigator.clipboard.readText():Promise.reject
 else if(d.wis&&confirm(T('Je dorp en geschiedenis worden van dit toestel gewist. Doorgaan?'))){for(const k of['dorp','dorpNieuw','dorpLog'])localStorage.removeItem(plek(hier().sl+k));show()}});
 app.addEventListener('submit',e=>{const f=e.target;if(f.matches('.idvorm')){e.preventDefault();const k=f.querySelector('button'),t=k.textContent;k.disabled=true;k.textContent=T('Zoeken...');
 koppel(f.elements.id.value,!!f.dataset.nieuw).then(()=>{document.activeElement?.blur();show()},x=>{k.disabled=false;k.textContent=t;f.querySelector('.fout').textContent=typeof x==='string'?x:T('Er ging iets mis. Probeer het nog eens.')});return}
+if(f.matches('.vsvorm')){e.preventDefault();const t=tagVan(f.elements.id.value);if(t)location.hash='vergelijk-'+t;else f.querySelector('.fout').textContent=T('Dit ID klopt niet. Een ID heeft alleen de cijfers 0, 2, 8, 9 en de letters P Y L Q G R J C U V.');return}
 if(!f.matches('.wz'))return;e.preventDefault();const v=f.elements,n=+f.dataset.n;zet(f.dataset.id,+f.dataset.l,Math.max(1,Math.min(n,+(v.n?.value||1))),Math.floor(+v.l.value))});
 app.addEventListener('change',e=>{const d=e.target.dataset;if(d.kort){set(d.kort,+e.target.value);show(true)}else if(d.bob){const v=dorp(hier());v.bob=e.target.checked?1:0;sla(v);show(true)}});
 app.addEventListener('paste',e=>{if(e.target.id==='plak')setTimeout(()=>bewaar(e.target.value))});
