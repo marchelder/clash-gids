@@ -2143,6 +2143,8 @@ window.EN={
 "Legers":"Armies",
 "Rushen":"Rush",
 "Hoofdmenu":"Main menu",
+"Gids Town Hall":"Town Hall guide",
+"Gids Builder Base":"Builder Base guide",
 "Speler-ID, het hekje staat er al":"Player ID, the hash sign is already there",
 "Zoek speler":"Search for player",
 "Dit materiaal is onofficieel en wordt niet onderschreven door Supercell. Meer informatie:":"This material is unofficial and is not endorsed by Supercell. For more information, see",
