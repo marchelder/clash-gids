@@ -98,7 +98,7 @@ dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-
 #q,#gq{width:100%;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 14px 0 44px;background:var(--bg);font-size:16px}
 #q::placeholder,#gq::placeholder{color:var(--dim)}
 #res{display:grid;gap:12px}
-footer{font-size:13px;color:var(--dim);padding-block:26px}footer p+p{margin-top:8px}
+footer{font-size:13px;color:var(--dim);padding-block:26px}footer div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px}footer b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}footer svg{width:22px;height:22px}footer div a{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
 
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5;padding:0 max(6px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-left,0px))}
 nav div{display:grid;grid-template-columns:repeat(5,1fr);max-width:600px;margin:auto}
@@ -229,7 +229,7 @@ main{gap:16px}
 .panel>.knop,form>.knop{width:auto;min-width:220px;margin-right:8px}.panel>a.knop{display:inline-grid;vertical-align:top}
 .om .panel>.knop{width:100%;margin-right:0}
 .tl{height:128px}.hh>div{max-width:min(420px,calc(100% - 175px))}
-footer.wrap{margin-top:20px;border-top:1px solid var(--line)}footer p{max-width:110ch}
+footer.wrap{margin-top:20px;border-top:1px solid var(--line)}
 }
 @media (min-width:1024px) and (hover:hover){
 nav a:hover{color:#fff;background:var(--up)}
@@ -243,9 +243,8 @@ nav a:hover{color:#fff;background:var(--up)}
 <form class="zoek" id="zoek" role="search"><input class="veld" id="spq" type="search" placeholder="Speler-ID" aria-label="Speler-ID, het hekje staat er al" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="search"><button aria-label="Zoek speler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></button><div id="spvast" class="panel" hidden></div></form><button id="taal" class="mini" type="button" lang="en" aria-label="Switch to English">EN</button></div></header>
 <main id="app" class="wrap"></main>
 <footer class="wrap">
-<p>Dit materiaal is onofficieel en wordt niet onderschreven door Supercell. Meer informatie: <a href="https://www.supercell.com/fan-content-policy">Fan Content Policy van Supercell</a>. Plaatjes: Supercell Fankit.</p>
-<p> Bijgewerkt op 26 december 2026. Legers veranderen met elke balansupdate; de aantallen zijn startpunten.</p>
-<p>Bronnen: <a href="https://supercell.com/en/games/clashofclans/blog/release-notes/august-update-3/">Supercell over Wall Rings</a>, <a href="https://clash-of-clans.1337wiki.com/walls-home-village/">Clash of Clans 1337wiki over muren</a>, <a href="https://supercell.com/en/games/clashofclans/blog/release-notes/the-clash-of-titans-update-is-rolling-out/">Supercell</a>, <a href="https://skycoach.gg/blog/clash-of-clans/articles/best-attack-strategies-for-every-town-hall">Skycoach</a>, <a href="https://blueprintcoc.com/blogs/coc-attack-strategies/best-clash-of-clans-army">Blueprint</a>, <a href="https://trophycoach.com/clash-of-clans/guides/war-attack-strategies-2026">TrophyCoach</a>, <a href="https://www.clashchamps.com/army-iq/th19-armies/">ClashChamps</a>, <a href="https://cocbasedrop.com/blog/coc-upgrade-priority-th11-what-to-upgrade-first-2026">Base Drop</a>, <a href="https://www.clashos.in/guides/max-levels-reference-guide.html">ClashOS</a> (kosten, tijden en hoogste niveaus), <a href="https://support.supercell.com/clash-of-clans/en/articles/builder-base-getting-master-builder-to-home-village-3.html">Supercell Support</a>, <a href="https://houseofclashers.com/strategy-guides/upgrade-priorities-builder-base">House of Clashers</a> en <a href="https://trophycoach.com/clash-of-clans/guides/builder-base-guide">TrophyCoach</a> (Builder Base), <a href="https://clashofclans.fandom.com/hu/wiki/%C3%89p%C3%ADt%C5%91i_k%C3%BAria">Clash of Clans Wiki</a> (eisen per Builder Hall), <a href="https://docs.google.com/document/u/0/d/1zP792qWKVN14hVX_RW4Mui65yRTqqtHaEaj_jwUY-us/mobilebasic">Strategic Rush Bible</a>, <a href="https://github.com/ClashKingInc/ClashKingAssets">ClashKing</a> (cijfers bij Voortgang en Builder Base, november 2026) en de <a href="https://clashk.ing">ClashKing API</a> (gegevens en plaatjes bij Spelers).</p>
+<div><b><svg viewBox="80 80 352 352" aria-hidden="true"><path d="M346 166A127 127 0 1 0 346 346" fill="none" stroke="#a6b0f2" stroke-width="56" stroke-linecap="round"/><circle cx="352" cy="256" r="34" fill="#ffd47d"/></svg>Clashplan</b><a href="#over">Over Clashplan</a></div>
+<p>Dit materiaal is onofficieel en wordt niet onderschreven door Supercell. Meer informatie: <a href="https://www.supercell.com/fan-content-policy">Fan Content Policy van Supercell</a>.</p>
 </footer>
 <nav aria-label="Hoofdmenu"><div>
 <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M12 2 2 11h3v10h5v-6h4v6h5V11h3z"/></svg>Home</a>
@@ -265,7 +264,7 @@ nav a:hover{color:#fff;background:var(--up)}
 // Taal: nl of en. Zonder eigen keuze volgt de app de taal van het toestel; wie de app al gebruikte houdt Nederlands
 const TAAL=(()=>{try{const t=localStorage.getItem('cocgids:taal');if(t)return t==='en'?'en':'nl';
 const eerder=Object.keys(localStorage).some(k=>k.startsWith('cocgids:'))||/^nl/i.test(navigator.language||'nl');localStorage.setItem('cocgids:taal',eerder?'nl':'en');return eerder?'nl':'en'}catch{return'nl'}})();
-if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=21"><\/script>')}
+if(TAAL==='en'){document.documentElement.lang='en';document.write('<script src="en.js?v=22"><\/script>')}
 </script>
 <script>
 {
@@ -926,7 +925,7 @@ return l.length?l.map(([[n,rol,uit,dier],max])=>`<details><summary class="txt me
 const legerTekst=([n,t,u,how,win])=>`<p>${T(how)}</p>${techniek(n)}${win?`<p>${T`Gemeten over ${win[1]} aanvallen.`}</p>`:''}<h4>${T`Troepen`}</h4><ul class="units">${T(u).split(', ').map(x=>`<li>${x.replace(/^\d+( à \d+|-\d+)?/,'<b>$&</b>')}</li>`).join('')}</ul>`;
 const army=([n,t,u,how,win],open)=>`<details ${open?'open':''}><summary>${pic(n)}<span><h3>${T(n)}</h3><small>${T(t)}, ${T(tech(n).m).toLowerCase()}</small></span>${win?`<span class="win ${win[0]>=70?'hi':''}">${win[0]}%</span>`:'<i></i>'}</summary>
 <div class="body">${legerTekst([n,t,u,how,win])}</div></details>`;
-const winNote=`<p class="note">${T`Percentage: aanvallen met drie sterren in Legend League, volgens ClashChamps (december 2026).`}</p>`;
+const winNote=`<p class="note">${T`Percentage: hoeveel aanvallen met dit leger drie sterren haalden in Legend League, volgens ClashChamps (december 2026). Daar spelen de beste spelers, dus bij jou kan het anders uitvallen.`}</p>`;
 const btn=(attr,v,label,on,aria)=>`<button data-${attr}="${v}" aria-pressed="${on}"${aria?` aria-label="${aria}"`:''}>${label}</button>`;
 const count=()=>TH[th].u.filter((_,i)=>done[th+':'+i]).length;
 
@@ -935,7 +934,7 @@ const cijfers=()=>{const m=MX[th];if(!m)return'';const tab=(h,l)=>`<h3>${h}</h3>
 return `<section class="panel"><details><summary class="txt">${T`Hoogste niveaus op TH${th}`}</summary><div class="body cijfers">${tab(T('Helden'),HELD.map((h,i)=>[h[0],m.h[i]]).filter(x=>x[1]))}${tab(T('Leger'),LEGERGEB.map((n,i)=>[n,m.b[i]]).filter(x=>x[1]))}${tab(T('Verdediging'),VERD.map((n,i)=>[n,m.d[i]]).filter(x=>x[1]).map(([n,[c,l]])=>[(c>1?c+'x ':'')+n,l]).concat([[m.w[0]+T(' muren'),th===19?T('19, waarvan 150 naar 20'):m.w[1]]]))}</div></details></section>`};
 const subs={
 aanvallen:(d,g=GIDS[th])=>`<section class="panel pad"><h2>${T`Waar je op let`}</h2><p class="lead">${T(g.w)}</p></section>
-<section class="panel strip"><div class="th"><span>${T`Legers voor TH${th}`}</span><span>${th===19?T('Drie sterren'):''}</span></div>${d.a.map((x,i)=>army(x,!i)).join('')}${th===19?winNote:''}</section>
+<section class="panel strip"><div class="th"><span>${T`Legers voor TH${th}`}</span><span>${th===19?T('Drie sterren in Legend League'):''}</span></div>${d.a.map((x,i)=>army(x,!i)).join('')}${th===19?winNote:''}</section>
 <section class="panel"><div class="th"><span>${T`Je helden op TH${th}`}</span></div>${held()}</section>`,
 upgrades:(d,g=GIDS[th])=>`${jouw()}<section class="panel strip"><div class="th"><span>${T`Eerst upgraden`}</span></div><div class="bar"><i id="fill" style="width:${count()/d.u.length*100}%"></i></div><ul class="check">${d.u.map((x,i)=>{const k=th+':'+i,[w,p]=g.u[i];return `<li><label><input type="checkbox" id="c${i}" data-k="${k}" ${done[k]?'checked':''}><span>${T(x)}</span><p>${T(w)}${p?`<b>${T(p)}</b>`:''}</p></label></li>`}).join('')}</ul><p class="note">${T`Dit is de rustige volgorde, voor een sterk dorp. Wil je zo snel mogelijk omhoog? Kijk dan bij <a href="#rushen">Rushen</a>. Kosten en tijden zijn zonder korting.`}</p></section>
 ${rij(T('Eerst in het Laboratory'),labStand(g.l))}
@@ -1612,7 +1611,7 @@ ${r?`<section class="panel"><div class="th"><span>${T`Beloningen per stap`}</spa
 <section class="panel pad"><h2>${T`Slim aanpakken`}</h2><ul class="kort">${p.k.map(x=>`<li>${T(x)}</li>`).join('')}</ul></section>
 ${p.x.length?rij(T('Veelgemaakte fouten'),p.x):''}
 <section class="panel"><div class="th"><span>${T`Lees ook`}</span></div>${p.g.map(i=>guideRij(GUIDES.find(x=>x.i===i))).join('')}</section>
-<p class="small">${T`Nagekeken op ${datum(+new Date(EVBIJ.op+'T12:00'))}. Gebruikte bronnen:`} ${p.b.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ')}.</p>`};
+<p class="small">${T`Nagekeken op ${datum(+new Date(EVBIJ.op+'T12:00'))}.`}${officieel(p.b)}</p>`};
 // Elke minuut alleen de teksten bijwerken. Begint of eindigt er iets, dan de hele pagina opnieuw
 let evStand='';const evNu=()=>evAl().filter(evLive).map(evSleutel).join()+new Date().getDate();
 const evNaSchuif=()=>{evStand=evNu();const l=document.getElementById('evlijn');if(l)l.scrollLeft=6*EVPX};
@@ -1645,13 +1644,21 @@ ${v?`<section class="panel"><div class="th"><span>${T`Nu slim voor jou`}</span>$
 ${evDeel()}
 <div class="tweeling" data-m><button class="panel tl" data-go="${t}"><span><h2>${T`Gids TH${t}`}</h2><small>${T`Legers en upgrades`}</small></span><img src="img/th${t}.png" alt=""></button>
 <button class="panel tl" data-rush="${t}"><span><h2>${T`Rushen`}</h2><small>${t<19?`${T`Snel naar TH${t+1}`}`:T('Bijwerken op TH19')}</small></span><img src="img/hog-rider.png" alt=""></button></div><section class="panel" data-m>${nr('vergelijk',DUO,T('Vergelijk met een vriend'),T('Wie loopt waar voor?'))}</section>${homeNieuws(1)}`};
+// ── Over Clashplan ── #over, te bereiken via de voet. Alleen Supercell staat hier als bron; de uitleg in de app is eigen tekst.
+const OVER=[['Nieuws en updates','Alles wat Supercell over het spel bekendmaakt','https://supercell.com/en/games/clashofclans/blog/'],['Supercell Support','Hulp bij het spel en je account','https://support.supercell.com/clash-of-clans/en/'],['Fan Content Policy','De regels voor makers van fansites','https://www.supercell.com/fan-content-policy']];
+const over1=()=>`<header class="panel strip pad"><h1>${T`Over Clashplan`}</h1><p class="lead">${T`Clashplan is een gratis gids voor Clash of Clans, gemaakt door een speler.`}</p><p class="small">${T`Bijgewerkt in december 2026. Legers veranderen met elke balansupdate; de aantallen zijn startpunten.`}</p></header>
+<section class="panel"><div class="th"><span>${T`Officieel van Supercell`}</span></div>${OVER.map(([n,w,u])=>`<a class="gd" href="${u}" target="_blank" rel="noopener"><span><h3>${T(n)}</h3><small>${T(w)}</small></span></a>`).join('')}</section>
+<section class="panel pad"><h2>${T`Gegevens in de app`}</h2><p class="lead">${T`Niveaus, leagues en recente aanvallen van spelers komen rechtstreeks van Supercell. De plaatjes komen uit de Supercell Fankit.`}</p><p class="lead">${T`Oudere oorlogen en een deel van de plaatjes en cijfers krijgen we via <a href="https://clashk.ing">ClashKing</a>, een gratis dienst van fans.`}</p></section>`;
+// Bij guides en events staan in `b` de geraadpleegde pagina's, om feiten later na te kijken. Alleen die van Supercell worden getoond
+const officieel=b=>{const l=b.filter(x=>/^https:\/\/([a-z-]+\.)?supercell\.com\//.test(x[1])),n={};for(const x of l)n[x[0]]??=x[1];return l.length?` ${T`Officiële informatie:`} ${Object.entries(n).map(([k,u])=>`<a href="${u}">${k}</a>`).join(', ')}.`:''};
 const pages={
+over(){return over1()},
 home(){return home()},
 advies(){const v=profB(),a=v&&deze().tag?advies(v):'';return a?`<a class="knop stil" href="#home" style="margin:0">${T`Terug naar Home`}</a>${a}`:home()},
 spelers(){return spelers()},
 vergelijk(){return vsKies()},
 events(){return `${evAlles()}
-<section class="panel pad"><p class="small" style="margin:0">${T`De dagen komen van Supercell. De uren komen van spelers en kunnen iets afwijken: de klok in het spel is leidend. Bij "verwacht" gaan we uit van het vaste patroon van elke maand.`}</p><p class="small">${T`Losse acties, zoals Hammer Jam, komen erbij zodra Supercell ze aankondigt. Laatst nagekeken op ${datum(+new Date(EVBIJ.op+'T12:00'))}.`}</p><p class="small">${T`Bronnen:`} <a href="https://supercell.com/en/games/clashofclans/blog/news/the-winter-hunt-has-begun/">Supercell</a>, <a href="https://clash.ninja/guides/when-are-the-next-ingame-events">Clash Ninja</a>, <a href="https://igitems.com/clashofclans/event-calendar">iGitems</a>.</p></section>`},
+<section class="panel pad"><p class="small" style="margin:0">${T`De dagen komen van Supercell. De uren komen van spelers en kunnen iets afwijken: de klok in het spel is leidend. Bij "verwacht" gaan we uit van het vaste patroon van elke maand.`}</p><p class="small">${T`Losse acties, zoals Hammer Jam, komen erbij zodra Supercell ze aankondigt. Laatst nagekeken op ${datum(+new Date(EVBIJ.op+'T12:00'))}.`}</p><p class="small">${T`Officiële informatie:`} <a href="https://supercell.com/en/games/clashofclans/blog/news/the-winter-hunt-has-begun/">Supercell</a>.</p></section>`},
 dorp(){const d=TH[th];return `${bases.length>1?balkBases():''}${wereld('dorp')}${picker()}
 <header class="panel"><div class="pad"><div class="title"><h1>Town Hall ${th}</h1><span class="chip">${T(d.r[0])}</span></div><p class="lead">${T(GIDS[th].z)}</p>
 <div class="head"><p class="stat"><span>${T`Upgrades klaar`}</span><b id="cnt">${count()} / ${d.u.length}</b></p>${art(th)}</div></div>
@@ -1747,7 +1754,7 @@ return `${terug}<header class="panel strip pad"><div class="title"><span class="
 ${g.d.map(([k,...r])=>r[0].x==='duur'?duurDeel():`<section class="panel pad art"><h2>${T(k)}</h2>${r.map(guideDeel).join('')}</section>`).join('')}
 ${rij(T('Veelgemaakte fouten'),g.f,1)}
 <section class="panel" data-z><div class="th"><span>${T`Lees ook`}</span></div>${g.l.map(i=>guideRij(GUIDES.find(x=>x.i===i))).join('')}</section>
-<p class="small" data-z>${T`Bijgewerkt in december 2026. Gebruikte bronnen:`} ${g.b.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ')}. ${T`De uitleg en vuistregels zijn van ons.`}</p>`};
+<p class="small" data-z>${T`Bijgewerkt in december 2026.`}${officieel(g.b)}</p>`};
 
 // ── Bases ── Eigen bases: lijst in 'mijnbases' (geldt voor alle dorpen), foto's apart in IndexedDB omdat localStorage daar te klein voor is
 // VOORB: voorbeelden, alleen met toestemming van de maker. {t: 14 of 'b9', s: soort, n: naam, l: deellink uit het spel, i: foto in bases/, m: maker, p: sterk tegen, c: zwak tegen}
@@ -1820,7 +1827,7 @@ fotoKlein(f.files[0]).then(d=>{x.foto=d;if(bForm===x)fotoToon(d)},()=>{f.value='
 
 const results=()=>{const s=query.trim().toLowerCase();
 const out=levels.slice().reverse().map(l=>[l,TH[l].a.filter(a=>(type==='Alles'||a[1]===type)&&a.slice(0,4).map(x=>T(x)).join(' ').toLowerCase().includes(s))]).filter(x=>x[1].length);
-document.getElementById('res').innerHTML=out.length?out.map(([l,a])=>`<section class="panel"><div class="th"><button data-go="${l}">Town Hall ${l}</button><span>${l===19?T('Drie sterren'):''}</span></div>${a.map(x=>army(x)).join('')}${l===19&&a.some(x=>x[4])?winNote:''}</section>`).join(''):`<p class="panel pad">${T`Geen leger gevonden. Probeer de Engelse naam uit het spel, zoals Hog Rider.`}</p>`;kolommen(document.getElementById('res'),1)};
+document.getElementById('res').innerHTML=out.length?out.map(([l,a])=>`<section class="panel"><div class="th"><button data-go="${l}">Town Hall ${l}</button><span>${l===19&&a.some(x=>x[4])?T('Drie sterren in Legend League'):''}</span></div>${a.map(x=>army(x)).join('')}${l===19&&a.some(x=>x[4])?winNote:''}</section>`).join(''):`<p class="panel pad">${T`Geen leger gevonden. Probeer de Engelse naam uit het spel, zoals Hog Rider.`}</p>`;kolommen(document.getElementById('res'),1)};
 
 // ── Laptop en pc ── Vanaf 1024 px zet `kolommen` de blokken van een pagina naast elkaar; op de telefoon gebeurt er niets.
 // data-z: smalle kolom (een getal bepaalt de plek, laag is bovenaan), data-m: hoort in de brede kolom. Zonder data-z in de groep komt elk blok in de kortste kolom.
